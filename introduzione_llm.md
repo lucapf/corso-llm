@@ -421,7 +421,19 @@ class MLP(Module):
         return [p for layer in self.layers for p in layer.parameters()]
 ```
 
-Il cuore è `Neuron.forward`: prodotto scalare, bias, non-linearità. Il resto è organizzazione.
+Il cuore è `Neuron.forward` che contiene la funzione che trasforma l'input in output.
+
+**Come si contano i parametri** (per `MLP(3, [4, 4, 1])`):
+
+- **Lo strato di input non è fatto di neuroni.** Non calcola niente: passa i suoi 3 valori a tutti i neuroni dello strato successivo. Quindi non ha né pesi né bias.
+- **Ogni neurone degli strati successivi** ha un peso per ogni valore che riceve dallo strato precedente, più un bias.
+
+| Strato     | Calcolo                     | Parametri |
+| ---------- | --------------------------- | --------- |
+| Nascosto 1 | 4 neuroni × 3 pesi + 4 bias | 16        |
+| Nascosto 2 | 4 neuroni × 4 pesi + 4 bias | 20        |
+| Output     | 1 neurone × 4 pesi + 1 bias | 5         |
+| **Totale** |                             | **41**    |
 
 #### 5.1 La loss: la bussola
 
@@ -464,6 +476,14 @@ Tre dettagli che valgono la lezione:
 - **Il segno meno.** Il gradiente punta dove la loss cresce; noi scendiamo, quindi $-\nabla L$. Togli il meno e guarda la loss esplodere.
 - **`zero_grad()`.** I gradienti si accumulano (`+=`). Se non li azzeri, a ogni passo il gradiente usato è la somma di tutti quelli dei passi precedenti: gli aggiornamenti crescono senza controllo e l'addestramento diverge. È il bug numero uno dei principianti in PyTorch.
 - **Il learning rate.** Troppo basso: impari lentissimo. Troppo alto: superi il minimo e oscilli o esplodi. Si trova sperimentando (Lezione 3).
+
+> **Il moltiplicatore del gradiente.** Nell'aggiornamento `p.data += -0.05 * p.grad` il numero 0,05 dice una cosa semplice: vogliamo procedere a piccoli passi.
+>
+> - **Perché piccoli.** Il gradiente indica la direzione in cui la loss scende, ma vale solo vicino al punto in cui l'abbiamo calcolato. Con un passo troppo lungo rischiamo di scavalcare il minimo che stiamo cercando e di finire più in alto di prima.
+> - **Moltiplicatore fisso, passo variabile.** Lo spostamento di ogni parametro è $0{,}05 \cdot \partial L/\partial p$, e il gradiente cambia a ogni iterazione. Dove la loss è ripida il passo è lungo; vicino al minimo la pendenza tende a zero e il passo si accorcia da solo.
+> - **Come si sceglie.** Per tentativi: si prova un valore, si guarda se la loss scende in modo regolare, si corregge. Man mano che la rete converge e la loss diminuisce, conviene ridurlo per avvicinarsi al minimo con passi più fini (lo faremo nelle Lezioni 2 e 3).
+>
+> Questo moltiplicatore si chiama **learning rate** ($\eta$).
 
 ### 6. Esercizi
 

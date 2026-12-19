@@ -228,10 +228,24 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 4. **What breaks:** If you removed self-attention and went back to a fixed Word2Vec-style embedding for each word, what would you lose specifically?
    - ✗ — said "positional information", which is wrong: self-attention has no sense of order (positional encoding adds it, S08); answer: you lose CONTEXT, so "it" / "bank" get the same vector in every sentence
 
+**Review drill (2026-12-18):** closed-book recheck of the S06 gaps.
+
+- ✓ Output: a new, context-aware vector for EVERY word, not the next token (old S07 review flag cleared)
+- ✓ Direction: plain self-attention looks both ways; decoders add a causal mask (scores for later words → −∞ before softmax → weight 0)
+- ✓ Distance: one direct step (q_it · k_puppy), no weakening with distance; what does matter is how many words compete in the softmax
+- ✓ What breaks: you lose CONTEXT, not position (position comes from positional encoding; self-attention alone is order-blind)
+- ✓ Calculation (S05 Q3 gap): scores → ÷√d_k → softmax (one weight per word, sum 1) → blend of the values = ONE vector per word; first try scaled all of V by one weight
+- ✗ Two layers, clue first: answered backwards ("layer 1 links it to trophy"); layer 1 can't choose (same q_it and keys in "too big" and "too small"), so layer 1 brings "big"/"small" into "it" and layer 2 uses it to find the noun
+- ½ LSTM gates (3rd miss, after S04 Q3 and S06 Q3): names and forget gate right; input/output described as content, but gates are 0–1 dials: input writes, forget keeps, output shows
+- ✗ Softmax gap: a smaller gap between scores gives flatter weights (winner/loser = e^gap); bigger dot products → more peaked softmax, see S07 Q3 (√d)
+- ? Attends to itself: the diagonal is never masked (first decoder token gives itself 100%); probably fixed, not confirmed. The drill question got a cross-attention answer: self-attention = own tokens + mask, cross-attention = decoder → encoder output, no mask
+- Misconception fixed: W_q, W_k, W_v are shared by all tokens (one set per head per layer), not one row per token
+- Pattern: calculations right, but explain/why answers skipped or shortened (9 of the 10 ✗ in S04–S06); a "why" answer needs a "because" + a cause
+
 ---
 
 ## S07 · Query, Key, Value
-> ⚠️ **Review flag:** Before this session, re-test S06: what does self-attention output? (A new, context-aware vector for EVERY word, not the next token.) Missed 3 times in S06: warm-up 1, Q1, Q4.
+> ⚠️ **Review flag:** Before this session, re-test two gaps from the 2026-12-18 review drill (details under S06). (1) "The trophy didn't fit in the suitcase because it was too big / too small": why does resolving "it" take ≥2 layers? (Clue first: layer 1 brings "big"/"small" into "it", layer 2 uses it to find the noun. Answered backwards in the drill.) (2) The three LSTM gates as 0–1 dials (input writes, forget keeps, output shows). Missed in S04 Q3, S06 Q3 and the drill; if missed again, redo S04 before the S10 review.
 *Section 9 in Lecture 1 notes*
 
 **Before you open the notes — write from memory:**
