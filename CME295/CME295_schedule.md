@@ -36,6 +36,20 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 **After every 10 sessions:** skim your ✗ marks and revisit those concepts before moving forward.
 
+### Tutor rules (added 2026-12-20, full version in `../CLAUDE.md`)
+
+- **One concept per question.** Claude splits each multi-part self-evaluation question into a ladder: atomic steps, one per message, then one **chain step** that joins them in one sentence. Each step gets its own ✓ / ½ / ✗.
+- **Mastery gate:** advance if every chain step is ✓; advance with a ⚠️ flag if a chain step is ½ or two or more steps are ½/✗; repeat if a chain step is ✗ or a concept is missed in 3+ sessions.
+- **Next up:** every session ends with notes sections, the video segment (by topic), one extra source aimed at today's gap, and a prime question.
+- **State:** this file is the single source of truth. Pull before a session; commit and push to `main` after it (desktop or mobile).
+
+### Resources
+
+- Course page with lecture videos: <https://cme295.stanford.edu/syllabus/>. Lecture 1 is "Stanford CME295 Transformers & LLMs | Autumn 2025 | Lecture 1 - Transformer" (Stanford Online, YouTube).
+- Visual walkthroughs: Jay Alammar, *The Illustrated Transformer*; 3Blue1Brown, *Neural Networks* series, chapters on attention and transformers.
+- Primary source: Vaswani et al., *Attention Is All You Need* (2017), sections 3.1–3.5.
+- In this repo: `QKV.md`, `attention-qkv-explained.md`.
+
 ---
 
 ## Progress Tracker
@@ -47,7 +61,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - [X] S04 · RNN & LSTM
 - [X] S05 · Attention
 - [X] S06 · Self-Attention
-- [ ] S07 · Query, Key, Value
+- [X] S07 · Query, Key, Value
 - [ ] S08 · Transformer Architecture + Input Representation
 - [ ] S09 · Encoder + Decoder + Computational Tricks
 - [ ] S10 · End-to-End Example + Key Takeaways (Synthesis)
@@ -248,29 +262,39 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 > ⚠️ **Review flag:** Before this session, re-test two gaps from the 2026-12-18 review drill (details under S06). (1) "The trophy didn't fit in the suitcase because it was too big / too small": why does resolving "it" take ≥2 layers? (Clue first: layer 1 brings "big"/"small" into "it", layer 2 uses it to find the noun. Answered backwards in the drill.) (2) The three LSTM gates as 0–1 dials (input writes, forget keeps, output shows). Missed in S04 Q3, S06 Q3 and the drill; if missed again, redo S04 before the S10 review.
 *Section 9 in Lecture 1 notes*
 
+**Review re-test (2026-12-19):**
+
+- ½ Trophy, ≥2 layers: order now right (layer 1 brings "big"/"small" into "it", layer 2 finds the noun); missing WHY layer 1 can't choose: q_it and the keys of trophy/suitcase are identical in both sentences, so the scores are identical; also "too small" → suitcase, not trophy (the referent flips)
+- ½ LSTM gates (**4th miss**, after S04 Q3, S06 Q3, drill): names right, forget gate right; input gate given no job (how much new candidate to WRITE); output gate described as content again (it's a dial: h_t = o_t · tanh(c_t), how much memory to SHOW); never said gates are sigmoid 0–1 values that only scale, never create content → **redo S04 before the S10 review**
+
 **Before you open the notes — write from memory:**
 > What are Q, K, V? What role does each play? Write out the attention formula from memory and explain each term.
+
+- mostly ✓ — Q = what I look for, K = what I am, V = what I give; formula right (√d_k); QKᵀ = affinity scores ✓; √d called "only a normalization vector" (it's a scalar, and no why); softmax acts ROW by row (each row sums to 1), not on "everything"
 
 **Self-Evaluation Questions:**
 
 1. **Explain:** Explain Q, K, V to someone who understands how a search engine works, using only that analogy.
-   - ✓ / ✗
+   - ½ — used SQL instead (fine); Q = WHERE criteria ✓; K is the matched COLUMN (one key per row), not "the values in the table"; V is the row CONTENT, not the result (the result is the attention output); break: SQL = hard match → a list of rows, attention = soft match → ONE vector, a weighted blend of ALL values; weights come from Q·K only, V plays no part; missing why: soft because softmax is differentiable (a hard top-1 has no gradient, W_q/W_k couldn't learn)
 
 2. **The formula:** `Attention(Q,K,V) = softmax(QKᵀ / √d) · V`. Walk through this left to right: what does each operation do in plain words?
-   - ✓ / ✗
+   - ½ — asked with shapes: QKᵀ n×n ✓ (row i = word i's scores vs every key, itself included); ÷√d_k n×n ✓; softmax ✗: shape stays n×n (wrote 1×n), and it gives WEIGHTS (how much to take from each word), no meaning blended yet; ·V ✓ per row 1×d_v, full output n×d_v = one new vector per word. Softmax says HOW MUCH, ·V TAKES it
 
 3. **Scaling factor:** Why do we divide by √d? What goes wrong if we don't?
-   - ✓ / ✗
+   - ✗ — link 1 ½ (sum of d_k terms → variance d_k, std √d_k; dividing by √d_k brings it back to ~1), links 2–3 missing; gap rewrite fixed link 2 (softmax depends exponentially on the gaps, e^gap → near one-hot) but link 3 still missing twice: saturated softmax → gradients ≈ 0 → W_q/W_k stop learning. Chain: bigger d_k → bigger scores → bigger gaps → near one-hot → vanishing gradients → no learning
 
 4. **Multi-head:** What is the point of running attention multiple times in parallel with different learned projections? Give a concrete example of what two different heads might specialize in.
-   - ✓ / ✗
+   - ½ — "different perspectives, each head its own W_q/W_k/W_v" ✓ (the architecture fixes the heads, training makes them specialize); missing WHY: a softmax row sums to 1 = one fixed budget per head, so a word that needs two things (verb → subject AND nearby context) gets them averaged into a blur; each head has its own budget; no example given (e.g. head A syntax "was" → "cat", head B coreference "it" → "trophy"; also previous-token, matching-bracket heads); outputs concatenated then mixed by W_o
 
 5. **Application:** You're building a code completion tool. A variable is defined on line 1 and used on line 50. Walk through how Q/K/V attention would (in principle) connect these two locations.
-   - ✓ / ✗
+   - ½ — query ✓ ("where is `total` defined?"); attention is over TOKENS, not lines; key of line 1's `total` must encode "I'm the name `total` at a definition point"; value ✗ (confused with output): it delivers info about the variable (what it holds, type), blended into line 50's output; distance ½: explained why OTHER tokens fade (softmax), but asked why 49 lines don't matter: one direct q·k step, no 49-step chain as in an RNN; only softmax competition matters
+
+**Pattern (S07):** unchanged since S04: mechanics right, but the why / final consequence dropped; 4 of 5 questions skipped a required part. Before submitting, check every part the question asks for is answered.
 
 ---
 
 ## S08 · Transformer Architecture + Input Representation
+> ⚠️ **Review flag:** Before this session, re-say from S07 (closed-book, one line each, with a "because"): (1) why layer 1 can't resolve "it" in the trophy pair (q_it identical in both sentences); (2) what a saturated softmax does to training (gradients ≈ 0 → W_q/W_k stop learning); (3) why one attention head isn't enough (each softmax row sums to 1 = one budget), with a two-head example.
 *Sections 10–11 in Lecture 1 notes*
 
 **Before you open the notes — write from memory:**
@@ -319,6 +343,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
 > ⚠️ **Review flag:** Before this session, re-test S01 Q2 (the four-technology timeline: Word2Vec → RNN/LSTM → Attention → Transformer, with the core problem each solved). Gap identified during S01 self-evaluation — RNN/LSTM was missing and Word2Vec was misidentified as tokenization.
+> ⚠️ **Review flag:** Redo S04 (RNN & LSTM) BEFORE this session. LSTM gates missed 4 times (S04 Q3, S06 Q3, 2026-12-18 drill, S07 re-test): gates are sigmoid 0–1 dials that only scale (forget = how much old memory to keep, input = how much new candidate to write, output = how much memory to show); cₜ = fₜ·cₜ₋₁ + iₜ·new, hₜ = oₜ·tanh(cₜ).
 *Sections 15–16 in Lecture 1 notes*
 
 **This is a synthesis session. No new reading. Close your notes.**
