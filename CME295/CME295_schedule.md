@@ -297,6 +297,23 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 > ⚠️ **Review flag:** Before this session, re-say from S07 (closed-book, one line each, with a "because"): (1) why layer 1 can't resolve "it" in the trophy pair (q_it identical in both sentences); (2) what a saturated softmax does to training (gradients ≈ 0 → W_q/W_k stop learning); (3) why one attention head isn't enough (each softmax row sums to 1 = one budget), with a two-head example.
 *Sections 10–11 in Lecture 1 notes*
 
+**Review re-test (2026-12-20), first session with the one-concept ladder:**
+
+- ✓ Trophy pair: (a) q_it identical in layer 1 (same token + position) ✓; (b) keys of trophy/suitcase identical too, score = q·k ✓; scores don't differ → layer 1 can't choose ✓. (Question (b) was badly bundled; fixed the rule in CLAUDE.md.)
+- ✓ Saturated softmax: (a) ½ described the mechanism (variance d_k, ÷√d_k), not the result: near one-hot; (b) gradients ≈ 0 ✓; (c) ✗ "weights go to −∞" → after hint ✓ (update = lr × grad ≈ 0, W_q/W_k stop learning); chain ✓ "no √d_k → scores far apart → softmax 0/1 → gradients 0 → W_q/W_k stay at their random init"
+- ✓ Multi-head: (a) row sums to 1 ✓; (b) ✗ "only one word wins, depends on V" → after hint ✓ 0.5/0.5; (c) blend ✓ (the blend comes from ·V, softmax only gives weights); (d) ½ own budget per head ✓ but "average the heads" ✗: averaging brings back the blur, heads are CONCATENATED then mixed by W_o; (e) example ✓ "teddy bear … it is too big": head 1 → "too big", head 2 → "teddy bear"; chain ✓
+- Keep in mind (no flag): weights come from Q·K, never V; heads are concatenated, not averaged.
+
+**Gate:** all three S07 flags closed (every chain ✓). S08 content not started yet; session ended after the warm-up.
+
+**Next up (resume S08 here):**
+
+- **Notes:** `CME295_1.md` sections 10–11 (Transformer Architecture, Input Representation). Short: read once, actively.
+- **Video:** Lecture 1, from the Transformer overview diagram through token embeddings and positional encoding. Note the start timestamp and paste it in the chat so it can be saved here.
+- **Extra (optional):** *The Illustrated Transformer* (Jay Alammar), the "Representing the Order of the Sequence Using Positional Encoding" part.
+- **Prime question:** if you shuffle the words of a sentence, does self-attention's output for "cat" change? Guess before reading.
+- **First question after reading:** Closed-book 1: name the Transformer's two halves and what each does.
+
 **Before you open the notes — write from memory:**
 > Draw the high-level Transformer structure (encoder, decoder). What two things happen to a token before it enters the first layer? What is positional encoding and why do we need it?
 

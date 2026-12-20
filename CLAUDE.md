@@ -29,6 +29,11 @@ as written.** Split each one into a *ladder*:
    **one question per message** and wait for the answer. Example for "why √d_k?":
    (a) what happens to the size of q·k as d_k grows? (b) what does that do to
    the softmax? (c) what does that do to the gradients?
+   **Each step asks for exactly one answer, stated explicitly** ("same or
+   different?", "what happens to the gradients?"). Never "and what does that
+   mean?" or other open follow-ups bundled into a step: if the target isn't
+   in the question, a missing piece is the question's fault, not the
+   learner's. Never mark down for something the question didn't ask.
 2. **Chain step (always, last):** one short question that makes the learner
    join the links in their own words ("Now in one sentence: bigger d_k → … →
    …"). Do not skip it: practising only isolated facts does not carry over to
