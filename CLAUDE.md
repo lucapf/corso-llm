@@ -12,6 +12,7 @@ start and write it back at the end.
   per-session prompts, scored answers, review flags (⚠️). **Single source of truth.**
 - `CME295/CME295_1.md`: notes for Lectures 1–3 (Phase 1 reading).
 - `CME295/QKV.md`, `CME295/attention-qkv-explained.md`: extra explainers.
+- `CME295/question_guidelines.md`: how every question must be worded.
 
 ## Start of a session
 
@@ -21,6 +22,11 @@ start and write it back at the end.
 3. Run any ⚠️ review flags for that session **first**.
 
 ## How to ask questions (one concept at a time)
+
+**Read `CME295/question_guidelines.md` before asking anything.** It sets how
+every question is worded: unambiguous, full setting named, answer form stated
+at the end, chain step with both ends given, and what to do when the learner
+replies "?" (rewrite, don't score, log it).
 
 The schedule's self-evaluation questions are often multi-part. **Do not ask them
 as written.** Split each one into a *ladder*:

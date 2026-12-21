@@ -39,6 +39,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 ### Tutor rules (added 2026-12-20, full version in `../CLAUDE.md`)
 
 - **One concept per question.** Claude splits each multi-part self-evaluation question into a ladder: atomic steps, one per message, then one **chain step** that joins them in one sentence. Each step gets its own ✓ / ½ / ✗.
+- **Question wording** (2026-12-21, full version in `question_guidelines.md`): no ambiguity, full setting named, answer form stated at the end, chain step gives both ends. Reply `?` to an ambiguous question: it gets rewritten and isn't scored.
 - **Mastery gate:** advance if every chain step is ✓; advance with a ⚠️ flag if a chain step is ½ or two or more steps are ½/✗; repeat if a chain step is ✗ or a concept is missed in 3+ sessions.
 - **Next up:** every session ends with notes sections, the video segment (by topic), one extra source aimed at today's gap, and a prime question.
 - **State:** this file is the single source of truth. Pull before a session; commit and push to `main` after it (desktop or mobile).
@@ -311,8 +312,8 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - **Notes:** `CME295_1.md` sections 10–11 (Transformer Architecture, Input Representation). Short: read once, actively.
 - **Video:** Lecture 1, from the Transformer overview diagram through token embeddings and positional encoding. Note the start timestamp and paste it in the chat so it can be saved here.
 - **Extra (optional):** *The Illustrated Transformer* (Jay Alammar), the "Representing the Order of the Sequence Using Positional Encoding" part.
-- **Prime question:** if you shuffle the words of a sentence, does self-attention's output for "cat" change? Guess before reading.
-- **First question after reading:** Closed-book 1: name the Transformer's two halves and what each does.
+- **Prime question:** "The cat sat" → shuffle to "sat cat The" (no positional encoding, one self-attention layer). Is the output vector for "cat" the same numbers as before? Answer: same / different. Guess before reading.
+- **First question after reading:** the original Transformer (translation) has two stacks. What are they called? Answer: two words. (Then one question per stack, per `question_guidelines.md`.)
 
 **Before you open the notes — write from memory:**
 > Draw the high-level Transformer structure (encoder, decoder). What two things happen to a token before it enters the first layer? What is positional encoding and why do we need it?
