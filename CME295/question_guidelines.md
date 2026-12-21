@@ -38,6 +38,14 @@ End every question with the form wanted, e.g.:
 
 The learner should know how much to write before starting.
 
+**Give the form, not the options** (learner, 2026-12-21): "Answer: one word" rather
+than "Answer: same / different". List options only when the question *is* a choice
+between named items and leaving them out would make it ambiguous.
+
+**Ask about the architecture, not the example** (learner, 2026-12-21): the example
+sets the scene, but the answer should be a component, quantity or mechanism. Not
+"which language does the encoder read?" but "what does the encoder output?".
+
 ## 4. Ask for the result OR the mechanism, never "explain"
 
 Words like "explain", "describe", "what about…", "what happens…" let two kinds

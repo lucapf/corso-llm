@@ -63,7 +63,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - [X] S05 · Attention
 - [X] S06 · Self-Attention
 - [X] S07 · Query, Key, Value
-- [ ] S08 · Transformer Architecture + Input Representation
+- [X] S08 · Transformer Architecture + Input Representation
 - [ ] S09 · Encoder + Decoder + Computational Tricks
 - [ ] S10 · End-to-End Example + Key Takeaways (Synthesis)
 
@@ -307,13 +307,24 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 **Gate:** all three S07 flags closed (every chain ✓). S08 content not started yet; session ended after the warm-up.
 
-**Next up (resume S08 here):**
+**S08 session (2026-12-21), one-concept ladder, wording per `question_guidelines.md`:**
 
-- **Notes:** `CME295_1.md` sections 10–11 (Transformer Architecture, Input Representation). Short: read once, actively.
-- **Video:** Lecture 1, from the Transformer overview diagram through token embeddings and positional encoding. Note the start timestamp and paste it in the chat so it can be saved here.
-- **Extra (optional):** *The Illustrated Transformer* (Jay Alammar), the "Representing the Order of the Sequence Using Positional Encoding" part.
-- **Prime question:** "The cat sat" → shuffle to "sat cat The" (no positional encoding, one self-attention layer). Is the output vector for "cat" the same numbers as before? Answer: same / different. Guess before reading.
-- **First question after reading:** the original Transformer (translation) has two stacks. What are they called? Answer: two words. (Then one question per stack, per `question_guidelines.md`.)
+- **Q1 Architecture:** (a) encoder / decoder ✓; (b) encoder reads the source ✓; (c) one vector per token (n × d_model) ✓; (d) cross-attention ✓; (e) Q from the decoder ✓; (f) masked self-attention sees positions ≤ t ✓; **chain ½**: had encoder → n × d_model and [SOS] → Q → cross-attention, but never linked the encoder matrix into it → after hint ✓ (projected to **K, V**). Also missed: masked self-attention comes *before* cross-attention; prediction = linear + softmax.
+- **Q2 Positional encoding:** (a) shuffle, no PE → "cat" output equal ✓; (b) same three (k, v) pairs ✓; (c) commutativity of the sum ✓ (= permutation equivariance); (d) x + p, a sum ✓; (e) q = (x + p)·W_Q ✓; **chain ½**: "sat moves → its value changes → cat gets a different weight": the weight comes from the **key**, not the value → after hint ✓.
+- **Q3 Sinusoidal:** (a) 0 parameters ✓; (b) learned table has no row 513 ✓; (c) sinusoidal computable at any pos, fixed formula ✓ (caveat: computable ≠ extrapolates well → RoPE); (d) rotation ✓; (e) ✗ "depends on frequency" → after hint ✓ same rotation for the same k at any pos; **chain ½**: saw that the rotation can be absorbed into W_Q/W_K, but the "because" for "same weights at every position" was backwards ("can't be generalized"). Correct: R(ω·k) depends only on k, not pos → one W learns "attend 2 back" everywhere.
+- **Q4 Embeddings vs Word2Vec:** (a) V × d_model ✓; (b) backpropagation, trained end-to-end (Word2Vec: separate objective) ✓; (c) "bank" gets the same row in both sentences ✓; **chain ✓**: self-attention to different neighbours → different weighted sums → contextual vectors.
+- **Bad questions (rewritten, not scored):** Q2b "what happens to the set of (k, v) pairs" → learner asked "still no PE? is the key the token id?" → rewrote with the setting restated and k = x·W_K spelled out. Q3 chain used "PE" after calling it p in Q2 → rewrote with p only.
+- **Learner feedback:** Q1b ("which language does the encoder read") tested the example, not the architecture: anchor questions on components, not on example details. After Q1f: don't list answer options; state only the form ("one word", "one line").
+
+**Gate: Advance with flag.** Three chain steps ½ (all fixed after a hint), same pattern as before: mechanics right, the last *why* link slips. Flags added to S09 and S10.
+
+**Next up (S09):**
+
+- **Notes:** `CME295_1.md` §12 The Transformer Encoder, §13 The Transformer Decoder, §14 Computational Tricks.
+- **Video:** Lecture 1, from the encoder layer (multi-head self-attention, FFN, layer norm and residual connections) through the decoder (masked self-attention, cross-attention, FFN) and the computational tricks (scaled dot product, dropout, weight tying, layer norm vs batch norm). Paste the start timestamp in the chat so it can be saved here.
+- **Extra (optional), for today's Q3 gap:** Amirhossein Kazemnejad, "Transformer Architecture: The Positional Encoding" (blog), the part proving that PE(pos + k) is a linear function of PE(pos).
+- **Prime question:** each encoder layer computes x + Sublayer(x). In a 6-layer encoder, delete the "+ x" everywhere. During training, what happens to the gradient that reaches layer 1? Answer: one short phrase. Guess before reading.
+- **First question after reading:** one encoder layer has two sublayers. What is the first one called? Answer: its name.
 
 **Before you open the notes — write from memory:**
 > Draw the high-level Transformer structure (encoder, decoder). What two things happen to a token before it enters the first layer? What is positional encoding and why do we need it?
@@ -335,6 +346,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 ---
 
 ## S09 · Encoder + Decoder + Computational Tricks
+> ⚠️ **Review flag (from S08):** Before this session, re-say (closed-book, one line each, with a "because"): (1) in cross-attention, what the encoder's n × d_model output becomes (K, V, because the decoder's Q asks which source tokens matter); (2) shuffle with PE: why "cat"'s output changes even though "cat" stays at position 2 (the moved token's p changes → its **key** changes → q·k weight changes); (3) why one W_Q, W_K can learn "attend 2 back" at every position (R(ω·k) depends only on k, not pos).
 *Sections 12–14 in Lecture 1 notes*
 
 **Before you open the notes — write from memory:**
@@ -360,6 +372,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 ---
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
+> ⚠️ **Review flag (from S08):** re-say the three S08 chains closed-book: encoder output → K, V in cross-attention; shuffle + PE → moved token's key changes → weights change; sinusoidal R(ω·k) independent of pos → same weights at every position.
 > ⚠️ **Review flag:** Before this session, re-test S01 Q2 (the four-technology timeline: Word2Vec → RNN/LSTM → Attention → Transformer, with the core problem each solved). Gap identified during S01 self-evaluation — RNN/LSTM was missing and Word2Vec was misidentified as tokenization.
 *Sections 15–16 in Lecture 1 notes*
 
