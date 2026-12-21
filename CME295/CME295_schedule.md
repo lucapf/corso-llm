@@ -266,7 +266,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 **Review re-test (2026-12-19):**
 
 - ½ Trophy, ≥2 layers: order now right (layer 1 brings "big"/"small" into "it", layer 2 finds the noun); missing WHY layer 1 can't choose: q_it and the keys of trophy/suitcase are identical in both sentences, so the scores are identical; also "too small" → suitcase, not trophy (the referent flips)
-- ½ LSTM gates (**4th miss**, after S04 Q3, S06 Q3, drill): names right, forget gate right; input gate given no job (how much new candidate to WRITE); output gate described as content again (it's a dial: h_t = o_t · tanh(c_t), how much memory to SHOW); never said gates are sigmoid 0–1 values that only scale, never create content → **redo S04 before the S10 review**
+- ½ LSTM gates (**4th miss**, after S04 Q3, S06 Q3, drill): names right, forget gate right; input gate given no job (how much new candidate to WRITE); output gate described as content again (it's a dial: h_t = o_t · tanh(c_t), how much memory to SHOW); never said gates are sigmoid 0–1 values that only scale, never create content → ~~redo S04 before the S10 review~~ dropped by the learner (2026-12-21): LSTM internals aren't needed; focus on the Transformer architecture. Don't re-test LSTM gates.
 
 **Before you open the notes — write from memory:**
 > What are Q, K, V? What role does each play? Write out the attention formula from memory and explain each term.
@@ -361,7 +361,6 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
 > ⚠️ **Review flag:** Before this session, re-test S01 Q2 (the four-technology timeline: Word2Vec → RNN/LSTM → Attention → Transformer, with the core problem each solved). Gap identified during S01 self-evaluation — RNN/LSTM was missing and Word2Vec was misidentified as tokenization.
-> ⚠️ **Review flag:** Redo S04 (RNN & LSTM) BEFORE this session. LSTM gates missed 4 times (S04 Q3, S06 Q3, 2026-12-18 drill, S07 re-test): gates are sigmoid 0–1 dials that only scale (forget = how much old memory to keep, input = how much new candidate to write, output = how much memory to show); cₜ = fₜ·cₜ₋₁ + iₜ·new, hₜ = oₜ·tanh(cₜ).
 *Sections 15–16 in Lecture 1 notes*
 
 **This is a synthesis session. No new reading. Close your notes.**
