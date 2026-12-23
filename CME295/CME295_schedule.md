@@ -65,18 +65,18 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - [X] S06 · Self-Attention
 - [X] S07 · Query, Key, Value
 - [X] S08 · Transformer Architecture + Input Representation
-- [ ] S09 · Encoder + Decoder + Computational Tricks
+- [ ] S09 · Encoder + Decoder + Computational Tricks ★
 - [ ] S10 · End-to-End Example + Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 2: Large Language Models
 - [ ] S11 · Recap + Transformer Variants
 - [ ] S12 · BERT
-- [ ] S13 · GPT + Encoder-Decoder vs Decoder-Only
+- [ ] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [ ] S14 · Scaling Laws + What is an LLM
-- [ ] S15 · Mixture of Experts
-- [ ] S16 · RoPE & Modern Positional Embeddings
-- [ ] S17 · Sliding Window Attention + KV Cache + GQA
-- [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature
+- [ ] S15 · Mixture of Experts ★
+- [ ] S16 · RoPE & Modern Positional Embeddings ★
+- [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
+- [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - [ ] S19 · Context Window + Prompting Techniques
 - [ ] S20 · Key Takeaways (Synthesis)
 

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" font-family="system-ui, sans-serif" text-anchor="middle" role="img" aria-label="Course clock: 8 of 76 sessions done">
+<rect width="600" height="660" rx="16" fill="#fcfcfb"/>
+<text x="404.91" y="65.92" font-size="18" font-weight="700" fill="#0b0b0b">L1</text>
+<path d="M307.30 74.12A226 226 0 0 1 321.94 75.07L317.47 120.85A180 180 0 0 0 305.81 120.09Z" fill="#257de0"><title>S01 · Big Picture, Roadmap &amp; Timeline</title></path>
+<path d="M324.69 75.35A226 226 0 0 1 339.21 77.43L331.23 122.73A180 180 0 0 0 319.66 121.08Z" fill="#257de0"><title>S02 · Tokenization</title></path>
+<path d="M341.93 77.92A226 226 0 0 1 356.25 81.11L344.80 125.67A180 180 0 0 0 333.40 123.13Z" fill="#257de0"><title>S03 · Word2Vec</title></path>
+<path d="M358.92 81.82A226 226 0 0 1 372.96 86.10L358.11 129.64A180 180 0 0 0 346.93 126.23Z" fill="#257de0"><title>S04 · RNN &amp; LSTM</title></path>
+<path d="M375.57 87.01A226 226 0 0 1 389.23 92.36L371.07 134.62A180 180 0 0 0 360.19 130.36Z" fill="#257de0"><title>S05 · Attention</title></path>
+<path d="M391.76 93.47A226 226 0 0 1 404.97 99.86L383.61 140.59A180 180 0 0 0 373.08 135.50Z" fill="#257de0"><title>S06 · Self-Attention</title></path>
+<path d="M407.41 101.16A226 226 0 0 1 420.09 108.54L395.64 147.51A180 180 0 0 0 385.55 141.63Z" fill="#257de0"><title>S07 · Query, Key, Value</title></path>
+<path d="M422.42 110.03A226 226 0 0 1 434.49 118.37L407.11 155.34A180 180 0 0 0 397.50 148.69Z" fill="#257de0"><title>S08 · Transformer Architecture + Input Representation</title></path>
+<path d="M436.70 120.03A226 226 0 0 1 448.09 129.28L417.95 164.03A180 180 0 0 0 408.87 156.66Z" fill="#f47230"><title>S09 · Encoder + Decoder + Computational Tricks</title></path>
+<circle cx="448.77" cy="116.80" r="4" fill="#0b0b0b"/>
+<path d="M409.69 164.93L375.38 196.55L385.78 205.00Z" fill="#0b0b0b"/>
+<path d="M450.16 131.10A226 226 0 0 1 460.81 141.20L428.08 173.52A180 180 0 0 0 419.60 165.48Z" fill="#dcdbd6"><title>S10 · End-to-End Example + Key Takeaways (Synthesis)</title></path>
+<text x="547.45" y="219.91" font-size="18" font-weight="400" fill="#52514e">L2</text>
+<path d="M470.72 151.91A226 226 0 0 1 479.97 163.30L443.34 191.13A180 180 0 0 0 435.97 182.05Z" fill="#dcdbd6"><title>S11 · Recap + Transformer Variants</title></path>
+<path d="M481.63 165.51A226 226 0 0 1 489.97 177.58L451.31 202.50A180 180 0 0 0 444.66 192.89Z" fill="#dcdbd6"><title>S12 · BERT</title></path>
+<path d="M491.46 179.91A226 226 0 0 1 498.84 192.59L458.37 214.45A180 180 0 0 0 452.49 204.36Z" fill="#dcdbd6"><title>S13 · GPT + Encoder-Decoder vs Decoder-Only</title></path>
+<circle cx="503.89" cy="181.16" r="4" fill="#0b0b0b"/>
+<path d="M500.14 195.03A226 226 0 0 1 506.53 208.24L464.50 226.92A180 180 0 0 0 459.41 216.39Z" fill="#dcdbd6"><title>S14 · Scaling Laws + What is an LLM</title></path>
+<path d="M507.64 210.77A226 226 0 0 1 512.99 224.43L469.64 239.81A180 180 0 0 0 465.38 228.93Z" fill="#dcdbd6"><title>S15 · Mixture of Experts</title></path>
+<circle cx="519.74" cy="213.91" r="4" fill="#0b0b0b"/>
+<path d="M513.90 227.04A226 226 0 0 1 518.18 241.08L473.77 253.07A180 180 0 0 0 470.36 241.89Z" fill="#dcdbd6"><title>S16 · RoPE &amp; Modern Positional Embeddings</title></path>
+<circle cx="525.72" cy="231.10" r="4" fill="#0b0b0b"/>
+<path d="M518.89 243.75A226 226 0 0 1 522.08 258.07L476.87 266.60A180 180 0 0 0 474.33 255.20Z" fill="#dcdbd6"><title>S17 · Sliding Window Attention + KV Cache + GQA</title></path>
+<circle cx="530.36" cy="248.71" r="4" fill="#0b0b0b"/>
+<path d="M522.57 260.79A226 226 0 0 1 524.65 275.31L478.92 280.34A180 180 0 0 0 477.27 268.77Z" fill="#dcdbd6"><title>S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature</title></path>
+<circle cx="533.63" cy="266.62" r="4" fill="#0b0b0b"/>
+<path d="M524.93 278.06A226 226 0 0 1 525.88 292.70L479.91 294.19A180 180 0 0 0 479.15 282.53Z" fill="#dcdbd6"><title>S19 · Context Window + Prompting Techniques</title></path>
+<path d="M525.95 295.46A226 226 0 0 1 525.77 310.14L479.82 308.07A180 180 0 0 0 479.96 296.39Z" fill="#dcdbd6"><title>S20 · Key Takeaways (Synthesis)</title></path>
+<text x="531.28" y="429.11" font-size="18" font-weight="400" fill="#52514e">L3</text>
+<path d="M524.65 324.69A226 226 0 0 1 522.57 339.21L477.27 331.23A180 180 0 0 0 478.92 319.66Z" fill="#dcdbd6"><title>S21 · The Two-Phase Pipeline + Pre-Training Objective</title></path>
+<path d="M522.08 341.93A226 226 0 0 1 518.89 356.25L474.33 344.80A180 180 0 0 0 476.87 333.40Z" fill="#dcdbd6"><title>S22 · Training Data</title></path>
+<path d="M518.18 358.92A226 226 0 0 1 513.90 372.96L470.36 358.11A180 180 0 0 0 473.77 346.93Z" fill="#dcdbd6"><title>S23 · Training Infrastructure + Distributed Training Strategies</title></path>
+<path d="M512.99 375.57A226 226 0 0 1 507.64 389.23L465.38 371.07A180 180 0 0 0 469.64 360.19Z" fill="#dcdbd6"><title>S24 · Numerical Precision (BF16, mixed precision)</title></path>
+<path d="M506.53 391.76A226 226 0 0 1 500.14 404.97L459.41 383.61A180 180 0 0 0 464.50 373.08Z" fill="#dcdbd6"><title>S25 · Memory Optimization Tricks</title></path>
+<path d="M498.84 407.41A226 226 0 0 1 491.46 420.09L452.49 395.64A180 180 0 0 0 458.37 385.55Z" fill="#dcdbd6"><title>S26 · The Optimizer (Adam, AdamW, LR schedule, gradient clipping)</title></path>
+<path d="M489.97 422.42A226 226 0 0 1 481.63 434.49L444.66 407.11A180 180 0 0 0 451.31 397.50Z" fill="#dcdbd6"><title>S27 · Post-Training + Supervised Fine-Tuning (SFT)</title></path>
+<path d="M479.97 436.70A226 226 0 0 1 470.72 448.09L435.97 417.95A180 180 0 0 0 443.34 408.87Z" fill="#dcdbd6"><title>S28 · RLHF</title></path>
+<path d="M468.90 450.16A226 226 0 0 1 458.80 460.81L426.48 428.08A180 180 0 0 0 434.52 419.60Z" fill="#dcdbd6"><title>S29 · DPO + LoRA / QLoRA</title></path>
+<path d="M456.82 462.74A226 226 0 0 1 445.93 472.57L416.23 437.45A180 180 0 0 0 424.90 429.61Z" fill="#dcdbd6"><title>S30 · Evaluation + Key Takeaways (Synthesis)</title></path>
+<text x="366.76" y="559.35" font-size="18" font-weight="400" fill="#52514e">L4</text>
+<path d="M434.49 481.63A226 226 0 0 1 422.42 489.97L397.50 451.31A180 180 0 0 0 407.11 444.66Z" fill="#dcdbd6"><title>S31 · Reinforcement Learning with LLMs</title></path>
+<path d="M420.09 491.46A226 226 0 0 1 407.41 498.84L385.55 458.37A180 180 0 0 0 395.64 452.49Z" fill="#dcdbd6"><title>S32 · Reinforcement Learning with LLMs</title></path>
+<path d="M404.97 500.14A226 226 0 0 1 391.76 506.53L373.08 464.50A180 180 0 0 0 383.61 459.41Z" fill="#dcdbd6"><title>S33 · Reinforcement Learning with LLMs</title></path>
+<path d="M389.23 507.64A226 226 0 0 1 375.57 512.99L360.19 469.64A180 180 0 0 0 371.07 465.38Z" fill="#dcdbd6"><title>S34 · Reinforcement Learning with LLMs</title></path>
+<path d="M372.96 513.90A226 226 0 0 1 358.92 518.18L346.93 473.77A180 180 0 0 0 358.11 470.36Z" fill="#dcdbd6"><title>S35 · Reinforcement Learning with LLMs</title></path>
+<path d="M356.25 518.89A226 226 0 0 1 341.93 522.08L333.40 476.87A180 180 0 0 0 344.80 474.33Z" fill="#dcdbd6"><title>S36 · Reinforcement Learning with LLMs</title></path>
+<path d="M339.21 522.57A226 226 0 0 1 324.69 524.65L319.66 478.92A180 180 0 0 0 331.23 477.27Z" fill="#dcdbd6"><title>S37 · Reinforcement Learning with LLMs</title></path>
+<path d="M321.94 524.93A226 226 0 0 1 307.30 525.88L305.81 479.91A180 180 0 0 0 317.47 479.15Z" fill="#dcdbd6"><title>S38 · Reinforcement Learning with LLMs</title></path>
+<path d="M304.54 525.95A226 226 0 0 1 289.86 525.77L291.93 479.82A180 180 0 0 0 303.61 479.96Z" fill="#dcdbd6"><title>S39 · Reinforcement Learning with LLMs</title></path>
+<path d="M287.10 525.63A226 226 0 0 1 272.49 524.32L278.09 478.66A180 180 0 0 0 289.73 479.71Z" fill="#dcdbd6"><title>S40 · Reinforcement Learning with LLMs</title></path>
+<text x="159.43" y="527.10" font-size="18" font-weight="400" fill="#52514e">L5</text>
+<path d="M258.07 522.08A226 226 0 0 1 243.75 518.89L255.20 474.33A180 180 0 0 0 266.60 476.87Z" fill="#dcdbd6"><title>S41 · LLM Systems</title></path>
+<path d="M241.08 518.18A226 226 0 0 1 227.04 513.90L241.89 470.36A180 180 0 0 0 253.07 473.77Z" fill="#dcdbd6"><title>S42 · LLM Systems</title></path>
+<path d="M224.43 512.99A226 226 0 0 1 210.77 507.64L228.93 465.38A180 180 0 0 0 239.81 469.64Z" fill="#dcdbd6"><title>S43 · LLM Systems</title></path>
+<path d="M208.24 506.53A226 226 0 0 1 195.03 500.14L216.39 459.41A180 180 0 0 0 226.92 464.50Z" fill="#dcdbd6"><title>S44 · LLM Systems</title></path>
+<path d="M192.59 498.84A226 226 0 0 1 179.91 491.46L204.36 452.49A180 180 0 0 0 214.45 458.37Z" fill="#dcdbd6"><title>S45 · LLM Systems</title></path>
+<path d="M177.58 489.97A226 226 0 0 1 165.51 481.63L192.89 444.66A180 180 0 0 0 202.50 451.31Z" fill="#dcdbd6"><title>S46 · LLM Systems</title></path>
+<path d="M163.30 479.97A226 226 0 0 1 151.91 470.72L182.05 435.97A180 180 0 0 0 191.13 443.34Z" fill="#dcdbd6"><title>S47 · LLM Systems</title></path>
+<path d="M149.84 468.90A226 226 0 0 1 139.19 458.80L171.92 426.48A180 180 0 0 0 180.40 434.52Z" fill="#dcdbd6"><title>S48 · LLM Systems</title></path>
+<path d="M137.26 456.82A226 226 0 0 1 127.43 445.93L162.55 416.23A180 180 0 0 0 170.39 424.90Z" fill="#dcdbd6"><title>S49 · LLM Systems</title></path>
+<path d="M125.66 443.81A226 226 0 0 1 116.69 432.19L154.00 405.29A180 180 0 0 0 161.14 414.54Z" fill="#dcdbd6"><title>S50 · LLM Systems</title></path>
+<text x="42.26" y="353.04" font-size="18" font-weight="400" fill="#52514e">L6</text>
+<path d="M108.54 420.09A226 226 0 0 1 101.16 407.41L141.63 385.55A180 180 0 0 0 147.51 395.64Z" fill="#dcdbd6"><title>S51 · AI Agents</title></path>
+<path d="M99.86 404.97A226 226 0 0 1 93.47 391.76L135.50 373.08A180 180 0 0 0 140.59 383.61Z" fill="#dcdbd6"><title>S52 · AI Agents</title></path>
+<path d="M92.36 389.23A226 226 0 0 1 87.01 375.57L130.36 360.19A180 180 0 0 0 134.62 371.07Z" fill="#dcdbd6"><title>S53 · AI Agents</title></path>
+<path d="M86.10 372.96A226 226 0 0 1 81.82 358.92L126.23 346.93A180 180 0 0 0 129.64 358.11Z" fill="#dcdbd6"><title>S54 · AI Agents</title></path>
+<path d="M81.11 356.25A226 226 0 0 1 77.92 341.93L123.13 333.40A180 180 0 0 0 125.67 344.80Z" fill="#dcdbd6"><title>S55 · AI Agents</title></path>
+<path d="M77.43 339.21A226 226 0 0 1 75.35 324.69L121.08 319.66A180 180 0 0 0 122.73 331.23Z" fill="#dcdbd6"><title>S56 · AI Agents</title></path>
+<path d="M75.07 321.94A226 226 0 0 1 74.12 307.30L120.09 305.81A180 180 0 0 0 120.85 317.47Z" fill="#dcdbd6"><title>S57 · AI Agents</title></path>
+<path d="M74.05 304.54A226 226 0 0 1 74.23 289.86L120.18 291.93A180 180 0 0 0 120.04 303.61Z" fill="#dcdbd6"><title>S58 · AI Agents</title></path>
+<path d="M74.37 287.10A226 226 0 0 1 75.68 272.49L121.34 278.09A180 180 0 0 0 120.29 289.73Z" fill="#dcdbd6"><title>S59 · AI Agents</title></path>
+<path d="M76.03 269.75A226 226 0 0 1 78.47 255.28L123.56 264.38A180 180 0 0 0 121.62 275.91Z" fill="#dcdbd6"><title>S60 · AI Agents</title></path>
+<text x="78.90" y="165.43" font-size="18" font-weight="400" fill="#52514e">L7</text>
+<path d="M81.82 241.08A226 226 0 0 1 86.10 227.04L129.64 241.89A180 180 0 0 0 126.23 253.07Z" fill="#dcdbd6"><title>S61 · LLM Evaluation</title></path>
+<path d="M87.01 224.43A226 226 0 0 1 92.36 210.77L134.62 228.93A180 180 0 0 0 130.36 239.81Z" fill="#dcdbd6"><title>S62 · LLM Evaluation</title></path>
+<path d="M93.47 208.24A226 226 0 0 1 99.86 195.03L140.59 216.39A180 180 0 0 0 135.50 226.92Z" fill="#dcdbd6"><title>S63 · LLM Evaluation</title></path>
+<path d="M101.16 192.59A226 226 0 0 1 108.54 179.91L147.51 204.36A180 180 0 0 0 141.63 214.45Z" fill="#dcdbd6"><title>S64 · LLM Evaluation</title></path>
+<path d="M110.03 177.58A226 226 0 0 1 118.37 165.51L155.34 192.89A180 180 0 0 0 148.69 202.50Z" fill="#dcdbd6"><title>S65 · LLM Evaluation</title></path>
+<path d="M120.03 163.30A226 226 0 0 1 129.28 151.91L164.03 182.05A180 180 0 0 0 156.66 191.13Z" fill="#dcdbd6"><title>S66 · LLM Evaluation</title></path>
+<path d="M131.10 149.84A226 226 0 0 1 141.20 139.19L173.52 171.92A180 180 0 0 0 165.48 180.40Z" fill="#dcdbd6"><title>S67 · LLM Evaluation</title></path>
+<path d="M143.18 137.26A226 226 0 0 1 154.07 127.43L183.77 162.55A180 180 0 0 0 175.10 170.39Z" fill="#dcdbd6"><title>S68 · LLM Evaluation</title></path>
+<text x="213.91" y="58.55" font-size="18" font-weight="400" fill="#52514e">L8</text>
+<path d="M165.51 118.37A226 226 0 0 1 177.58 110.03L202.50 148.69A180 180 0 0 0 192.89 155.34Z" fill="#dcdbd6"><title>S69 · Diffusion LLMs</title></path>
+<path d="M179.91 108.54A226 226 0 0 1 192.59 101.16L214.45 141.63A180 180 0 0 0 204.36 147.51Z" fill="#dcdbd6"><title>S70 · Diffusion LLMs</title></path>
+<path d="M195.03 99.86A226 226 0 0 1 208.24 93.47L226.92 135.50A180 180 0 0 0 216.39 140.59Z" fill="#dcdbd6"><title>S71 · Diffusion LLMs</title></path>
+<path d="M210.77 92.36A226 226 0 0 1 224.43 87.01L239.81 130.36A180 180 0 0 0 228.93 134.62Z" fill="#dcdbd6"><title>S72 · Diffusion LLMs</title></path>
+<path d="M227.04 86.10A226 226 0 0 1 241.08 81.82L253.07 126.23A180 180 0 0 0 241.89 129.64Z" fill="#dcdbd6"><title>S73 · Diffusion LLMs</title></path>
+<path d="M243.75 81.11A226 226 0 0 1 258.07 77.92L266.60 123.13A180 180 0 0 0 255.20 125.67Z" fill="#dcdbd6"><title>S74 · Diffusion LLMs</title></path>
+<path d="M260.79 77.43A226 226 0 0 1 275.31 75.35L280.34 121.08A180 180 0 0 0 268.77 122.73Z" fill="#dcdbd6"><title>S75 · Diffusion LLMs</title></path>
+<path d="M278.06 75.07A226 226 0 0 1 292.70 74.12L294.19 120.09A180 180 0 0 0 282.53 120.85Z" fill="#dcdbd6"><title>S76 · Diffusion LLMs</title></path>
+<text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">8/76</text>
+<text x="300" y="328" font-size="18" fill="#52514e">sessions done</text>
+<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S09</text>
+<text x="300" y="386" font-size="16" fill="#52514e">Lecture 1 of 8</text>
+<rect x="70" y="616" width="16" height="16" rx="3" fill="#257de0"/><text x="94" y="630" font-size="16" text-anchor="start" fill="#52514e">Done</text>
+<rect x="175" y="616" width="16" height="16" rx="3" fill="#f47230"/><text x="199" y="630" font-size="16" text-anchor="start" fill="#52514e">Next</text>
+<rect x="280" y="616" width="16" height="16" rx="3" fill="#dcdbd6"/><text x="304" y="630" font-size="16" text-anchor="start" fill="#52514e">To do</text>
+<circle cx="398" cy="624" r="4" fill="#0b0b0b"/><text x="410" y="630" font-size="16" text-anchor="start" fill="#52514e">Core topic (deep)</text></svg>
