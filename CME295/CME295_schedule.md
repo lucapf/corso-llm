@@ -49,7 +49,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - Course page with lecture videos: <https://cme295.stanford.edu/syllabus/>. Lecture 1 is "Stanford CME295 Transformers & LLMs | Autumn 2025 | Lecture 1 - Transformer" (Stanford Online, YouTube).
 - Visual walkthroughs: Jay Alammar, *The Illustrated Transformer*; 3Blue1Brown, *Neural Networks* series, chapters on attention and transformers.
 - Primary source: Vaswani et al., *Attention Is All You Need* (2017), sections 3.1–3.5.
-- In this repo: `QKV.md`, `attention-qkv-explained.md`.
+- In this repo: `QKV.md`, `attention-qkv-explained.md`, `positional-encoding-explained.md` (read before the S10 re-test of the sinusoidal chain).
 
 ---
 
