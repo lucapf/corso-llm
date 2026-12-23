@@ -19,7 +19,26 @@ start and write it back at the end.
 1. `git pull` (on mobile the cloud session already starts from the remote; make
    sure it is on `main`).
 2. Find the first unchecked session in the Progress Tracker.
-3. Run any ⚠️ review flags for that session **first**.
+3. Run any ⚠️ review flags for that session **first**, within the review limit below.
+
+## Pace and depth (learner, 2026-12-23: overrides the sections below)
+
+Too much time went to reviews and to detail beyond the course. The goal is to
+**understand a modern Transformer architecture completely, and to finish the
+course**. Every session must cover new material.
+
+- **Core topics (go deep, full ladder, about 8 questions):** S09 encoder/decoder
+  layers, S13 GPT and decoder-only, S15 MoE, S16 RoPE, S17 KV cache and GQA,
+  S18 normalization and next-word prediction.
+- **All other sessions (light):** match the depth the lecture gives the topic.
+  At most 4 questions: the main idea and why it matters. No derivations.
+- **Review limit:** at most 2 questions, about 5 minutes, at the start of a
+  session. No retries: give the correct answer and move on.
+- **Flags:** only for core topics. A flag is re-tested **once**, then removed
+  whatever the result.
+- **Retries on new material:** one hint, core topics only.
+- **Repeat a session** only for a core topic, and only if the learner agrees.
+- Go deeper on anything when the learner asks.
 
 ## How to ask questions (one concept at a time)
 
@@ -66,7 +85,7 @@ At the end of each session, decide and state one of these:
   before advancing. Say which one, and why.
 
 Also: after every 10 sessions, gather the ✗/½ items and run a short mixed
-re-test before starting new material.
+re-test (core topics only, at most 5 questions) before starting new material.
 
 ## End of a session: "Next up" pointer
 

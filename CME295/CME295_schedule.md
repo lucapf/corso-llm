@@ -38,6 +38,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 ### Tutor rules (added 2026-12-20, full version in `../CLAUDE.md`)
 
+- **Pace and depth** (2026-12-23, full version in `../CLAUDE.md`, overrides the rules below): deep only on core architecture topics (S09, S13, S15, S16, S17, S18); every other session is light, at most 4 questions at the lecture's own depth. Reviews: at most 2 questions, no retries, each flag re-tested once. Every session covers new material.
 - **One concept per question.** Claude splits each multi-part self-evaluation question into a ladder: atomic steps, one per message, then one **chain step** that joins them in one sentence. Each step gets its own ✓ / ½ / ✗.
 - **Question wording** (2026-12-21, full version in `question_guidelines.md`): no ambiguity, full setting named, answer form stated at the end, chain step gives both ends. Reply `?` to an ambiguous question: it gets rewritten and isn't scored.
 - **Mastery gate:** advance if every chain step is ✓; advance with a ⚠️ flag if a chain step is ½ or two or more steps are ½/✗; repeat if a chain step is ✗ or a concept is missed in 3+ sessions.
@@ -49,7 +50,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - Course page with lecture videos: <https://cme295.stanford.edu/syllabus/>. Lecture 1 is "Stanford CME295 Transformers & LLMs | Autumn 2025 | Lecture 1 - Transformer" (Stanford Online, YouTube).
 - Visual walkthroughs: Jay Alammar, *The Illustrated Transformer*; 3Blue1Brown, *Neural Networks* series, chapters on attention and transformers.
 - Primary source: Vaswani et al., *Attention Is All You Need* (2017), sections 3.1–3.5.
-- In this repo: `QKV.md`, `attention-qkv-explained.md`, `positional-encoding-explained.md` (read before the S10 re-test of the sinusoidal chain).
+- In this repo: `QKV.md`, `attention-qkv-explained.md`, `positional-encoding-explained.md` (optional reference).
 
 ---
 
@@ -346,7 +347,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 ---
 
 ## S09 · Encoder + Decoder + Computational Tricks
-> ⚠️ **Review flag (from S08):** Before this session, re-say (closed-book, one line each, with a "because"): (1) in cross-attention, what the encoder's n × d_model output becomes (K, V, because the decoder's Q asks which source tokens matter); (2) shuffle with PE: why "cat"'s output changes even though "cat" stays at position 2 (the moved token's p changes → its **key** changes → q·k weight changes); (3) why one W_Q, W_K can learn "attend 2 back" at every position (R(ω·k) depends only on k, not pos).
+> Review of the S08 flags done on 2026-12-23 (below). Start directly with the new material.
 *Sections 12–14 in Lecture 1 notes*
 
 **Review warm-up (2026-12-23), the three S08 flags:**
@@ -356,7 +357,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - **3 Sinusoidal:** (a) ✗ "no, not a linear transformation" → after hint ✓ (turn = 2ω, pos cancels); **chain ½**: the rotation is absorbed by W_Q/W_K ✓, but not why one pair is enough everywhere → after hint ½: gave the right reason (R depends only on the difference) but answered "yes" to the counterfactual where R differs by position.
 - **Bad question:** chain 1 "encoder output → … → one output vector" → rewritten asking for operations only, with E and x named (it was unclear whether shapes or operations were wanted).
 
-**Status:** warm-up done; 1 and 2 recovered after hints, 3 still weak. All three are re-tested in S10 (flag already there). S09 questions **not started**: resume at encoder layer, first sublayer. No need to repeat the warm-up.
+**Status:** warm-up done; 1 and 2 recovered after hints, 3 still weak. Only the cross-attention chain is re-tested in S10. S09 questions **not started**: resume at encoder layer, first sublayer. No need to repeat the warm-up.
 
 **Before you open the notes — write from memory:**
 > What two sub-layers does each encoder layer contain? What is the purpose of residual connections? What is the causal mask in the decoder and why is it needed?
@@ -381,8 +382,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 ---
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
-> ⚠️ **Review flag (from S08):** re-say the three S08 chains closed-book: encoder output → K, V in cross-attention; shuffle + PE → moved token's key changes → weights change; sinusoidal R(ω·k) independent of pos → same weights at every position.
-> ⚠️ **Review flag:** Before this session, re-test S01 Q2 (the four-technology timeline: Word2Vec → RNN/LSTM → Attention → Transformer, with the core problem each solved). Gap identified during S01 self-evaluation — RNN/LSTM was missing and Word2Vec was misidentified as tokenization.
+> ⚠️ **Review flag (from S08), one question only:** the cross-attention chain (x → Q; encoder output → K, V → weights → output). The shuffle and sinusoidal re-tests were dropped on 2026-12-23 to keep the pace.
 *Sections 15–16 in Lecture 1 notes*
 
 **This is a synthesis session. No new reading. Close your notes.**
