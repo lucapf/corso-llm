@@ -349,6 +349,15 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 > ⚠️ **Review flag (from S08):** Before this session, re-say (closed-book, one line each, with a "because"): (1) in cross-attention, what the encoder's n × d_model output becomes (K, V, because the decoder's Q asks which source tokens matter); (2) shuffle with PE: why "cat"'s output changes even though "cat" stays at position 2 (the moved token's p changes → its **key** changes → q·k weight changes); (3) why one W_Q, W_K can learn "attend 2 back" at every position (R(ω·k) depends only on k, not pos).
 *Sections 12–14 in Lecture 1 notes*
 
+**Review warm-up (2026-12-23), the three S08 flags:**
+
+- **1 Cross-attention:** (a) K, V come from the encoder output ✓; (b) ½ gave why the decoder needs the encoder output at all, not the job of the keys → after hint ✓ ("information needed for the token to be discovered by the query"); **chain ½**: QKᵀ/√d → softmax → ·V with all shapes right, but skipped the first link (x·W_Q → Q, E·W_K → K, E·W_V → V). Learner had written K·Qᵀ (n × 1) and spotted that it doesn't fit V: fixed to Q·Kᵀ (1 × n).
+- **2 Shuffle with PE:** (a) ½ "key and value both changed" as the cause of the new score → after hint ✗ (said the score changes if only v_sat changes; wrote v = v + pos) → re-taught: p is added to x before the projections, v is not in the score; (b) numeric q·k ½ (said 4, correct 5; no working shown); (c) numeric with new k and v ✓ (9); **chain ½** stopped at k_sat → after hint ✓ through to the output, weight path and value path kept separate.
+- **3 Sinusoidal:** (a) ✗ "no, not a linear transformation" → after hint ✓ (turn = 2ω, pos cancels); **chain ½**: the rotation is absorbed by W_Q/W_K ✓, but not why one pair is enough everywhere → after hint ½: gave the right reason (R depends only on the difference) but answered "yes" to the counterfactual where R differs by position.
+- **Bad question:** chain 1 "encoder output → … → one output vector" → rewritten asking for operations only, with E and x named (it was unclear whether shapes or operations were wanted).
+
+**Status:** warm-up done; 1 and 2 recovered after hints, 3 still weak. All three are re-tested in S10 (flag already there). S09 questions **not started**: resume at encoder layer, first sublayer. No need to repeat the warm-up.
+
 **Before you open the notes — write from memory:**
 > What two sub-layers does each encoder layer contain? What is the purpose of residual connections? What is the causal mask in the decoder and why is it needed?
 
