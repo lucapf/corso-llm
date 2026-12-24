@@ -4,11 +4,11 @@
 
 ![Course clock](progress.svg)
 
-8 of 76 sessions done (11%). **Next: S09 · Encoder + Decoder + Computational Tricks**
+9 of 76 sessions done (12%). **Next: S10 · End-to-End Example + Key Takeaways (Synthesis)**
 
 | Lecture | Sessions done |
 | --- | --- |
-| L1 · Transformers ← you are here | 8/10 |
+| L1 · Transformers ← you are here | 9/10 |
 | L2 · Large Language Models | 0/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
@@ -17,4 +17,4 @@
 | L7 · LLM Evaluation | 0/8 |
 | L8 · Diffusion LLMs | 0/8 |
 
-Core topics (deep): 0 of 6 done: S09, S13, S15, S16, S17, S18.
+Core topics (deep): 1 of 6 done: S09, S13, S15, S16, S17, S18.

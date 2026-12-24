@@ -50,6 +50,10 @@ S10 · End-to-end example                                        total ~30 min
 - **Time:** run `date '+%F %H:%M'` when showing the agenda, and again when each item
   ends. Write the start time in the schedule's Session log straight away, so it
   survives a change of device. Never estimate the real time.
+- **Content not in the video (learner, 2026-12-24):** skip it by default, no summary
+  and no questions. Only if it is essential to understand the Transformer, give a
+  short summary first (about 80 words), then ask. Never ask about something the
+  learner hasn't been shown. Progress comes first.
 - If an item runs over its box, say so in one line and offer to cut or continue.
 
 ## Pace and depth (learner, 2026-12-23: overrides the sections below)

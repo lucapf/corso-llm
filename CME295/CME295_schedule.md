@@ -62,6 +62,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | Session | Date, start | Planned | Real | Weaknesses |
 | --- | --- | --- | --- | --- |
 | S09a | 2026-12-24 11:26 | 29 min | 27 min (video 1, questions 26) | FFN works on one token at a time; decoder layer has 3 sublayers (cross-attention left out at first) |
+| S09b | 2026-12-24 11:55 | 26 min | 19 min (reading <1, recap 2, questions 17) | Causal mask: without it the decoder copies the next word, it doesn't memorize sentence pairs |
 
 ---
 
@@ -76,7 +77,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S06 · Self-Attention
 - [X] S07 · Query, Key, Value
 - [X] S08 · Transformer Architecture + Input Representation
-- [ ] S09 · Encoder + Decoder + Computational Tricks ★
+- [X] S09 · Encoder + Decoder + Computational Tricks ★
 - [ ] S10 · End-to-End Example + Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 2: Large Language Models
@@ -381,14 +382,30 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 **Gate:** S09 stays open, continue with S09b.
 
-> ⚠️ **Flag for S09b (tested once, in the recap):** name the three sublayers of a decoder layer, in order.
-
 **Next up (S09b), causal mask and computational tricks:**
 
 - **Notes:** `CME295_1.md` §13 (masked self-attention) and §14 Computational Tricks.
 - **Video:** Lecture 1, 1:13:53–1:29:53, "Transformer architecture", if not watched yet.
 - **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated Transformer*, the parts on the encoder and decoder layers.
 - **Prime question:** during training the decoder receives the whole correct translation at once. Without the causal mask, how could it predict the next word without learning to translate? Answer: one short sentence.
+
+**S09b (2026-12-24), causal mask:** reading item took under 1 min on the clock.
+
+- **Recap 1** three decoder sublayers in order ✓ (flag closed; still says "cross self attention").
+- **Recap 2** change z_sat → FFN output for "cat" is the same ✓
+- **Q1** no mask, position "Le": which token gives the prediction away ½: "Le", then after hint "cat" (right word, but the token in the decoder input is "chat").
+- **Q2** layer norm: not scored. The learner said it wasn't in the video; a short summary was given, then the topic was dropped to keep the pace. Layer norm returns in S18. Weight tying and dropout: summarized, no questions.
+- **Chain ½** no mask → … → bad translations: direct access to the translation, so no need to predict ✓; then said the decoder memorizes sentence pairs and fails on unseen sentences ✗. Correct: it learns to copy the next word from its input; at inference that word doesn't exist yet, so there is nothing to copy.
+- **Learner rule:** skip content that isn't in the video unless it's essential (now in CLAUDE.md).
+
+**Gate: Advance with flag** (chain ½). One causal mask question added to S10.
+
+**Next up (S10), end-to-end example:**
+
+- **Video:** Lecture 1, 1:29:53–1:41:59, "Detailed example" (12 min).
+- **Notes:** `CME295_1.md` §15 End-to-End Example, §16 Key Takeaways.
+- **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated GPT-2*, the part on masked self-attention.
+- **Prime question:** when the decoder generates the first French word, which single token is in its input? Answer: its name.
 
 **Before you open the notes — write from memory:**
 > What two sub-layers does each encoder layer contain? What is the purpose of residual connections? What is the causal mask in the decoder and why is it needed?
@@ -413,6 +430,8 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 ---
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
+> ⚠️ **Review flag (from S09), one question only:** without the causal mask, what does the decoder copy in training, and why can't it at inference? (Ask one link only.)
+>
 > ⚠️ **Review flag (from S08), one question only:** the cross-attention chain (x → Q; encoder output → K, V → weights → output). The shuffle and sinusoidal re-tests were dropped on 2026-12-23 to keep the pace.
 *Sections 15–16 in Lecture 1 notes*
 
