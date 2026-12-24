@@ -61,6 +61,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 | Session | Date, start | Planned | Real | Weaknesses |
 | --- | --- | --- | --- | --- |
+| S09a | 2026-12-24 11:26 | 29 min | 27 min (video 1, questions 26) | FFN works on one token at a time; decoder layer has 3 sublayers (cross-attention left out at first) |
 
 ---
 
@@ -367,7 +368,27 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - **3 Sinusoidal:** (a) ✗ "no, not a linear transformation" → after hint ✓ (turn = 2ω, pos cancels); **chain ½**: the rotation is absorbed by W_Q/W_K ✓, but not why one pair is enough everywhere → after hint ½: gave the right reason (R depends only on the difference) but answered "yes" to the counterfactual where R differs by position.
 - **Bad question:** chain 1 "encoder output → … → one output vector" → rewritten asking for operations only, with E and x named (it was unclear whether shapes or operations were wanted).
 
-**Status:** warm-up done; 1 and 2 recovered after hints, 3 still weak. Only the cross-attention chain is re-tested in S10. S09 questions **not started**: resume at encoder layer, first sublayer. No need to repeat the warm-up.
+**Status:** warm-up done; 1 and 2 recovered after hints, 3 still weak. Only the cross-attention chain is re-tested in S10. No need to repeat the warm-up.
+
+**S09a (2026-12-24), encoder and decoder layers:** video item took 1 min on the clock (not confirmed whether the video was watched).
+
+- **Q1** first encoder sublayer = multi-head self-attention ✓
+- **Q2** which vectors the FFN uses for "cat" ½: answered z_sat; after the answer was shown, gave the right reason (only z_cat, the FFN doesn't mix tokens).
+- **Q3** y = x + f(x), f′ = 0.01 → dy/dx = 1.01 ✓ (read it as x kept intact in the forward pass; added: the gradient is kept too).
+- **Chain (decoder layer) ½:** gave the encoder layer, cross-attention and "masked" missing → after hint ✓ masked self-attention → cross-attention → FFN, add & norm after each. Wrote "cross self attention": the name is cross-attention (Q from the decoder, K and V from the encoder).
+- **Learner question:** does the FFN generate K and V for the decoder? No: it outputs one vector per token (E); each decoder layer's cross-attention computes K = E·W_K, V = E·W_V.
+- **Bad question (not scored):** Q2 "how many of the three input vectors does it use" → read as the three vectors Q, K, V → rewrote with one named vector per token (z_The, z_cat, z_sat).
+
+**Gate:** S09 stays open, continue with S09b.
+
+> ⚠️ **Flag for S09b (tested once, in the recap):** name the three sublayers of a decoder layer, in order.
+
+**Next up (S09b), causal mask and computational tricks:**
+
+- **Notes:** `CME295_1.md` §13 (masked self-attention) and §14 Computational Tricks.
+- **Video:** Lecture 1, 1:13:53–1:29:53, "Transformer architecture", if not watched yet.
+- **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated Transformer*, the parts on the encoder and decoder layers.
+- **Prime question:** during training the decoder receives the whole correct translation at once. Without the causal mask, how could it predict the next word without learning to translate? Answer: one short sentence.
 
 **Before you open the notes — write from memory:**
 > What two sub-layers does each encoder layer contain? What is the purpose of residual connections? What is the causal mask in the decoder and why is it needed?
