@@ -48,7 +48,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 ### Resources
 
-- Course page with lecture videos: <https://cme295.stanford.edu/syllabus/>. Lecture 1 is "Stanford CME295 Transformers & LLMs | Autumn 2025 | Lecture 1 - Transformer" (Stanford Online, YouTube).
+- Course page with lecture videos: <https://cme295.stanford.edu/syllabus/>. Lecture 1 is "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 1 - Transformers" (Stanford Online, YouTube).
 - Visual walkthroughs: Jay Alammar, *The Illustrated Transformer*; 3Blue1Brown, *Neural Networks* series, chapters on attention and transformers.
 - Primary source: Vaswani et al., *Attention Is All You Need* (2017), sections 3.1–3.5.
 - In this repo: `QKV.md`, `attention-qkv-explained.md`, `positional-encoding-explained.md` (optional reference).
@@ -334,7 +334,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 **Next up (S09):**
 
 - **Notes:** `CME295_1.md` §12 The Transformer Encoder, §13 The Transformer Decoder, §14 Computational Tricks.
-- **Video:** Lecture 1, 1:13:53–1:29:53, chapter "Transformer architecture" (16 min): from the encoder layer (multi-head self-attention, FFN, layer norm and residual connections) through the decoder (masked self-attention, cross-attention, FFN) and the computational tricks (scaled dot product, dropout, weight tying, layer norm vs batch norm).
+- **Video:** Lecture 1, 1:16:27–1:27:35, chapters "Transformer Encoder" to "Computational tricks" (11 min): from the encoder layer (multi-head self-attention, FFN, layer norm and residual connections) through the decoder (masked self-attention, cross-attention, FFN) and the computational tricks (scaled dot product, dropout, weight tying, layer norm vs batch norm).
 - **Extra (optional), for today's Q3 gap:** Amirhossein Kazemnejad, "Transformer Architecture: The Positional Encoding" (blog), the part proving that PE(pos + k) is a linear function of PE(pos).
 - **Prime question:** each encoder layer computes x + Sublayer(x). In a 6-layer encoder, delete the "+ x" everywhere. During training, what happens to the gradient that reaches layer 1? Answer: one short phrase. Guess before reading.
 - **First question after reading:** one encoder layer has two sublayers. What is the first one called? Answer: its name.
@@ -385,11 +385,11 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 **Next up (S09b), causal mask and computational tricks:**
 
 - **Notes:** `CME295_1.md` §13 (masked self-attention) and §14 Computational Tricks.
-- **Video:** Lecture 1, 1:13:53–1:29:53, "Transformer architecture", if not watched yet.
+- **Video:** Lecture 1, 1:16:27–1:27:35, "Transformer Encoder" to "Computational tricks", if not watched yet.
 - **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated Transformer*, the parts on the encoder and decoder layers.
 - **Prime question:** during training the decoder receives the whole correct translation at once. Without the causal mask, how could it predict the next word without learning to translate? Answer: one short sentence.
 
-**S09b (2026-12-24), causal mask:** reading item took under 1 min on the clock.
+**S09b (2026-12-24), causal mask:** reading item took under 1 min on the clock. The tutor had linked the 2025 edition of the video by mistake (S09a too); times corrected to the 2026 edition the same day.
 
 - **Recap 1** three decoder sublayers in order ✓ (flag closed; still says "cross self attention").
 - **Recap 2** change z_sat → FFN output for "cat" is the same ✓
@@ -402,7 +402,8 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 **Next up (S10), end-to-end example:**
 
-- **Video:** Lecture 1, 1:29:53–1:41:59, "Detailed example" (12 min).
+- **Video:** Lecture 1, 1:27:35–1:44:28, "End-to-end example" (17 min).
+- **Deep dive:** `deep-dives/layer-norm.md` (5 min). With it, S10 has 3 questions, one of them on the card.
 - **Notes:** `CME295_1.md` §15 End-to-End Example, §16 Key Takeaways.
 - **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated GPT-2*, the part on masked self-attention.
 - **Prime question:** when the decoder generates the first French word, which single token is in its input? Answer: its name.

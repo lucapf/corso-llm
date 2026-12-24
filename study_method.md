@@ -51,6 +51,10 @@ The main risk is never reaching the end, so progress comes before perfection.
 6. **Close:** give the real time against the plan (measured, without breaks) and 1–3
    bullets with the weaknesses, decide whether to advance, write "Next up", save.
 
+If the material explains something essential too briefly, prepare a one-page card (about 300
+words, one example) to read right after the input. At most one per session, and its question
+replaces another one.
+
 If a core topic doesn't fit in about 35 minutes, split it into two sittings.
 
 If the learner asks a question, answer it first and then go back to the session. If
