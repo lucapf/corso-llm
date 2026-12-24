@@ -41,12 +41,17 @@ The main risk is never reaching the end, so progress comes before perfection.
 
 ## 3. How a session runs
 
-1. **Where am I:** one line with sessions done, current lecture and today's topic.
-2. **Review:** the open flags, within the limit above.
-3. **Input:** read the notes or watch one short part of the video, if not done before.
+1. **Agenda:** one line with sessions done, then a time-boxed plan of about 30 min:
+   topic; what to watch (from–to) or read, with minutes; recap of the previous session
+   (2 questions, 5 min); questions on the topic (4 questions, 10 min). Note the start time.
+2. **Input:** read the notes or watch one short part of the video.
+3. **Review:** the previous session and open flags, within the limit above.
 4. **Recall:** close everything and say the main idea from memory.
 5. **Questions:** one per message, with feedback after each answer.
-6. **Close:** decide whether to advance, write "Next up", save.
+6. **Close:** give the real time against the plan (measured, without breaks) and 1–3
+   bullets with the weaknesses, decide whether to advance, write "Next up", save.
+
+If a core topic doesn't fit in about 35 minutes, split it into two sittings.
 
 If the learner asks a question, answer it first and then go back to the session. If
 they ask how much is left, give a number.

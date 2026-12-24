@@ -38,11 +38,12 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 
 ### Tutor rules (added 2026-12-20, full version in `../CLAUDE.md`)
 
+- **Agenda** (2026-12-24, replaces the minute-by-minute boxes above): every session opens with a time-boxed agenda of about 30 min (topic, video or reading, recap of the previous session, questions on the topic) and closes with the real time and the weaknesses.
 - **Pace and depth** (2026-12-23, full version in `../CLAUDE.md`, overrides the rules below): deep only on core architecture topics (S09, S13, S15, S16, S17, S18); every other session is light, at most 4 questions at the lecture's own depth. Reviews: at most 2 questions, no retries, each flag re-tested once. Every session covers new material.
 - **One concept per question.** Claude splits each multi-part self-evaluation question into a ladder: atomic steps, one per message, then one **chain step** that joins them in one sentence. Each step gets its own ✓ / ½ / ✗.
 - **Question wording** (2026-12-21, full version in `question_guidelines.md`): no ambiguity, full setting named, answer form stated at the end, chain step gives both ends. Reply `?` to an ambiguous question: it gets rewritten and isn't scored.
 - **Mastery gate:** advance if every chain step is ✓; advance with a ⚠️ flag if a chain step is ½ or two or more steps are ½/✗; repeat if a chain step is ✗ or a concept is missed in 3+ sessions.
-- **Next up:** every session ends with notes sections, the video segment (by topic), one extra source aimed at today's gap, and a prime question.
+- **Next up:** every session ends with notes sections, the video segment (times from `video_chapters.md`), one extra source aimed at today's gap, and a prime question.
 - **State:** this file is the single source of truth. Pull before a session; commit and push to `main` after it (desktop or mobile).
 
 ### Resources
@@ -51,6 +52,15 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 - Visual walkthroughs: Jay Alammar, *The Illustrated Transformer*; 3Blue1Brown, *Neural Networks* series, chapters on attention and transformers.
 - Primary source: Vaswani et al., *Attention Is All You Need* (2017), sections 3.1–3.5.
 - In this repo: `QKV.md`, `attention-qkv-explained.md`, `positional-encoding-explained.md` (optional reference).
+
+---
+
+## Session log
+
+One row per sitting, from 2026-12-24. Start is written when the agenda is shown; the rest at the close. Real time leaves out breaks.
+
+| Session | Date, start | Planned | Real | Weaknesses |
+| --- | --- | --- | --- | --- |
 
 ---
 
@@ -322,7 +332,7 @@ You haven't taken notes on these yet. Watch first, then reconstruct.
 **Next up (S09):**
 
 - **Notes:** `CME295_1.md` §12 The Transformer Encoder, §13 The Transformer Decoder, §14 Computational Tricks.
-- **Video:** Lecture 1, from the encoder layer (multi-head self-attention, FFN, layer norm and residual connections) through the decoder (masked self-attention, cross-attention, FFN) and the computational tricks (scaled dot product, dropout, weight tying, layer norm vs batch norm). Paste the start timestamp in the chat so it can be saved here.
+- **Video:** Lecture 1, 1:13:53–1:29:53, chapter "Transformer architecture" (16 min): from the encoder layer (multi-head self-attention, FFN, layer norm and residual connections) through the decoder (masked self-attention, cross-attention, FFN) and the computational tricks (scaled dot product, dropout, weight tying, layer norm vs batch norm).
 - **Extra (optional), for today's Q3 gap:** Amirhossein Kazemnejad, "Transformer Architecture: The Positional Encoding" (blog), the part proving that PE(pos + k) is a linear function of PE(pos).
 - **Prime question:** each encoder layer computes x + Sublayer(x). In a 6-layer encoder, delete the "+ x" everywhere. During training, what happens to the gradient that reaches layer 1? Answer: one short phrase. Guess before reading.
 - **First question after reading:** one encoder layer has two sublayers. What is the first one called? Answer: its name.
