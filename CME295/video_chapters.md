@@ -25,16 +25,20 @@ Matched by chapter title. "—" = no matching chapter: use the notes instead.
 | S21 | L3 0:03:36–0:17:15 Pretraining → Cross-entropy loss | 14 |
 | S22 | L3 0:17:15–0:22:18 Data mixtures | 5 |
 | S23 | L5 0:50:48–1:06:10 Distributed training → Context parallelism (CP) | 15 |
-| S24 | — |  |
-| S25 | — |  |
-| S26 | — |  |
-| S27 | L3 0:31:47–0:40:15 Supervised finetuning (SFT) | 8 |
-| S28 | L3 0:46:37–1:05:38 Preference tuning → Reinforcement Learning from Human Feedback (RLHF) | 19 |
-| S29 | L3 1:05:38–1:12:08 Direct Preference Preference Optimization (DPO); then L3 0:40:15–0:46:37 Low-Rank Adaptation (LoRA) | 6 + 6 |
+| S24 | L3 0:22:18–0:31:47 Midtraining → Long context training | 9 |
+| S25 | L3 0:31:47–0:46:37 Supervised finetuning (SFT) → Low-Rank Adaptation (LoRA) | 15 |
+| S26 | L3 0:46:37–1:01:49 Preference tuning → Bradley-Terry formulation | 15 |
+| S27 | L3 1:01:49–1:12:08 RLHF → Direct Preference Optimization (DPO) | 10 |
+| S28 | L3 1:12:08–1:20:56 Reasoning | 9 |
+| S29 | L3 1:20:56–1:27:47 GRPO → On-Policy Distillation (OPD) | 7 |
 | S30 | L3 1:27:47–1:44:31 End-to-end example | 17 |
+| S77 | L9 0:37:35–0:54:03 Multimodality | 16 |
+| S78 | L9 0:54:03–1:09:31 Jev and decision models → Other research directions | 15 |
+| S80 | L9 1:41:00–1:44:06, inside Closing thoughts: where to find news | 3 |
 
-S31 onwards: take the next unwatched chapters of Lectures 4–8, about 10 min per session.
-Lecture 9 isn't in the schedule.
+S31–S76: take the next unwatched chapters of Lectures 4–8, about 10 min per session.
+The recaps in L9 0:00:59–0:37:35 go at the end of each lecture's synthesis session (S10, S20,
+S30, S40, S50, S60, S68, S76).
 
 ## Lecture 1: Transformers
 

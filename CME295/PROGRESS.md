@@ -4,7 +4,7 @@
 
 ![Course clock](progress.svg)
 
-9 of 76 sessions done (12%). **Next: S10 · End-to-End Example + Key Takeaways (Synthesis)**
+9 of 80 sessions done (11%). **Next: S10 · End-to-End Example + Key Takeaways (Synthesis)**
 
 | Lecture | Sessions done |
 | --- | --- |
@@ -16,5 +16,6 @@
 | L6 · AI Agents | 0/10 |
 | L7 · LLM Evaluation | 0/8 |
 | L8 · Diffusion LLMs | 0/8 |
+| L9 · Trending Topics + End of Course | 0/4 |
 
 Core topics (deep): 1 of 6 done: S09, S13, S15, S16, S17, S18.

@@ -15,6 +15,7 @@ start and write it back at the end.
 - `CME295/question_guidelines.md`: how every question must be worded.
 - `CME295/video_chapters.md`: chapter times of the 9 lecture videos (Autumn 2026), and which part
   belongs to each session.
+- `CME295/questionnaire.md`: 5 questions per lecture, for the final questionnaire (S79–S80).
 - `CME295/deep-dives/`: short cards on essential topics the video covers too briefly.
 - `study_method.md`: the generic version of this method, for other courses.
 - `CME295/PROGRESS.md`, `CME295/progress.svg`: the course clock (where the learner
@@ -149,6 +150,14 @@ Close every session with these three parts, in this order:
      general reading list (see Resources in the schedule).
    - **Prime question:** one question to think about before the next session
      (pretesting improves later learning, even when the guess is wrong).
+
+## Synthesis sessions and end of course (learner, 2026-12-25)
+
+- **Topics follow the 2026 videos.** Old topics without a video are optional, not sessions.
+- **Synthesis sessions** (S10, S20, S30, S40, S50, S60, S68, S76): first recall from memory, then that
+  lecture's recap in Lecture 9 (times in the schedule), then add its 5 questions to
+  `CME295/questionnaire.md`. Split the session if it goes over 35 min.
+- **End of course:** S79–S80 and the paper routine are described at the end of the schedule.
 
 ## Save state
 

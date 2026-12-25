@@ -1,6 +1,6 @@
 # CME295 — 30-Minute Daily Learning Schedule
 
-> **Program:** ~76 sessions · 5 days/week · ~15 weeks to completion  
+> **Program:** 80 sessions · 5 days/week · ~16 weeks to completion  
 > **Principle:** You learn by generating, not by consuming. Close the source before you write.
 
 ---
@@ -96,12 +96,12 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [ ] S21 · The Two-Phase Pipeline + Pre-Training Objective
 - [ ] S22 · Training Data
 - [ ] S23 · Training Infrastructure + Distributed Training Strategies
-- [ ] S24 · Numerical Precision (BF16, mixed precision)
-- [ ] S25 · Memory Optimization Tricks
-- [ ] S26 · The Optimizer (Adam, AdamW, LR schedule, gradient clipping)
-- [ ] S27 · Post-Training + Supervised Fine-Tuning (SFT)
-- [ ] S28 · RLHF
-- [ ] S29 · DPO + LoRA / QLoRA
+- [ ] S24 · Mid-Training + Long-Context Training (YaRN)
+- [ ] S25 · Supervised Fine-Tuning (SFT) + LoRA
+- [ ] S26 · Preference Tuning + Reward Model
+- [ ] S27 · RLHF + DPO
+- [ ] S28 · Reasoning Models
+- [ ] S29 · GRPO + On-Policy Distillation (overview)
 - [ ] S30 · Evaluation + Key Takeaways (Synthesis)
 
 ### Phase 2 — Lecture 4: Reinforcement Learning with LLMs
@@ -118,6 +118,85 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 ### Phase 2 — Lecture 8: Diffusion LLMs
 - [ ] S69–S76 · (8 sessions)
+
+### Phase 3 — Lecture 9: Trending Topics + End of Course
+- [ ] S77 · Multimodality (images as tokens)
+- [ ] S78 · Decision Models + Looped Transformers + Other Directions
+- [ ] S79 · Final Questionnaire, Lectures 1–4
+- [ ] S80 · Final Questionnaire, Lectures 5–8 + Next Steps
+
+---
+
+## Topics to explore in depth (from the 2026 transcripts, 2026-12-24)
+
+Chosen after reading the transcripts of all 9 lectures (`videos/transcripts/L1–L9.txt`, local only).
+They are the **first reference** for what the lectures say; `CME295_1.md` comes second, because it
+also has material that isn't in the 2026 videos. Rule for choosing: essential to a modern
+Transformer, **and** too brief in the video. Everything else stays light.
+
+### A. Core architecture: go deep
+
+| When | Topic | Lecture | What the video leaves out | How |
+| --- | --- | --- | --- | --- |
+| S10 | Layer normalization | L1 1:23:55 | What it computes | Card ready: `deep-dives/layer-norm.md` |
+| S13 ★ | The feed-forward layer, and where the parameters are | L1 1:17:45, 1:36:20, 1:40:50 | It says most parameters are here, without counting them. Activation functions aren't named (modern models use SwiGLU) | Card to write: count one decoder block |
+| S15 ★ | MoE routing and load balancing | L2 0:36:03–0:42:30 | Little: routing collapse, the extra loss and shared experts are all explained | Questions only, no card (the video is already 17 min) |
+| S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card to write: 2-D example with numbers. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
+| S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card to write: cache size for one model, with MHA, GQA and MLA |
+| S18 ★ | Pre-norm and RMSNorm | L2 1:18:13–1:21:09 | 3 min for both, no numbers | Add an RMSNorm example to the layer norm card |
+
+### B. Later lectures: worth more than the light treatment
+
+In order of importance for the goal. No cards for now: use the video and the questions.
+
+| Lecture | Topic | Minutes | Why |
+| --- | --- | --- | --- |
+| L5 | Flash attention: compute the softmax piece by piece, so the N×N matrix is never stored | 0:09:12–0:50:48 | Same result, less memory traffic. Split into 3 sessions |
+| L5 | Memory-bound or compute-bound (roofline) | 1:15:50–1:22:49 | Explains why decoding is slow, so why KV cache, GQA and speculative decoding exist |
+| L5 | Speculative decoding | 1:32:40–1:45:27 | Idea and accept/reject rule; skip the proof (1:36–1:44) |
+| L3 (S24) | Long-context training and YaRN | 0:23:41–0:31:47 | Follows directly from RoPE |
+| L4 | Policy gradient → advantage → clipping → GRPO | 0:12:23–1:22:41 | How reasoning models are trained. Learn the chain of reasons, not the formulas |
+| L4 | On-policy distillation | 1:25:17–1:43:26 | New in 2026, used by recent open models |
+| L8 | Masked diffusion: masking, remasking, speed | 0:38:23–0:48:55, 1:22:39–1:42:38 | The main alternative to one token at a time |
+| L6 | Tool calling in 3 steps, and the ReAct loop | 0:44:31–1:02:30, 1:24:26–1:29:02 | The basis of every agent |
+| L7 | LLM-as-a-judge and its biases; pass@k | 0:33:48–0:53:34, 0:17:14–0:28:55 | The evaluation tools most useful in practice |
+| L9 | Images as tokens (ViT); looped Transformers | 0:37:35–0:49:00, 1:06:08–1:07:54 | The same Transformer beyond text (S77, S78) |
+
+### C. Keep light or skip
+
+- Skip: the ELBO and loss derivations (L8 1:01:37–1:22:39), the speculative decoding proof, the
+  sine/cosine derivation (L2 0:50–0:56), BLEU and METEOR (L7 0:28:55–0:33:48).
+- **Not in the 2026 videos**, only in the notes: numerical precision, gradient checkpointing and
+  accumulation, the optimizer, QLoRA and adapter merging (all moved to "Optional: training
+  mechanics", after S30), the deduplication and filtering steps (S22), perplexity (S30).
+
+### Decisions (learner, 2026-12-25)
+
+- **Follow the 2026 videos.** S24–S29 now follow Lecture 3 in order (0:22:18–1:27:47), including
+  the two parts no session covered. The old S24–S26 (precision, memory tricks, optimizer) had no
+  video of their own; flash attention stays in Lecture 5.
+- **Lecture recaps:** each synthesis session ends with that lecture's part of the L9 recap,
+  watched after recalling from memory (times are at each synthesis session).
+- **End of course:** a questionnaire on everything, a way to keep up with papers, a small project.
+
+### Transcript check
+
+Complete: every lecture runs to the end, the times are in order, and three clips transcribed again
+matched. Made by a small speech model, so technical words are often wrong. Formulas are unreliable:
+check them on the slide.
+
+| Written | Means | Written | Means |
+| --- | --- | --- | --- |
+| laws, last function | loss, loss function | HPM, S-TRAM, S run | HBM, SRAM |
+| Laura | LoRA | reach point | ridge point |
+| RUP, alibi | RoPE, ALiBi | atom optimizer | Adam |
+| fit for a / feed for neural network | feed-forward network | page detention | paged attention |
+| mass self-attention, mass token | masked self-attention, mask token | elbow | ELBO |
+| context route | context rot | by-encoder | bi-encoder |
+| DAPL | DAPO | Wort to Vec, for to veg | Word2vec |
+
+Two places to watch: at L2 1:16 the first "group query attention" is **multi-query** attention (the
+slide says MQA, 1 group); at L5 1:42:45 "t of x minus t of x" is t(x) − d(x).
 
 ---
 
@@ -431,6 +510,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 ---
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
+> 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 1, L9 0:00:59–0:05:38 (5 min). Lecture 1's questions are already written. Too much for one sitting: S10a = example + layer norm card, S10b = synthesis + recap.
 > ⚠️ **Review flag (from S09), one question only:** without the causal mask, what does the decoder copy in training, and why can't it at inference? (Ask one link only.)
 >
 > ⚠️ **Review flag (from S08), one question only:** the cross-attention chain (x → Q; encoder output → K, V → weights → output). The shuffle and sinusoidal re-tests were dropped on 2026-12-23 to keep the pace.
@@ -524,6 +604,8 @@ Then open notes and check.
 ---
 
 ## S13 · GPT + Encoder-Decoder vs Decoder-Only
+> 🔎 **Before this session:** write the feed-forward card (count the parameters of one decoder block). See "Topics to explore in depth".
+
 *Sections 4–5 in Lecture 2 notes*
 
 **Before you open the notes — write from memory:**
@@ -599,6 +681,8 @@ Then open notes and check.
 ---
 
 ## S16 · RoPE & Modern Positional Embeddings
+> 🔎 **Before this session:** split into S16a and S16b; write the RoPE card for S16b. See "Topics to explore in depth".
+
 *Section 9 in Lecture 2 notes*
 
 **Before you open the notes — write from memory:**
@@ -621,6 +705,8 @@ Then open notes and check.
 ---
 
 ## S17 · Sliding Window Attention + KV Cache + GQA
+> 🔎 **Before this session:** write the KV cache size card; add MLA (L5 1:30:43–1:32:40). See "Topics to explore in depth".
+
 *Section 10 in Lecture 2 notes*
 
 **Before you open the notes — write from memory:**
@@ -643,6 +729,8 @@ Then open notes and check.
 ---
 
 ## S18 · Normalization + Next Word Prediction + Temperature
+> 🔎 **Before this session:** add an RMSNorm example to `deep-dives/layer-norm.md`. See "Topics to explore in depth".
+
 *Sections 11–13 in Lecture 2 notes*
 
 **Before you open the notes — write from memory:**
@@ -687,6 +775,7 @@ Then open notes and check.
 ---
 
 ## S20 · Key Takeaways — Lecture 2 Synthesis
+> 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
 *Section 16 in Lecture 2 notes*
 
 **No reading first. Close everything and fill this pipeline from memory:**
@@ -792,150 +881,134 @@ Transformer (2017)
 
 ---
 
-## S24 · Numerical Precision
-*Section 6 in Lecture 3 notes*
+## S24 · Mid-Training + Long-Context Training
+*Video: L3 0:22:18–0:31:47. Notes: none (review RoPE, S16)*
 
-**Before you open the notes — write from memory:**
-> What is the difference between FP32, FP16, and BF16? Why does BF16 beat FP16 for training? What is mixed precision training?
+**Before you watch — write from memory:**
+> RoPE has no learned parameters. Why might a model trained on 4,000 tokens still fail at 128,000?
 
 **Self-Evaluation Questions:**
 
-1. **Why precision matters:** Why does storing a parameter in 16 bits instead of 32 bits matter at the scale of a 70B parameter model?
+1. **Mid-training:** What changes compared with pre-training: the training objective or the data? Give the reason in one sentence.
    - ✓ / ✗
 
-2. **FP16 vs BF16:** Both are 16-bit. BF16 won. What specific property of FP16 makes it dangerous for training, and why doesn't BF16 have this problem?
+2. **Long context:** RoPE can compute a rotation for any position. Why does a model trained only on short sequences still get confused by long ones?
    - ✓ / ✗
 
-3. **Mixed precision:** Which parts of training use BF16 and which use FP32? Why can't optimizer states also use BF16?
+3. **YaRN idea:** What do RoPE extension methods such as YaRN change, and what does this do to the long position differences?
    - ✓ / ✗
 
-4. **The analogy:** BF16 is like writing measurements in meters with 2 decimal places. Explain in your own words what this analogy captures about the precision/range tradeoff.
+4. **Two difficulties:** Name the compute problem and the data problem of long-context training.
    - ✓ / ✗
 
 ---
 
-## S25 · Memory Optimization Tricks
-*Section 7 in Lecture 3 notes*
+## S25 · SFT + LoRA
+*Video: L3 0:31:47–0:46:37. Notes: sections 9, 10 and 13 in Lecture 3 notes*
 
-**Before you open the notes — write from memory:**
-> What is gradient checkpointing and what does it trade? What is gradient accumulation and when do you need it? What problem does Flash Attention solve?
+**Before you watch — write from memory:**
+> Why can't a base model answer questions helpfully? What data does SFT use? Which weights does LoRA train?
 
 **Self-Evaluation Questions:**
 
-1. **Gradient checkpointing:** What are activations and why do they consume so much memory? What does gradient checkpointing do with them? What is the compute cost?
+1. **Base model failure:** Asked "Can I put my teddy bear in the washer?", a pre-trained model continues the text instead of answering. What in its training causes this?
    - ✓ / ✗
 
-2. **Gradient accumulation:** You want to train with effective batch size 1024 but only 128 fit in GPU memory. Walk through the micro-batch accumulation process step by step.
+2. **SFT loss:** Which tokens contribute to the SFT loss, the prompt or the answer? Why?
    - ✓ / ✗
 
-3. **Flash Attention:** Standard attention stores an N×N matrix. What does Flash Attention do instead? What is the memory complexity change?
+3. **LoRA math:** `ΔW = A × B`. For a 4096×4096 weight matrix and rank r=8, how many parameters are in ΔW, and how many in A and B together?
    - ✓ / ✗
 
-4. **Connect:** These three tricks (checkpointing, accumulation, Flash Attention) each target a different memory bottleneck. For each, name the specific thing it reduces.
+4. **LoRA, why:** What stays frozen during LoRA fine-tuning, and what does that save?
    - ✓ / ✗
 
 ---
 
-## S26 · The Optimizer
-*Section 8 in Lecture 3 notes*
+## S26 · Preference Tuning + Reward Model
+*Video: L3 0:46:37–1:01:49. Notes: section 11, steps 1–2, in Lecture 3 notes*
 
-**Before you open the notes — write from memory:**
-> What is the Adam update rule? What do the first and second moments track? What bug does AdamW fix? What does the learning rate schedule look like?
+**Before you watch — write from memory:**
+> What does SFT leave unsolved? What does a preference pair contain?
 
 **Self-Evaluation Questions:**
 
-1. **Gradient descent:** Write the basic weight update rule. What does the learning rate control? What goes wrong if it's too high? Too low?
+1. **Why SFT isn't enough:** SFT only shows the model good answers. What does a preference pair add?
    - ✓ / ✗
 
-2. **Adam:** Explain the two moment estimates (m and v) and what each one does to the update. Why is per-parameter learning rate adaptation useful?
+2. **Reward model:** What are its input and its output?
    - ✓ / ✗
 
-3. **AdamW bug fix:** What is weight decay? What bug does standard Adam have when you add it? How does AdamW fix it?
-   - ✓ / ✗
-
-4. **LR schedule:** Sketch the learning rate curve over training. What happens during warmup and why? What happens during cosine decay and why?
-   - ✓ / ✗
-
-5. **Gradient clipping:** What problem does it prevent? What specific thing does it cap?
+3. **Bradley-Terry:** The reward model gives two answers the same score. What probability does Bradley-Terry give that the first is preferred?
    - ✓ / ✗
 
 ---
 
-## S27 · Post-Training + SFT
-*Sections 9–10 in Lecture 3 notes*
+## S27 · RLHF + DPO
+*Video: L3 1:01:49–1:12:08. Notes: section 11, step 3, and section 12 in Lecture 3 notes*
 
-**Before you open the notes — write from memory:**
-> Why can't a base model answer questions helpfully? What is SFT? What format does SFT data use? What is the key finding about data quality vs. quantity?
+**Before you watch — write from memory:**
+> How does the reward model change the LLM? What does DPO remove?
 
 **Self-Evaluation Questions:**
 
-1. **Base model failure mode:** Why would a base model, when asked "What is the capital of France?", continue with more questions instead of answering? What specifically causes this?
+1. **RLHF:** Which model's weights are updated in the reinforcement learning step, the LLM's or the reward model's?
    - ✓ / ✗
 
-2. **SFT mechanics:** What is in an SFT dataset? Which tokens contribute to the loss during training and which are masked? Why mask the instructions?
+2. **Reward hacking:** Give one example of the LLM gaming the reward model. What does the KL penalty compare, and how does that limit the problem?
    - ✓ / ✗
 
-3. **Chat template:** Write a sample chat template with system/user/assistant tokens for a simple Q&A. What does the model learn from this format?
-   - ✓ / ✗
-
-4. **Quality vs. quantity:** The Alpaca result showed 52,000 high-quality examples produced surprisingly capable behavior. Why does data quality matter more than scale at the SFT stage?
+3. **DPO:** Which RLHF component does DPO remove, and what data does it train on directly?
    - ✓ / ✗
 
 ---
 
-## S28 · RLHF
-*Section 11 in Lecture 3 notes*
+## S28 · Reasoning Models
+*Video: L3 1:12:08–1:20:56. Notes: none*
 
-**Before you open the notes — write from memory:**
-> What problem does RLHF solve that SFT leaves open? What are the three steps of RLHF? What is the KL penalty and why is it needed?
+**Before you watch — write from memory:**
+> How is asking for a chain of thought in the prompt different from a model that reasons by itself?
 
 **Self-Evaluation Questions:**
 
-1. **Why SFT isn't enough:** Name two specific failure modes that remain after SFT. Why is "human preference" hard to encode as a simple loss function?
+1. **From prompt to training:** What is the limit of chain-of-thought prompting that reasoning models remove?
    - ✓ / ✗
 
-2. **Three steps:** Describe each RLHF step in sequence: what data is collected, what model is trained, and what the output is.
+2. **Verifiable rewards:** Why can math and coding answers be rewarded without a reward model?
    - ✓ / ✗
 
-3. **Reward model:** What is the reward model? What is it initialized from? What does its output represent?
+3. **Reward design:** Which two things does the reward described in the lecture check?
    - ✓ / ✗
 
-4. **Reward hacking + KL penalty:** What is reward hacking? Walk through a concrete example of how the model could "game" the reward model. How does the KL penalty prevent this?
+4. **Cost:** Why do you pay for reasoning tokens even when you can't see them?
    - ✓ / ✗
 
 ---
 
-## S29 · DPO + LoRA / QLoRA
-*Sections 12–13 in Lecture 3 notes*
+## S29 · GRPO + On-Policy Distillation (overview)
+*Video: L3 1:20:56–1:27:47. Notes: none; the details come in Lecture 4*
 
-**Before you open the notes — write from memory:**
-> What is DPO's core insight? How does it train without a reward model? What is LoRA's mathematical idea? What does QLoRA add?
+**Before you watch — write from memory:**
+> If you sample several answers to the same question, how could you tell which ones to reinforce without a value model?
 
 **Self-Evaluation Questions:**
 
-1. **DPO insight:** What mathematical relationship does DPO exploit? In plain words: what does it train the model to do with (chosen, rejected) pairs?
+1. **GRPO:** An answer's advantage is measured relative to what?
    - ✓ / ✗
 
-2. **RLHF vs DPO:** Complete from memory:
-   | | RLHF | DPO |
-   |---|---|---|
-   | Reward model needed? | | |
-   | RL algorithm | | |
-   | Stability | | |
+2. **Sparse signal:** GRPO rewards the whole answer. What can't the model learn from that signal alone?
    - ✓ / ✗
 
-3. **LoRA math:** `ΔW = A × B`. What are the dimensions of A and B for a 4096×4096 weight matrix with rank r=8? How many parameters are in ΔW vs in A and B together?
+3. **On-policy distillation:** Who generates the tokens, and who evaluates each of them?
    - ✓ / ✗
 
-4. **QLoRA:** What two techniques does QLoRA combine? What memory reduction does it achieve for a 70B model (from ~280 GB to ~?)?
-   - ✓ / ✗
-
-5. **Adapter merging:** After LoRA fine-tuning, how do you deploy the model without added inference overhead?
+4. **Chain:** SFT is dense but off-policy; GRPO is on-policy but sparse. In one sentence, how does on-policy distillation get both advantages?
    - ✓ / ✗
 
 ---
 
 ## S30 · Evaluation + Key Takeaways (Synthesis)
+> 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 3, L9 0:13:18–0:17:01 (4 min), then write that lecture's 5 questions in `questionnaire.md`.
 *Sections 14–15 in Lecture 3 notes*
 
 **No reading first. Close everything and fill this pipeline from memory:**
@@ -961,13 +1034,98 @@ Raw text corpus
 3. **LLM-as-a-judge:** What is the idea? What is the main limitation?
    - ✓ / ✗
 
-4. **Full synthesis:** Name every engineering choice listed in the "Standard choice (2026)" table (precision, optimizer, LR schedule, parallelism, memory saving, post-training, fine-tuning efficiency). No looking.
+4. **Full synthesis:** Put these in training order and say in a few words what each adds: preference tuning, pre-training, reasoning (RL), SFT, long-context training, mid-training.
    - ✓ / ✗
 
 5. **Explain to your team:** You're presenting to colleagues. How do you explain in 2 minutes why training an LLM is not just "run gradient descent and wait"? What are the three most important engineering decisions?
    - ✓ / ✗
 
 ---
+
+---
+
+## Optional: training mechanics (from the notes, no 2026 video)
+
+Old S24–S26 and the end of the old S29. Not part of the plan and not counted in the tracker. Use them
+when needed: a project that trains a model needs the optimizer, gradient accumulation and precision.
+
+### Optional · Numerical Precision
+*Section 6 in Lecture 3 notes*
+
+**Before you open the notes — write from memory:**
+> What is the difference between FP32, FP16, and BF16? Why does BF16 beat FP16 for training? What is mixed precision training?
+
+**Self-Evaluation Questions:**
+
+1. **Why precision matters:** Why does storing a parameter in 16 bits instead of 32 bits matter at the scale of a 70B parameter model?
+   - ✓ / ✗
+
+2. **FP16 vs BF16:** Both are 16-bit. BF16 won. What specific property of FP16 makes it dangerous for training, and why doesn't BF16 have this problem?
+   - ✓ / ✗
+
+3. **Mixed precision:** Which parts of training use BF16 and which use FP32? Why can't optimizer states also use BF16?
+   - ✓ / ✗
+
+4. **The analogy:** BF16 is like writing measurements in meters with 2 decimal places. Explain in your own words what this analogy captures about the precision/range tradeoff.
+   - ✓ / ✗
+
+---
+
+### Optional · Memory Optimization Tricks
+*Section 7 in Lecture 3 notes*
+
+**Before you open the notes — write from memory:**
+> What is gradient checkpointing and what does it trade? What is gradient accumulation and when do you need it? What problem does Flash Attention solve?
+
+**Self-Evaluation Questions:**
+
+1. **Gradient checkpointing:** What are activations and why do they consume so much memory? What does gradient checkpointing do with them? What is the compute cost?
+   - ✓ / ✗
+
+2. **Gradient accumulation:** You want to train with effective batch size 1024 but only 128 fit in GPU memory. Walk through the micro-batch accumulation process step by step.
+   - ✓ / ✗
+
+3. **Flash Attention:** Standard attention stores an N×N matrix. What does Flash Attention do instead? What is the memory complexity change?
+   - ✓ / ✗
+
+4. **Connect:** These three tricks (checkpointing, accumulation, Flash Attention) each target a different memory bottleneck. For each, name the specific thing it reduces.
+   - ✓ / ✗
+
+---
+
+### Optional · The Optimizer
+*Section 8 in Lecture 3 notes*
+
+**Before you open the notes — write from memory:**
+> What is the Adam update rule? What do the first and second moments track? What bug does AdamW fix? What does the learning rate schedule look like?
+
+**Self-Evaluation Questions:**
+
+1. **Gradient descent:** Write the basic weight update rule. What does the learning rate control? What goes wrong if it's too high? Too low?
+   - ✓ / ✗
+
+2. **Adam:** Explain the two moment estimates (m and v) and what each one does to the update. Why is per-parameter learning rate adaptation useful?
+   - ✓ / ✗
+
+3. **AdamW bug fix:** What is weight decay? What bug does standard Adam have when you add it? How does AdamW fix it?
+   - ✓ / ✗
+
+4. **LR schedule:** Sketch the learning rate curve over training. What happens during warmup and why? What happens during cosine decay and why?
+   - ✓ / ✗
+
+5. **Gradient clipping:** What problem does it prevent? What specific thing does it cap?
+   - ✓ / ✗
+
+---
+
+### Optional · QLoRA + Adapter Merging
+*Section 13 in Lecture 3 notes*
+
+4. **QLoRA:** What two techniques does QLoRA combine? What memory reduction does it achieve for a 70B model (from ~280 GB to ~?)?
+   - ✓ / ✗
+
+5. **Adapter merging:** After LoRA fine-tuning, how do you deploy the model without added inference overhead?
+   - ✓ / ✗
 
 ---
 
@@ -980,7 +1138,7 @@ Raw text corpus
 
 ## Lecture 4: Reinforcement Learning with LLMs (Sessions S31–S40)
 
-**Expected topics:** reward modeling, PPO in depth, GRPO, Constitutional AI, process reward models, RLAIF, test-time compute scaling.
+**Topics (from the 2026 transcript):** policy gradient, importance sampling, PPO (advantage, clipping, KL penalty), link with DPO, GRPO and its limits, on-policy distillation.
 
 **How to identify concept units:** pause the video when the slide heading changes or the presenter says "so now let's talk about..."
 
@@ -1002,13 +1160,13 @@ Raw text corpus
 | S37 | | |
 | S38 | | |
 | S39 | | |
-| S40 · Synthesis | Full lecture synthesis | |
+| S40 · Synthesis | Full lecture synthesis, then the L4 recap (L9 0:17:01–0:20:54) and 5 questions for `questionnaire.md` | |
 
 ---
 
 ## Lecture 5: LLM Systems (Sessions S41–S50)
 
-**Expected topics:** inference serving, batching, quantization (INT4/INT8), speculative decoding, continuous batching, memory management, serving frameworks (vLLM, TensorRT), latency vs. throughput.
+**Topics (from the 2026 transcript):** flash attention, parallelism (data/ZeRO, tensor, pipeline, context, expert), latency and memory at inference, KV cache, paged attention, GQA, MLA, speculative decoding, multi-token prediction.
 
 **Generic self-evaluation questions for each session:**
 1. Close the video. Explain the system optimization you just learned.
@@ -1028,13 +1186,13 @@ Raw text corpus
 | S47 | | |
 | S48 | | |
 | S49 | | |
-| S50 · Synthesis | Full lecture synthesis | |
+| S50 · Synthesis | Full lecture synthesis, then the L5 recap (L9 0:20:54–0:26:29) and 5 questions for `questionnaire.md` | |
 
 ---
 
 ## Lecture 6: AI Agents (Sessions S51–S60)
 
-**Expected topics:** tool use, function calling, ReAct framework, planning and decomposition, memory (short/long-term), multi-agent systems, failure modes, safety.
+**Topics (from the 2026 transcript):** RAG (retrieval, re-ranking, metrics), tool calling and tool selection, MCP, prompt caching, harness, ReAct, compaction, memory, coding agents.
 
 **Generic self-evaluation questions for each session:**
 1. Close the video. Explain the agent capability or framework you just learned.
@@ -1054,13 +1212,13 @@ Raw text corpus
 | S57 | | |
 | S58 | | |
 | S59 | | |
-| S60 · Synthesis | Full lecture synthesis | |
+| S60 · Synthesis | Full lecture synthesis, then the L6 recap (L9 0:26:29–0:29:17) and 5 questions for `questionnaire.md` | |
 
 ---
 
 ## Lecture 7: LLM Evaluation (Sessions S61–S68)
 
-**Expected topics:** benchmark design, HELM, LMSYS arena, red-teaming, safety evaluation, hallucination measurement, robustness, human evaluation at scale.
+**Topics (from the 2026 transcript):** human ratings and Cohen's kappa, pass@k, BLEU/METEOR, LLM-as-a-judge and its biases, agent failure modes, benchmarks, benchmaxxing, Pareto frontier.
 
 **Generic self-evaluation questions for each session:**
 1. Close the video. What evaluation method did you just study? What does it measure?
@@ -1078,13 +1236,13 @@ Raw text corpus
 | S65 | | |
 | S66 | | |
 | S67 | | |
-| S68 · Synthesis | Full lecture synthesis | |
+| S68 · Synthesis | Full lecture synthesis, then the L7 recap (L9 0:29:17–0:33:12) and 5 questions for `questionnaire.md` | |
 
 ---
 
 ## Lecture 8: Diffusion LLMs (Sessions S69–S76)
 
-**Expected topics:** diffusion processes (forward/reverse), score matching, masked diffusion for discrete tokens, comparison to autoregressive generation, current state of the field.
+**Topics (from the 2026 transcript):** limits of autoregressive generation, continuous and discrete diffusion, masking, loss (ELBO), training and inference, remasking, speed, training signal.
 
 **Generic self-evaluation questions for each session:**
 1. Close the video. Explain the diffusion concept you just watched in plain language.
@@ -1102,23 +1260,64 @@ Raw text corpus
 | S73 | | |
 | S74 | | |
 | S75 | | |
-| S76 · Synthesis | Full course synthesis | |
+| S76 · Synthesis | Full lecture synthesis, then the L8 recap (L9 0:33:12–0:37:35) and 5 questions for `questionnaire.md` | |
 
 ---
 
 ---
 
-## Final Synthesis Session (after S76)
+# PHASE 3 — LECTURE 9 AND END OF COURSE (S77–S80)
 
-**No notes. No video. Close everything.**
+## S77 · Multimodality
+*Video: L9 0:37:35–0:54:03 (16 min). Light: how an image becomes tokens (ViT), and the ways to combine image and text.*
 
-Answer these from memory:
+## S78 · Decision Models + Looped Transformers + Other Directions
+*Video: L9 0:54:03–1:09:31 (15 min). Light: why an LLM's confidence can't be trusted as a probability, and what looping a layer helps with.*
+
+## S79 · Final Questionnaire, Lectures 1–4
+## S80 · Final Questionnaire, Lectures 5–8 + Next Steps
+
+**Questionnaire:** `questionnaire.md`, 5 short questions per lecture, 40 in total. It grows during the
+course: Claude adds a lecture's questions at its synthesis session, choosing the main ideas and the
+points the learner missed.
+
+- Closed book, one question per message, no retries, 20 questions per session.
+- Result: a score per lecture. For each miss, the correct answer and the video minute to watch again.
+- About 2 weeks later, ask only the missed ones again.
+- S80 also has a short video on where to find news: L9 1:41:00–1:44:06 (3 min). The rest of the closing
+  thoughts (1:09:31–1:41:00, how the industry uses agents) is optional.
+
+**Optional big-picture questions, from memory:**
 
 1. Draw the architecture of a modern LLM (decoder-only) and label every component.
 2. Describe the full training pipeline from raw text to deployed assistant in 10 steps.
 3. Name and explain the five most important engineering improvements made to the original 2017 Transformer.
 4. Explain to a non-technical executive why fine-tuning a base model for a specific business task is feasible and affordable.
 5. What is the most surprising thing you learned in this course? Can you explain why it surprised you?
+
+## After the course: staying up to date with papers
+
+One 30-min sitting a week, one paper. Lecture 9 says a new model now comes out about every 10 days,
+so the aim is to notice what changes in the Transformer, not to read everything.
+
+1. **Choose (5 min):** Hugging Face trending papers, labs' technical reports, the authors' cheat sheet.
+   Take a paper only if it changes something you studied (attention, positions, MoE, training, inference).
+2. **Read (15 min):** abstract, main figure, main results table. Skip the proofs.
+3. **Write (10 min), one card in `papers/`:** what problem, what changes compared with what I know, what
+   evidence, what it costs, one question left open.
+
+Start with two that reuse the course: the **DeepSeek-V3** technical report (MoE, MLA, multi-token
+prediction) and **DeepSeek-R1** (GRPO, reasoning). Then the newest open-model report at that time.
+A first try fits after S30, when R1 is already understandable.
+
+## Project
+
+At the end of the course, after S80 (learner, 2026-12-25). Which one is still to be discussed:
+
+- **A. Mini GPT** (Claude's suggestion): a small GPT in PyTorch, 2017 style, then add RMSNorm, RoPE, KV
+  cache and GQA one at a time and measure each. Lectures 1, 2, 5.
+- **B. Fine-tuning:** adapt a small open model with LoRA, compare before and after. Lectures 3, 7.
+- **C. Course assistant:** answers from the notes and transcripts, with an evaluation. Lectures 6, 7.
 
 ---
 
