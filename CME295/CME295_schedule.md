@@ -63,6 +63,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | --- | --- | --- | --- | --- |
 | S09a | 2026-12-24 11:26 | 29 min | 27 min (video 1, questions 26) | FFN works on one token at a time; decoder layer has 3 sublayers (cross-attention left out at first) |
 | S09b | 2026-12-24 11:55 | 26 min | 19 min (reading <1, recap 2, questions 17) | Causal mask: without it the decoder copies the next word, it doesn't memorize sentence pairs |
+| S10a | 2026-12-26 09:47 | 33 min | 36 min (video 20, card 1, recap 8, questions 7) | Cross-attention: Q comes from the decoder, K and V from the encoder (answered the other way around) |
 
 ---
 
@@ -511,9 +512,7 @@ slide says MQA, 1 group); at L5 1:42:45 "t of x minus t of x" is t(x) − d(x).
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
 > 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 1, L9 0:00:59–0:05:38 (5 min). Lecture 1's questions are already written. Too much for one sitting: S10a = example + layer norm card, S10b = synthesis + recap.
-> ⚠️ **Review flag (from S09), one question only:** without the causal mask, what does the decoder copy in training, and why can't it at inference? (Ask one link only.)
->
-> ⚠️ **Review flag (from S08), one question only:** the cross-attention chain (x → Q; encoder output → K, V → weights → output). The shuffle and sinusoidal re-tests were dropped on 2026-12-23 to keep the pace.
+
 *Sections 15–16 in Lecture 1 notes*
 
 **This is a synthesis session. No new reading. Close your notes.**
@@ -551,6 +550,25 @@ Then open notes and check.
 
 4. **Explain to a colleague:** You have 90 seconds. How do you explain what a Transformer is and why it matters to a smart engineer who works in a completely different field?
    - ✓ / ✗
+
+**S10a (2026-12-26), end-to-end example and layer norm card:**
+
+- **Recap 1** causal mask: why copying is impossible at inference ✓ (the next token doesn't exist yet). Flag closed.
+- **Recap 2** cross-attention, source of Q, K, V ✗: answered Q from the encoder, K and V from the decoder. Correct: Q = decoder vector · W_Q; K and V = encoder output · W_K, W_V. Flag re-tested once, so removed.
+- **Bad question:** "x → (1), encoder output → (2), (1) and (2) → (3), fill in the blanks" → "which source, decoder or encoder, does each of Q, K and V come from?" (three things asked at once). First version not scored.
+- **Q1** final softmax: one probability per token of the vocabulary ✓
+- **Q2** layer norm of [1, 2, 3] and [5, 10, 15] gives the same output ✓ (first scored ½ for a missing "because"; corrected, see `question_guidelines.md` rule 7).
+- **Chain ✓** decoder vector → linear → softmax → choose a token → add it to the decoder input.
+
+**Gate:** chain ✓, S10 stays open, continue with S10b. No new flag: the S10b recall covers cross-attention anyway.
+
+**Next up (S10b), synthesis of Lecture 1:**
+
+- **First, from memory:** the pipeline above, from raw text to the output token.
+- **Video:** Lecture 9, 0:00:59–0:05:38, recap of Lecture 1 (5 min), after the recall.
+- **Notes:** `CME295_1.md` §16 Key Takeaways.
+- **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated Transformer*, the part on encoder-decoder attention.
+- **Prime question:** in cross-attention, the English sentence has 6 tokens and the decoder has written 2. What is the shape of the attention weight matrix? Answer: rows × columns.
 
 ---
 

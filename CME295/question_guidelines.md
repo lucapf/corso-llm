@@ -80,6 +80,9 @@ The chain gets its own ✓ / ½ / ✗, like any step.
 If the target wasn't in the question, a missing piece is the question's fault,
 not the learner's. Never mark something down if the question didn't ask for it.
 
+**A right result is ✓, even without the "because"** (learner, 2026-12-26): give the reason in
+the feedback. To test the reason, make it the only thing the question asks.
+
 ## 8. When the learner says a question is ambiguous
 
 The learner replies `?` or "ambiguous". Then:
