@@ -42,40 +42,64 @@ total                                               = 6.74B  → "7B"
 The number of heads doesn't change the count: the heads split the same matrices (next section).
 The input length doesn't change it either: every token uses the same matrices.
 
-## Heads: where 128 comes from, and what W_O does
+## How attention is split into heads
 
-The designers choose the vector size (4,096) and the number of heads (32). Each head gets an
-equal share: d_k = 4,096 / 32 = **128**. (2017 Transformer: 512 / 8 = 64.)
-
-For one token:
+Each token is a vector of 4,096 numbers. The designers chose to split the attention work among
+**32 heads**, so the 4,096 numbers are cut into 32 equal blocks:
 
 ```
-token vector                                  1 × 4,096
-   ↓  W_Q, W_K, W_V (each 4,096 × 4,096)
-q, k, v                                       1 × 4,096 each
-   ↓  cut each one into 32 pieces
-each head gets its own q, k, v                1 × 128 each
-   ↓  softmax weights × the v's of the tokens it can read
-output of each head                           1 × 128
-   ↓  put the 32 outputs side by side
-concatenated                                  1 × 4,096   (32 × 128)
-   ↓  W_O (4,096 × 4,096)
-output of the layer                           1 × 4,096
+4,096 numbers / 32 heads = 128 numbers per head
 ```
 
-**The cut, with small numbers** (vector size 8, 2 heads, so 8 / 2 = 4 numbers each):
+The design, for **one token**:
 
 ```
-x (8 numbers) → W_Q (8 × 8) → q = [ 5  1  0  2 | 7  3  1  4 ]
-                                    └ head 1 ┘   └ head 2 ┘
+                     token vector x: 4,096 numbers
+                                  │
+                      W_Q, W_K, W_V (4,096 × 4,096 each)
+                                  │
+                                  ▼
+                     q, k, v: 4,096 numbers each
+                                  │
+                       cut into 32 blocks of 128
+                                  │
+        ┌─────────────┬───────────┴─┬─────────────┐
+        ▼             ▼             ▼             ▼
+   ┌─────────┐   ┌─────────┐                 ┌─────────┐
+   │ head 1  │   │ head 2  │       ...       │ head 32 │
+   │ numbers │   │ numbers │                 │ numbers │
+   │  1–128  │   │ 129–256 │                 │3969–4096│
+   └────┬────┘   └────┬────┘                 └────┬────┘
+        │             │                           │
+    attention     attention         ...       attention
+        │             │                           │
+        ▼             ▼                           ▼
+   128 numbers   128 numbers        ...      128 numbers
+        │             │                           │
+        └─────────────┴───────────┬───────────────┘
+                                  │
+                       put side by side: 32 × 128
+                                  ▼
+                            4,096 numbers
+                                  │
+                         W_O (4,096 × 4,096): mix the heads
+                                  ▼
+                     output: 4,096 numbers
 ```
 
-- **Each head still starts from the whole token.** The cut comes after W_Q, and every number in q
-  is computed from all the numbers of x.
-- **W_O doesn't shrink anything.** The size is already back to 4,096 after the concatenation. W_O
-  **mixes** the heads: each output number is a weighted sum of the results of all 32.
-- **Why not give each head the full 4,096?** Cost. 32 heads of 128 cost about the same as one head
-  of 4,096, and give 32 different ways of looking at the text.
+- **What is cut is the vector, not the text.** A head gets 128 *numbers* of every token, not 128
+  tokens. All 32 heads work on all the tokens.
+- **Attention inside a head:** the head compares its 128 numbers of q with its 128 numbers of k
+  for each token it can read. Softmax turns the scores into weights, and the output is the
+  weighted sum of the v blocks: again 128 numbers.
+- **Each head starts from the whole token.** The cut comes after W_Q, W_K and W_V, and every
+  number in q, k and v is computed from all 4,096 numbers of x.
+- **W_O mixes the heads.** The size is already back to 4,096 before W_O, but the 32 results only
+  sit side by side. After W_O, each output number is a weighted sum of all of them.
+- **Why split?** 32 heads of 128 cost about the same as one head of 4,096, and give 32 different
+  ways of looking at the text.
+
+The size of one head is called **d_k** (here 128; in the 2017 Transformer 512 / 8 = 64).
 
 ## Why three matrices: SwiGLU
 
