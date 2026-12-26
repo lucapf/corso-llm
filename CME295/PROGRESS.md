@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-11 of 80 sessions done (14%). **Next: S12 · BERT**
+12 of 80 sessions done (15%). **Next: S13 · GPT + Encoder-Decoder vs Decoder-Only**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 1/10 |
+| L2 · Large Language Models ← you are here | 2/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |

@@ -65,7 +65,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S09b | 2026-12-24 11:55 | 26 min | 19 min (reading <1, recap 2, questions 17) | Causal mask: without it the decoder copies the next word, it doesn't memorize sentence pairs |
 | S10a | 2026-12-26 09:47 | 33 min | 36 min (video 20, card 1, recap 8, questions 7) | Cross-attention: Q comes from the decoder, K and V from the encoder (answered the other way around) |
 | S11 | 2026-12-26 11:56 | 16 min | 10 min (items not timed separately; reading instead of the video) | Text-to-text: the task must be written in the input text, or GPT doesn't know what to answer |
-| S12 | 2026-12-26 12:07 | 15 min | | |
+| S12 | 2026-12-26 12:07 | 15 min | 16 min (reading 8, questions 8) | None |
 
 ---
 
@@ -85,7 +85,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 ### Phase 1 — Lecture 2: Large Language Models
 - [X] S11 · Recap + Transformer Variants
-- [ ] S12 · BERT
+- [X] S12 · BERT
 - [ ] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [ ] S14 · Scaling Laws + What is an LLM
 - [ ] S15 · Mixture of Experts ★
@@ -635,6 +635,24 @@ Then open notes and check.
 
 4. **What breaks:** If you used a decoder-only (GPT-style) architecture for BERT's MLM task, it wouldn't work. Why not?
    - ✓ / ✗
+
+---
+
+**S12 (2026-12-26), read in the chat instead of the video; recap skipped (right after S11):**
+
+- **Q1** the correct answers for the masked words come from the original sentence ✓
+- **Q2** self-attention brings the sentence into the [CLS] vector ✓
+- **Q3** pre-trained BERT already understands text before the first labeled email ✓
+- **Chain ✓** step 1 pre-training, unlabeled; step 2 fine-tuning, labeled.
+
+**Gate:** advance, no flags.
+
+**Next up (S13 ★), GPT and decoder-only:**
+
+- **Video:** Lecture 2, 0:13:47–0:19:23, "GPT and decoder-only models" and "Encoder-decoder versus decoder-only" (6 min), or **notes** `CME295_1.md`, Lecture 2 §4–5.
+- **Deep dive:** `deep-dives/gpt-decoder-block.md` (5 min).
+- **Extra (optional):** Jay Alammar, *The Illustrated GPT-2*.
+- **Prime question:** the original encoder-decoder can also generate text. What does GPT no longer have to treat separately? Answer: one short phrase.
 
 ---
 
