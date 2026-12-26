@@ -18,7 +18,16 @@ GPT is this block repeated, then a linear layer and a softmax over the vocabular
 
 ## Where the parameters are
 
-Llama 2 7B: vectors of 4,096 numbers, FFN width 11,008, 32 blocks, 32,000 tokens.
+Llama 2 7B: vectors of 4,096 numbers, FFN width 11,008, 32 blocks, a **vocabulary** of 32,000
+tokens (how many different tokens exist, not the length of the input).
+
+The vocabulary size matters only at the two ends of the model. The embedding table
+(32,000 × 4,096) turns each token ID into a vector of 4,096 numbers before block 1, so W_Q
+receives 4,096 numbers, not 32,000:
+
+```
+token ID → embedding table (32,000 × 4,096) → vector (4,096) → W_Q (4,096 × 4,096) → query (4,096)
+```
 
 ```
 attention: W_Q, W_K, W_V, W_O = 4 × 4,096 × 4,096   =  67M  (33%)
@@ -30,7 +39,9 @@ embeddings + output layer     = 2 × 32,000 × 4,096  = 0.26B
 total                                               = 6.74B  → "7B"
 ```
 
-The number of heads doesn't change the count: heads split the same matrices.
+The number of heads doesn't change the count: the 32 heads split the same matrices, 128 numbers
+each (32 × 128 = 4,096). The input length doesn't change it either: every token uses the same
+matrices.
 
 ## Why three matrices: SwiGLU
 
