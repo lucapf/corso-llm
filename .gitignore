@@ -1,2 +1,8 @@
 # Course videos: large, local only
 CME295/videos/
+
+# Local only, not on GitHub
+/ll_per_ragazzi.md
+/lezioni/
+/neural-network-python/
+/CME295/transcribe.py
