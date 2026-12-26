@@ -140,7 +140,7 @@ Transformer, **and** too brief in the video. Everything else stays light.
 | When | Topic | Lecture | What the video leaves out | How |
 | --- | --- | --- | --- | --- |
 | S10 | Layer normalization | L1 1:23:55 | What it computes | Card ready: `deep-dives/layer-norm.md` |
-| S13 ★ | The feed-forward layer, and where the parameters are | L1 1:17:45, 1:36:20, 1:40:50 | It says most parameters are here, without counting them. Activation functions aren't named (modern models use SwiGLU) | Card to write: count one decoder block |
+| S13 ★ | The feed-forward layer, and where the parameters are | L1 1:17:45, 1:36:20, 1:40:50 | It says most parameters are here, without counting them. Activation functions aren't named (modern models use SwiGLU) | Card ready: `deep-dives/gpt-decoder-block.md` |
 | S15 ★ | MoE routing and load balancing | L2 0:36:03–0:42:30 | Little: routing collapse, the extra loss and shared experts are all explained | Questions only, no card (the video is already 17 min) |
 | S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card to write: 2-D example with numbers. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
 | S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card to write: cache size for one model, with MHA, GQA and MLA |
@@ -620,7 +620,7 @@ Then open notes and check.
 ---
 
 ## S13 · GPT + Encoder-Decoder vs Decoder-Only
-> 🔎 **Before this session:** write the feed-forward card (count the parameters of one decoder block). See "Topics to explore in depth".
+> 🔎 **Deep dive card:** `deep-dives/gpt-decoder-block.md` (5 min), read after the video. One of the session's questions is on the card.
 
 *Sections 4–5 in Lecture 2 notes*
 
