@@ -92,6 +92,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [ ] S16 · RoPE & Modern Positional Embeddings ★
 - [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
 - [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
+- Optional project 1 · Build a small GPT (after S18, not counted)
 - [ ] S19 · Context Window + Prompting Techniques
 - [ ] S20 · Key Takeaways (Synthesis)
 
@@ -106,6 +107,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [ ] S28 · Reasoning Models
 - [ ] S29 · GRPO + On-Policy Distillation (overview)
 - [ ] S30 · Evaluation + Key Takeaways (Synthesis)
+- Optional project 2 · Reproduce GPT-2 (after S30, not counted)
 
 ### Phase 2 — Lecture 4: Reinforcement Learning with LLMs
 - [ ] S31–S40 · (10 sessions, ~5–8 min per concept unit)
@@ -807,6 +809,22 @@ Then open notes and check.
 
 ---
 
+## Optional project 1 · Build a small GPT (after S18)
+
+*Added 2026-12-26, agreed with the learner. Not a session, not counted in the tracker, and it doesn't
+block S19: offer it once S18 is done.*
+
+- **Why:** the course explains how training works but has no coding.
+- **Follow:** Andrej Karpathy, [Let's build GPT: from scratch, in code, spelled out](https://www.youtube.com/watch?v=kCc8FmEb1nY)
+  (about 2 hours). Split it into several sittings.
+- **Result:** a tiny GPT in Python (PyTorch), trained to write text in the style of Shakespeare.
+- **Check at the end:** point to the causal mask, the feed-forward layer, the residual connections and
+  layer norm in your own code.
+- **Differs from Llama:** it uses learned position embeddings, not RoPE, and ReLU, not SwiGLU.
+- **BERT:** don't train one from scratch; fine-tuning a pre-trained one is more useful.
+
+---
+
 ## S19 · Context Window + Prompting Techniques
 *Sections 14–15 in Lecture 2 notes*
 
@@ -1098,6 +1116,19 @@ Raw text corpus
    - ✓ / ✗
 
 ---
+
+---
+
+## Optional project 2 · Reproduce GPT-2 (after S30)
+
+*Added 2026-12-26, agreed with the learner. Not a session, not counted in the tracker. Do project 1 first.*
+
+- **Why:** it covers the practical parts the 2026 videos skip: the optimizer, the learning rate schedule,
+  numerical precision and gradient accumulation.
+- **Follow:** Andrej Karpathy, [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU)
+  (about 4 hours). Split it into several sittings.
+- **Hardware:** the full training run needs a rented GPU. Reading and following the code doesn't.
+- **Use with it:** the "training mechanics" notes just below.
 
 ---
 
