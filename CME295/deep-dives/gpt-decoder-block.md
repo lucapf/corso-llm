@@ -45,7 +45,7 @@ The input length doesn't change it either: every token uses the same matrices.
 ## How attention is split into heads
 
 Each token is a vector of 4,096 numbers. The designers chose to split the attention work among
-**32 heads**, so the 4,096 numbers are cut into 32 equal blocks:
+**32 heads**, so the 4,096 numbers are cut into 32 equal pieces (not the 32 blocks of the model: same number by coincidence):
 
 ```
 4,096 numbers / 32 heads = 128 numbers per head
@@ -61,7 +61,7 @@ The design, for **one token**:
                                   ▼
                      q, k, v: 4,096 numbers each
                                   │
-                       cut into 32 blocks of 128
+                       cut into 32 pieces of 128
                                   │
         ┌─────────────┬───────────┴─┬─────────────┐
         ▼             ▼             ▼             ▼
@@ -91,7 +91,7 @@ The design, for **one token**:
   tokens. All 32 heads work on all the tokens.
 - **Attention inside a head:** the head compares its 128 numbers of q with its 128 numbers of k
   for each token it can read. Softmax turns the scores into weights, and the output is the
-  weighted sum of the v blocks: again 128 numbers.
+  weighted sum of the v pieces: again 128 numbers.
 - **Each head starts from the whole token.** The cut comes after W_Q, W_K and W_V, and every
   number in q, k and v is computed from all 4,096 numbers of x.
 - **W_O mixes the heads.** The size is already back to 4,096 before W_O, but the 32 results only
