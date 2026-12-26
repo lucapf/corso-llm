@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-10 of 80 sessions done (12%). **Next: S11 · Recap + Transformer Variants**
+11 of 80 sessions done (14%). **Next: S12 · BERT**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 0/10 |
+| L2 · Large Language Models ← you are here | 1/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |

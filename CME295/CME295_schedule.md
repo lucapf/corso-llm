@@ -64,7 +64,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S09a | 2026-12-24 11:26 | 29 min | 27 min (video 1, questions 26) | FFN works on one token at a time; decoder layer has 3 sublayers (cross-attention left out at first) |
 | S09b | 2026-12-24 11:55 | 26 min | 19 min (reading <1, recap 2, questions 17) | Causal mask: without it the decoder copies the next word, it doesn't memorize sentence pairs |
 | S10a | 2026-12-26 09:47 | 33 min | 36 min (video 20, card 1, recap 8, questions 7) | Cross-attention: Q comes from the decoder, K and V from the encoder (answered the other way around) |
-| S11 | 2026-12-26 11:56 | 16 min | | |
+| S11 | 2026-12-26 11:56 | 16 min | 10 min (items not timed separately; reading instead of the video) | Text-to-text: the task must be written in the input text, or GPT doesn't know what to answer |
 
 ---
 
@@ -83,7 +83,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S10 · End-to-End Example + Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 2: Large Language Models
-- [ ] S11 · Recap + Transformer Variants
+- [X] S11 · Recap + Transformer Variants
 - [ ] S12 · BERT
 - [ ] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [ ] S14 · Scaling Laws + What is an LLM
@@ -598,6 +598,23 @@ Then open notes and check.
 
 ---
 
+**S11 (2026-12-26), read in the chat instead of the video:**
+
+- **Recap 1** the loop stops when the decoder produces `[EOS]` ✓
+- **Recap 2** layer norm averages the 512 numbers of the one token ✓
+- **Q1** "The bank of the river": in GPT "bank" can't read "river", because of the causal mask ✓
+- **Chain ✗** input for sentiment with GPT: answered `[BOS] I love this phone [EOS][BOS]`, with no instruction. Correct: write the task in the text and end where the answer goes ("Is this tweet positive or negative? Tweet: … Answer:").
+
+**Gate:** advance (light session, no repeat). One question on text-to-text added to S13 (core).
+
+**Next up (S12), BERT:**
+
+- **Video:** Lecture 2, 0:04:47–0:13:47, "BERT and encoder-only models" (9 min), or **notes** `CME295_1.md`, Lecture 2 §3.
+- **Extra (optional), for today's gap:** `CME295_1.md`, Lecture 2 §4, "The Text-to-Text Idea".
+- **Prime question:** BERT learns by guessing hidden words in a sentence. Who has to write the correct answers for that training? Answer: one short phrase.
+
+---
+
 ## S12 · BERT
 *Section 3 in Lecture 2 notes*
 
@@ -621,6 +638,8 @@ Then open notes and check.
 ---
 
 ## S13 · GPT + Encoder-Decoder vs Decoder-Only
+> ⚠️ **Review flag (from S11), one question only:** which text do you give GPT to classify a tweet, and why must the task be in the text? (Ask one link only.)
+>
 > 🔎 **Deep dive card:** `deep-dives/gpt-decoder-block.md` (5 min), read after the video. One of the session's questions is on the card.
 
 *Sections 4–5 in Lecture 2 notes*
