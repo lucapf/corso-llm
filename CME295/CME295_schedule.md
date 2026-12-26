@@ -79,7 +79,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S07 · Query, Key, Value
 - [X] S08 · Transformer Architecture + Input Representation
 - [X] S09 · Encoder + Decoder + Computational Tricks ★
-- [ ] S10 · End-to-End Example + Key Takeaways (Synthesis)
+- [X] S10 · End-to-End Example + Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 2: Large Language Models
 - [ ] S11 · Recap + Transformer Variants
@@ -511,7 +511,7 @@ slide says MQA, 1 group); at L5 1:42:45 "t of x minus t of x" is t(x) − d(x).
 ---
 
 ## S10 · End-to-End Example + Key Takeaways (Synthesis)
-> 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 1, L9 0:00:59–0:05:38 (5 min). Lecture 1's questions are already written. Too much for one sitting: S10a = example + layer norm card, S10b = synthesis + recap.
+> **Done as S10a only** (example + layer norm card). The synthesis below and the recap of Lecture 1 moved to S20a (2026-12-26).
 
 *Sections 15–16 in Lecture 1 notes*
 
@@ -560,15 +560,14 @@ Then open notes and check.
 - **Q2** layer norm of [1, 2, 3] and [5, 10, 15] gives the same output ✓ (first scored ½ for a missing "because"; corrected, see `question_guidelines.md` rule 7).
 - **Chain ✓** decoder vector → linear → softmax → choose a token → add it to the decoder input.
 
-**Gate:** chain ✓, S10 stays open, continue with S10b. No new flag: the S10b recall covers cross-attention anyway.
+**Gate: Advance.** Chain ✓. S10b (recall of Lecture 1 + L9 recap) moved to S20a on 2026-12-26: the learner found a recap right after the lecture too early. The synthesis questions above belong to S20a.
 
-**Next up (S10b), synthesis of Lecture 1:**
+**Next up (S11), Transformer variants:**
 
-- **First, from memory:** the pipeline above, from raw text to the output token.
-- **Video:** Lecture 9, 0:00:59–0:05:38, recap of Lecture 1 (5 min), after the recall.
-- **Notes:** `CME295_1.md` §16 Key Takeaways.
+- **Video:** Lecture 2, 0:00:00–0:04:47, "Introduction" (5 min).
+- **Notes:** `CME295_1.md`, Lecture 2 §2 Transformer Variants.
 - **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated Transformer*, the part on encoder-decoder attention.
-- **Prime question:** in cross-attention, the English sentence has 6 tokens and the decoder has written 2. What is the shape of the attention weight matrix? Answer: rows × columns.
+- **Prime question:** if you remove the encoder from the Transformer, which decoder sublayer has nothing left to read? Answer: its name.
 
 ---
 
@@ -584,17 +583,16 @@ Then open notes and check.
 *Sections 1–2 in Lecture 2 notes*
 
 **Before you open the notes — write from memory:**
-> Give the five-sentence summary of Lecture 1. What happens when you remove the encoder from a Transformer? What happens when you remove the decoder?
+> What happens when you remove the encoder from a Transformer? What happens when you remove the decoder?
 
 **Self-Evaluation Questions:**
 
-1. **Recap:** State the five core points from Lecture 1 in your own words. No looking.
+*(The recap of Lecture 1 moved to S20a.)*
+
+1. **Encoder-only:** If you remove the decoder, what does the remaining model do well? What can it no longer do?
    - ✓ / ✗
 
-2. **Encoder-only:** If you remove the decoder, what does the remaining model do well? What can it no longer do?
-   - ✓ / ✗
-
-3. **Decoder-only:** If you remove the encoder (and cross-attention), what does the remaining model do? What does it lose?
+2. **Decoder-only:** If you remove the encoder (and cross-attention), what does the remaining model do? What does it lose?
    - ✓ / ✗
 
 ---
@@ -793,7 +791,9 @@ Then open notes and check.
 ---
 
 ## S20 · Key Takeaways — Lecture 2 Synthesis
-> 🔁 **At the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
+> **Two sittings** (2026-12-26). **S20a = Lecture 1:** recall the S10 pipeline from memory, watch the recap L9 0:00:59–0:05:38 (5 min), then up to 4 of the S10 synthesis questions, one on where Q, K and V come from in cross-attention (missed in S10a). Lecture 1's questionnaire questions are already written. **S20b = Lecture 2**, below.
+>
+> 🔁 **S20b, at the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
 *Section 16 in Lecture 2 notes*
 
 **No reading first. Close everything and fill this pipeline from memory:**

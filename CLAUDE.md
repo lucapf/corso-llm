@@ -154,7 +154,8 @@ Close every session with these three parts, in this order:
 ## Synthesis sessions and end of course (learner, 2026-12-25)
 
 - **Topics follow the 2026 videos.** Old topics without a video are optional, not sessions.
-- **Synthesis sessions** (S10, S20, S30, S40, S50, S60, S68, S76): first recall from memory, then that
+- **Lecture 1's synthesis is in S20a**, not S10 (learner, 2026-12-26: a recap right after the lecture is too early).
+- **Synthesis sessions** (S20, S30, S40, S50, S60, S68, S76): first recall from memory, then that
   lecture's recap in Lecture 9 (times in the schedule), then add its 5 questions to
   `CME295/questionnaire.md`. Split the session if it goes over 35 min.
 - **End of course:** S79–S80 and the paper routine are described at the end of the schedule.

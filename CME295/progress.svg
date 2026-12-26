@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" font-family="system-ui, sans-serif" text-anchor="middle" role="img" aria-label="Course clock: 9 of 80 sessions done">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" font-family="system-ui, sans-serif" text-anchor="middle" role="img" aria-label="Course clock: 10 of 80 sessions done">
 <rect width="600" height="660" rx="16" fill="#fcfcfb"/>
-<text x="399.47" y="63.62" font-size="18" font-weight="700" fill="#0b0b0b">L1</text>
+<text x="399.47" y="63.62" font-size="18" font-weight="400" fill="#52514e">L1</text>
 <path d="M307.30 74.12A226 226 0 0 1 320.92 74.97L316.67 120.77A180 180 0 0 0 305.81 120.09Z" fill="#257de0"><title>S01 · Big Picture, Roadmap &amp; Timeline</title></path>
 <path d="M323.67 75.24A226 226 0 0 1 337.20 77.08L329.63 122.46A180 180 0 0 0 318.85 120.99Z" fill="#257de0"><title>S02 · Tokenization</title></path>
 <path d="M339.92 77.55A226 226 0 0 1 353.29 80.37L342.44 125.07A180 180 0 0 0 331.80 122.83Z" fill="#257de0"><title>S03 · Word2Vec</title></path>
@@ -11,10 +11,10 @@
 <path d="M416.36 106.25A226 226 0 0 1 427.85 113.64L401.82 151.57A180 180 0 0 0 392.67 145.69Z" fill="#257de0"><title>S08 · Transformer Architecture + Input Representation</title></path>
 <path d="M430.11 115.21A226 226 0 0 1 441.04 123.41L412.33 159.35A180 180 0 0 0 403.63 152.82Z" fill="#257de0"><title>S09 · Encoder + Decoder + Computational Tricks</title></path>
 <circle cx="441.64" cy="111.23" r="4" fill="#0b0b0b"/>
-<path d="M443.18 125.14A226 226 0 0 1 453.48 134.11L422.24 167.88A180 180 0 0 0 414.04 160.73Z" fill="#f47230"><title>S10 · End-to-End Example + Key Takeaways (Synthesis)</title></path>
-<path d="M414.25 168.77L378.88 199.19L388.99 207.99Z" fill="#0b0b0b"/>
-<text x="541.06" y="203.37" font-size="18" font-weight="400" fill="#52514e">L2</text>
-<path d="M463.87 144.36A226 226 0 0 1 472.97 154.54L437.76 184.15A180 180 0 0 0 430.51 176.04Z" fill="#dcdbd6"><title>S11 · Recap + Transformer Variants</title></path>
+<path d="M443.18 125.14A226 226 0 0 1 453.48 134.11L422.24 167.88A180 180 0 0 0 414.04 160.73Z" fill="#257de0"><title>S10 · End-to-End Example + Key Takeaways (Synthesis)</title></path>
+<text x="541.06" y="203.37" font-size="18" font-weight="700" fill="#0b0b0b">L2</text>
+<path d="M463.87 144.36A226 226 0 0 1 472.97 154.54L437.76 184.15A180 180 0 0 0 430.51 176.04Z" fill="#f47230"><title>S11 · Recap + Transformer Variants</title></path>
+<path d="M429.73 184.04L390.83 209.82L399.76 219.81Z" fill="#0b0b0b"/>
 <path d="M474.73 156.67A226 226 0 0 1 483.07 167.48L445.81 194.45A180 180 0 0 0 439.17 185.84Z" fill="#dcdbd6"><title>S12 · BERT</title></path>
 <path d="M484.67 169.73A226 226 0 0 1 492.21 181.12L453.08 205.31A180 180 0 0 0 447.09 196.24Z" fill="#dcdbd6"><title>S13 · GPT + Encoder-Decoder vs Decoder-Only</title></path>
 <circle cx="496.87" cy="169.85" r="4" fill="#0b0b0b"/>
@@ -96,10 +96,10 @@
 <path d="M246.71 80.37A226 226 0 0 1 260.08 77.55L268.20 122.83A180 180 0 0 0 257.56 125.07Z" fill="#dcdbd6"><title>S78 · Decision Models + Looped Transformers + Other Directions</title></path>
 <path d="M262.80 77.08A226 226 0 0 1 276.33 75.24L281.15 120.99A180 180 0 0 0 270.37 122.46Z" fill="#dcdbd6"><title>S79 · Final Questionnaire, Lectures 1–4</title></path>
 <path d="M279.08 74.97A226 226 0 0 1 292.70 74.12L294.19 120.09A180 180 0 0 0 283.33 120.77Z" fill="#dcdbd6"><title>S80 · Final Questionnaire, Lectures 5–8 + Next Steps</title></path>
-<text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">9/80</text>
+<text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">10/80</text>
 <text x="300" y="328" font-size="18" fill="#52514e">sessions done</text>
-<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S10</text>
-<text x="300" y="386" font-size="16" fill="#52514e">Lecture 1 of 9</text>
+<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S11</text>
+<text x="300" y="386" font-size="16" fill="#52514e">Lecture 2 of 9</text>
 <rect x="70" y="616" width="16" height="16" rx="3" fill="#257de0"/><text x="94" y="630" font-size="16" text-anchor="start" fill="#52514e">Done</text>
 <rect x="175" y="616" width="16" height="16" rx="3" fill="#f47230"/><text x="199" y="630" font-size="16" text-anchor="start" fill="#52514e">Next</text>
 <rect x="280" y="616" width="16" height="16" rx="3" fill="#dcdbd6"/><text x="304" y="630" font-size="16" text-anchor="start" fill="#52514e">To do</text>

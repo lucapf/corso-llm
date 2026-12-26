@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-9 of 80 sessions done (11%). **Next: S10 · End-to-End Example + Key Takeaways (Synthesis)**
+10 of 80 sessions done (12%). **Next: S11 · Recap + Transformer Variants**
 
 | Lecture | Sessions done |
 | --- | --- |
-| L1 · Transformers ← you are here | 9/10 |
-| L2 · Large Language Models | 0/10 |
+| L1 · Transformers | 10/10 |
+| L2 · Large Language Models ← you are here | 0/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |

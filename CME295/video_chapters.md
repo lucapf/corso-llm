@@ -21,7 +21,7 @@ Matched by chapter title. "—" = no matching chapter: use the notes instead.
 | S17 ★ | L2 1:09:28–1:18:13 Sliding Window Attention (SWA) → Group Query Attention (GQA); then L5 1:22:49–1:24:30 KV caching | 9 + 2 |
 | S18 ★ | L2 1:18:13–1:35:22 Pre-Norm versus Post-Norm → Next token prediction | 17 |
 | S19 | L2 1:35:22–1:43:14 Prompting → Chain of Thought (CoT) | 8 |
-| S20 | — |  |
+| S20 | L9 0:00:59–0:05:38 Lecture 1 recap (S20a); L9 0:05:38–0:13:18 Lecture 2 recap (S20b) | 5 + 8 |
 | S21 | L3 0:03:36–0:17:15 Pretraining → Cross-entropy loss | 14 |
 | S22 | L3 0:17:15–0:22:18 Data mixtures | 5 |
 | S23 | L5 0:50:48–1:06:10 Distributed training → Context parallelism (CP) | 15 |
@@ -37,7 +37,7 @@ Matched by chapter title. "—" = no matching chapter: use the notes instead.
 | S80 | L9 1:41:00–1:44:06, inside Closing thoughts: where to find news | 3 |
 
 S31–S76: take the next unwatched chapters of Lectures 4–8, about 10 min per session.
-The recaps in L9 0:00:59–0:37:35 go at the end of each lecture's synthesis session (S10, S20,
+The recaps in L9 0:00:59–0:37:35 go at the end of each lecture's synthesis session (Lecture 1 in S20a, then S20,
 S30, S40, S50, S60, S68, S76).
 
 ## Lecture 1: Transformers
