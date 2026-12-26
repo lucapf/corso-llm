@@ -66,7 +66,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S10a | 2026-12-26 09:47 | 33 min | 36 min (video 20, card 1, recap 8, questions 7) | Cross-attention: Q comes from the decoder, K and V from the encoder (answered the other way around) |
 | S11 | 2026-12-26 11:56 | 16 min | 10 min (items not timed separately; reading instead of the video) | Text-to-text: the task must be written in the input text, or GPT doesn't know what to answer |
 | S12 | 2026-12-26 12:07 | 15 min | 16 min (reading 8, questions 8) | None |
-| S13 | 2026-12-26 12:31 | 32 min | in progress (reading instead of the video) | |
+| S13 | 2026-12-26 12:38 | 32 min | in progress, restarted (first start 12:31, learner got lost; reading in small parts instead of the video) | |
 
 ---
 
