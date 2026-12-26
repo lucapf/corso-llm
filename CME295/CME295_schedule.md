@@ -64,6 +64,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S09a | 2026-12-24 11:26 | 29 min | 27 min (video 1, questions 26) | FFN works on one token at a time; decoder layer has 3 sublayers (cross-attention left out at first) |
 | S09b | 2026-12-24 11:55 | 26 min | 19 min (reading <1, recap 2, questions 17) | Causal mask: without it the decoder copies the next word, it doesn't memorize sentence pairs |
 | S10a | 2026-12-26 09:47 | 33 min | 36 min (video 20, card 1, recap 8, questions 7) | Cross-attention: Q comes from the decoder, K and V from the encoder (answered the other way around) |
+| S11 | 2026-12-26 11:56 | 16 min | | |
 
 ---
 
