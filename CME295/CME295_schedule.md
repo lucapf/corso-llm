@@ -69,6 +69,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S13 | 2026-12-26 12:38 | 32 min | not finished, continued 2026-12-27; restarted (first start 12:31, learner got lost; reading in small parts instead of the video) | |
 | S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
 | S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
+| S14 | 2026-12-29 18:33 | 20 min | in progress (learner asked to start with the questions; no recap, right after S13) | |
 
 ---
 
