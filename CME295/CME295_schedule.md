@@ -72,7 +72,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
 | S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
 | S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
-| S16a | 2026-12-29 19:56 | 22 min | in progress (position embeddings up to ALiBi; reading in the chat in 2 parts, then 4 questions; no recap if same day as S15) | |
+| S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
 
 ---
 
@@ -153,7 +153,7 @@ Transformer, **and** too brief in the video. Everything else stays light.
 | S10 | Layer normalization | L1 1:23:55 | What it computes | Card ready: `deep-dives/layer-norm.md` |
 | S13 ★ | The feed-forward layer, and where the parameters are | L1 1:17:45, 1:36:20, 1:40:50 | It says most parameters are here, without counting them. Activation functions aren't named (modern models use SwiGLU) | Card ready: `deep-dives/gpt-decoder-block.md` |
 | S15 ★ | MoE routing and load balancing | L2 0:36:03–0:42:30 | Little: routing collapse, the extra loss and shared experts are all explained | Questions only, no card (the video is already 17 min) |
-| S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card to write: 2-D example with numbers. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
+| S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card ready: `deep-dives/rope.md`. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
 | S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card to write: cache size for one model, with MHA, GQA and MLA |
 | S18 ★ | Pre-norm and RMSNorm | L2 1:18:13–1:21:09 | 3 min for both, no numbers | Add an RMSNorm example to the layer norm card |
 
@@ -814,12 +814,14 @@ Then open notes and check.
 - **Video:** Lecture 2, 0:45:36–1:01:58, "Position embeddings" (16 min), or **notes** `CME295_1.md`, Lecture 2 §9, up to and including "ALiBi".
 - **Extra (optional):** `positional-encoding-explained.md`, to refresh the Lecture 1 version.
 - **Prime question:** position information is needed when one token compares itself with another. Which sublayer of a block needs it? Answer: name the sublayer.
-- **Then S16b:** RoPE, 1:01:58–1:09:28, with the card (to write before S16b).
+- **Then S16b:** RoPE, 1:01:58–1:09:28, with the card `deep-dives/rope.md`.
 
 ---
 
 ## S16 · RoPE & Modern Positional Embeddings
-> 🔎 **Before this session:** split into S16a and S16b; write the RoPE card for S16b. See "Topics to explore in depth".
+> ⚠️ **Review flag (from S16a), for S16b, one question only:** to which quantity does ALiBi add its bias? The scores, because q and k are changed only by RoPE.
+>
+> 🔎 **Deep dive card for S16b:** `deep-dives/rope.md` (5 min), read after the video.
 
 *Section 9 in Lecture 2 notes*
 
@@ -839,6 +841,23 @@ Then open notes and check.
 
 4. **Why RoPE wins:** Name the three properties that make RoPE better than alternatives. No need to explain each — just name them.
    - ✓ / ✗
+
+---
+
+**S16a (2026-12-29), position embeddings up to ALiBi, read in the chat:**
+
+- **Q1** learned embeddings: no position vector for position 5,000 ✓
+- **Q2 ✗** what ALiBi adds its bias to: said the attention layer, then after a hint "Q and K". Correct: the scores, before the softmax.
+- **Q3 ½** score 3.0, m = 0.5, distance 4: answered 5 (sign wrong), after a hint "-1". Correct: 3 − 2 = 1.
+- **Chain ✓** far token → lower score → softmax → lower weight.
+
+**Gate:** advance with flag (two atomic steps below ✓). Flag in S16b and S20. The tracker is ticked after S16b.
+
+**Next up (S16b ★), RoPE:**
+
+- **Video:** Lecture 2, 1:01:58–1:09:28, "Rotary position embeddings (RoPE)" (8 min), or **notes** `CME295_1.md`, Lecture 2 §9, "RoPE".
+- **Deep dive:** `deep-dives/rope.md` (5 min).
+- **Prime question:** two arrows are both turned by the same angle. What happens to the angle between them? Answer: one short phrase.
 
 ---
 
@@ -929,6 +948,8 @@ block S19: offer it once S18 is done.*
 ---
 
 ## S20 · Key Takeaways — Lecture 2 Synthesis
+> ⚠️ **Review flag (from S16a):** ALiBi adds its bias to the scores, because only RoPE changes q and k. (Drop it if it was ✓ in S16b.)
+
 > **Two sittings** (2026-12-26). **S20a = Lecture 1:** recall the S10 pipeline from memory, watch the recap L9 0:00:59–0:05:38 (5 min), then up to 4 of the S10 synthesis questions, one on where Q, K and V come from in cross-attention (missed in S10a). Lecture 1's questionnaire questions are already written. **S20b = Lecture 2**, below.
 >
 > 🔁 **S20b, at the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
