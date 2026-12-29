@@ -67,7 +67,8 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S11 | 2026-12-26 11:56 | 16 min | 10 min (items not timed separately; reading instead of the video) | Text-to-text: the task must be written in the input text, or GPT doesn't know what to answer |
 | S12 | 2026-12-26 12:07 | 15 min | 16 min (reading 8, questions 8) | None |
 | S13 | 2026-12-26 12:38 | 32 min | not finished, continued 2026-12-27; restarted (first start 12:31, learner got lost; reading in small parts instead of the video) | |
-| S13 | 2026-12-27 14:58 | 32 min | in progress (reading in 2 small parts + card, questions after) | |
+| S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
+| S13 | 2026-12-29 16:33 | 32 min | in progress (reading in 2 small parts + card, questions after) | |
 
 ---
 
