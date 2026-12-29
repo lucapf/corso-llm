@@ -167,7 +167,32 @@ SwiGLU:  shrink( Swish(gate(x)) × widen(x) )
   token itself, how much of each of the 11,008 numbers passes.
 - **Example, one number:** widen gives 3.0. If the gate path gives 0, the result is 0 (blocked).
   If it gives 2, the result is 6.0.
-- **Swish** is a smooth version of ReLU. SwiGLU is used because it gives better results in tests.
+
+### What Swish does, and why only on the gate path (optional)
+
+Swish(z) = z × sigmoid(z), a smooth version of ReLU. It works on each number alone: large
+positive numbers pass almost unchanged, large negative numbers become almost 0.
+
+| Input | ReLU | Swish |
+| --- | --- | --- |
+| 4 | 4 | 3.93 |
+| 1 | 1 | 0.73 |
+| −1 | 0 | −0.27 |
+| −4 | 0 | −0.07 |
+
+The two paths have different jobs: the **gate path** decides *how much* passes, the **widen
+path** carries the *content*. For one of the 11,008 positions:
+
+| Gate, before Swish | After Swish | Content | Result |
+| --- | --- | --- | --- |
+| 4 | 3.93 | −3 | −11.8 (passes) |
+| −4 | −0.07 | −3 | 0.2 (almost blocked) |
+
+- **With Swish on the content too,** −3 would become about −0.14: almost all negative content
+  would be lost before the gate could decide.
+- **One non-linear function is enough** to keep the FFN from being equivalent to a single matrix.
+- This is the intuition, not a proof: SwiGLU was chosen because it gives better results in tests
+  (Shazeer, 2020).
 
 **Remember:** GPT block = causal self-attention + FFN; the FFN holds about two thirds of the
 parameters.
