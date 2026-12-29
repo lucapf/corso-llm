@@ -174,19 +174,19 @@ Swish(z) = z × sigmoid(z), a smooth version of ReLU. It works on each number al
 positive numbers pass almost unchanged, large negative numbers become almost 0.
 
 | Input | ReLU | Swish |
-| --- | --- | --- |
-| 4 | 4 | 3.93 |
-| 1 | 1 | 0.73 |
-| −1 | 0 | −0.27 |
-| −4 | 0 | −0.07 |
+| ----- | ---- | ----- |
+| 4     | 4    | 3.93  |
+| 1     | 1    | 0.73  |
+| −1    | 0    | −0.27 |
+| −4    | 0    | −0.07 |
 
 The two paths have different jobs: the **gate path** decides *how much* passes, the **widen
 path** carries the *content*. For one of the 11,008 positions:
 
-| Gate, before Swish | After Swish | Content | Result |
-| --- | --- | --- | --- |
-| 4 | 3.93 | −3 | −11.8 (passes) |
-| −4 | −0.07 | −3 | 0.2 (almost blocked) |
+| Gate, before Swish | After Swish | Content | Result               |
+| ------------------ | ----------- | ------- | -------------------- |
+| 4                  | 3.93        | −3      | −11.8 (passes)       |
+| −4                 | −0.07       | −3      | 0.2 (almost blocked) |
 
 - **With Swish on the content too,** −3 would become about −0.14: almost all negative content
   would be lost before the gate could decide.
