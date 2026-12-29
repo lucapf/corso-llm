@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-13 of 80 sessions done (16%). **Next: S14 · Scaling Laws + What is an LLM**
+14 of 80 sessions done (18%). **Next: S15 · Mixture of Experts**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 3/10 |
+| L2 · Large Language Models ← you are here | 4/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |

@@ -69,7 +69,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S13 | 2026-12-26 12:38 | 32 min | not finished, continued 2026-12-27; restarted (first start 12:31, learner got lost; reading in small parts instead of the video) | |
 | S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
 | S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
-| S14 | 2026-12-29 18:33 | 20 min | in progress (learner asked to start with the questions; no recap, right after S13) | |
+| S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
 
 ---
 
@@ -91,7 +91,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S11 · Recap + Transformer Variants
 - [X] S12 · BERT
 - [X] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
-- [ ] S14 · Scaling Laws + What is an LLM
+- [X] S14 · Scaling Laws + What is an LLM
 - [ ] S15 · Mixture of Experts ★
 - [ ] S16 · RoPE & Modern Positional Embeddings ★
 - [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
@@ -743,6 +743,14 @@ Then open notes and check.
 - **Q2** 100B parameters on 500B tokens: undertrained (Chinchilla, 20 tokens per parameter) ✓
 - **Q3** training cost is in FLOPs, not FLOP/s ✓
 - **Chain ✓** fixed compute → bigger model → fewer tokens per parameter → undertrained → a smaller model can win.
+
+**Gate:** advance, no flags.
+
+**Next up (S15 ★), Mixture of Experts:**
+
+- **Video:** Lecture 2, 0:29:05–0:45:36, "Mixture of experts (MoE)" to "Load balancing loss" (17 min), or **notes** `CME295_1.md`, Lecture 2 §8.
+- **Extra (optional):** `deep-dives/gpt-decoder-block.md`, "Inside the FFN" (the part MoE replaces).
+- **Prime question:** a block has 8 FFNs (experts) instead of 1, and each token uses only 2 of them. What must the model decide for each token? Answer: one short phrase.
 
 ---
 
