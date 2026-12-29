@@ -68,7 +68,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S12 | 2026-12-26 12:07 | 15 min | 16 min (reading 8, questions 8) | None |
 | S13 | 2026-12-26 12:38 | 32 min | not finished, continued 2026-12-27; restarted (first start 12:31, learner got lost; reading in small parts instead of the video) | |
 | S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
-| S13 | 2026-12-29 16:33 | 32 min | in progress (reading in 2 small parts + card, questions after) | |
+| S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
 
 ---
 
@@ -89,7 +89,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 ### Phase 1 — Lecture 2: Large Language Models
 - [X] S11 · Recap + Transformer Variants
 - [X] S12 · BERT
-- [ ] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
+- [X] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [ ] S14 · Scaling Laws + What is an LLM
 - [ ] S15 · Mixture of Experts ★
 - [ ] S16 · RoPE & Modern Positional Embeddings ★
@@ -662,8 +662,6 @@ Then open notes and check.
 ---
 
 ## S13 · GPT + Encoder-Decoder vs Decoder-Only
-> ⚠️ **Review flag (from S11), one question only:** which text do you give GPT to classify a tweet, and why must the task be in the text? (Ask one link only.)
->
 > 🔎 **Deep dive card:** `deep-dives/gpt-decoder-block.md` (5 min), read after the video. One of the session's questions is on the card.
 
 *Sections 4–5 in Lecture 2 notes*
@@ -690,6 +688,29 @@ Then open notes and check.
 
 4. **Application:** You're designing a system that takes a legal document and classifies its risk level. Would you reach for a BERT-style or GPT-style model first? Why?
    - ✓ / ✗
+
+---
+
+**S13 (2026-12-29), read in the chat instead of the video, plus the card:**
+
+- **Recap 1 (S11 flag, closed)** tweet classification: wrote the question and the tweet in the input ✓
+- **Recap 2** BERT's [MASK] reads the whole sentence, both sides ✓
+- **Q1** no cross-attention, because there is no encoder to read ✓
+- **Q2** masked self-attention brings "cat" to the last position ✓
+- **Q3** the FFN holds most of the block's parameters ✓
+- **Q4** GPT learns to predict the next token ✓
+- **Q5** "bank" can't read "river" in GPT: causal attention ✓
+- **Q6 ½** the single form of all tasks: said the task goes in the input; missing "continue this text" (text-to-text).
+- **Chain ✓** no encoder → the sentence goes in the input sequence with the task → causal self-attention reads it → translation.
+- **Card:** the learner asked for the FFN diagrams, the SwiGLU explanation, and the FFN before the parameter count.
+
+**Gate:** advance, no flags.
+
+**Next up (S14), scaling laws and what an LLM is:**
+
+- **Video:** Lecture 2, 0:19:23–0:29:05, "Scaling laws" to "Large Language Model definition" (10 min), or **notes** `CME295_1.md`, Lecture 2 §6–7.
+- **Extra (optional), for today's gap:** `CME295_1.md`, Lecture 2 §4, "The Text-to-Text Idea".
+- **Prime question:** you have a fixed amount of compute to train a model. If you make the model bigger, what must you reduce? Answer: one short phrase.
 
 ---
 

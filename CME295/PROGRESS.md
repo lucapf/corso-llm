@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-12 of 80 sessions done (15%). **Next: S13 · GPT + Encoder-Decoder vs Decoder-Only**
+13 of 80 sessions done (16%). **Next: S14 · Scaling Laws + What is an LLM**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 2/10 |
+| L2 · Large Language Models ← you are here | 3/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |
@@ -18,4 +18,4 @@
 | L8 · Diffusion LLMs | 0/8 |
 | L9 · Trending Topics + End of Course | 0/4 |
 
-Core topics (deep): 1 of 6 done: S09, S13, S15, S16, S17, S18.
+Core topics (deep): 2 of 6 done: S09, S13, S15, S16, S17, S18.
