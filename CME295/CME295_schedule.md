@@ -737,6 +737,15 @@ Then open notes and check.
 
 ---
 
+**S14 (2026-12-29), questions before the reading, as the learner asked; no recap (right after S13):**
+
+- **Q1** same compute, bigger model → fewer training tokens ✓
+- **Q2** 100B parameters on 500B tokens: undertrained (Chinchilla, 20 tokens per parameter) ✓
+- **Q3** training cost is in FLOPs, not FLOP/s ✓
+- **Chain ✓** fixed compute → bigger model → fewer tokens per parameter → undertrained → a smaller model can win.
+
+---
+
 ## S15 · Mixture of Experts
 *Section 8 in Lecture 2 notes*
 
