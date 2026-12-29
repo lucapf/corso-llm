@@ -72,6 +72,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
 | S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
 | S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
+| S16a | 2026-12-29 19:56 | 22 min | in progress (position embeddings up to ALiBi; reading in the chat in 2 parts, then 4 questions; no recap if same day as S15) | |
 
 ---
 
