@@ -163,10 +163,27 @@ The same thing as formulas:
 SwiGLU:  shrink( Swish(gate(x)) × widen(x) )
 ```
 
-- **Both paths start from the same x.** The third matrix is the **gate**: it decides, from the
-  token itself, how much of each of the 11,008 numbers passes.
-- **Example, one number:** widen gives 3.0. If the gate path gives 0, the result is 0 (blocked).
-  If it gives 2, the result is 6.0.
+**The two branches.** Both read the same x, each with its own learned matrix, and each gives
+11,008 numbers:
+
+- **Content branch** (right, `widen`): computes the information itself, 11,008 candidate numbers
+  about this token. No non-linear function is applied to them.
+- **Gate branch** (left, `gate` + Swish): computes 11,008 control numbers, one for each candidate.
+  Near 0 blocks the candidate; a large number lets it through and amplifies it.
+
+They meet at the ×: content number 1 is multiplied by gate number 1, and so on. Then `shrink`
+mixes the 11,008 results back into 4,096 numbers.
+
+**Example, one position:** the content is 3.0. If the gate gives 0, the result is 0 (blocked).
+If it gives 2, the result is 6.0.
+
+**Why it performs better than the 2017 version, in one sentence:** in the ReLU version each number
+decides alone, by its own sign, whether it passes, while in SwiGLU a separate learned gate looks at
+the whole token vector and decides how much of each number passes, so the FFN can express richer
+functions with about the same number of parameters.
+
+This is the usual intuition; the evidence is that it scores better in tests. The comparison is fair
+on size: with three matrices, the width is cut to about 2/3 (11,008 instead of 4 × 4,096 = 16,384).
 
 ### What Swish does, and why only on the gate path (optional)
 
