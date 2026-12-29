@@ -101,18 +101,73 @@ The design, for **one token**:
 
 The size of one head is called **d_k** (here 128; in the 2017 Transformer 512 / 8 = 64).
 
-## Why three matrices: SwiGLU
+## Inside the FFN
 
-The 2017 FFN has two matrices: widen, apply ReLU (negative numbers become 0), shrink back.
-Most modern models use **SwiGLU**, which adds a third matrix, a **gate**:
+The FFN takes **one token's vector**, makes it wider, applies a non-linear function, and shrinks
+it back. The same matrices are used for every token, and no token sees another one here.
+
+**2017 version: two matrices, one path** (512 → 2,048 → 512)
+
+```
+      x: 512 numbers
+            │
+   widen (512 × 2,048)
+            │
+            ▼
+      2,048 numbers
+            │
+   ReLU: negative numbers become 0
+            │
+            ▼
+      2,048 numbers
+            │
+   shrink (2,048 × 512)
+            │
+            ▼
+     output: 512 numbers
+```
+
+Each matrix is **fully connected**: every output number is a weighted sum of all the input
+numbers. ReLU works on each number alone.
+
+**Modern version, SwiGLU: three matrices, two parallel paths** (Llama 2 7B)
+
+```
+                 x: 4,096 numbers
+                        │
+          ┌─────────────┴─────────────┐
+          ▼                           ▼
+  gate (4,096 × 11,008)      widen (4,096 × 11,008)
+          │                           │
+          ▼                           │
+        Swish                         │
+          │                           │
+          ▼                           ▼
+   11,008 numbers              11,008 numbers
+          │                           │
+          └────────────►×◄────────────┘
+                        │      number by number
+                        ▼
+                 11,008 numbers
+                        │
+              shrink (11,008 × 4,096)
+                        │
+                        ▼
+              output: 4,096 numbers
+```
+
+The same thing as formulas:
 
 ```
 2017:    shrink( ReLU(widen(x)) )
-SwiGLU:  shrink( Swish(gate(x)) × widen(x) )      × = number by number
+SwiGLU:  shrink( Swish(gate(x)) × widen(x) )
 ```
 
-The gate decides, from the token itself, how much of each number passes. Swish is a smooth
-version of ReLU. SwiGLU is used because it gives better results in tests.
+- **Both paths start from the same x.** The third matrix is the **gate**: it decides, from the
+  token itself, how much of each of the 11,008 numbers passes.
+- **Example, one number:** widen gives 3.0. If the gate path gives 0, the result is 0 (blocked).
+  If it gives 2, the result is 6.0.
+- **Swish** is a smooth version of ReLU. SwiGLU is used because it gives better results in tests.
 
 **Remember:** GPT block = causal self-attention + FFN; the FFN holds about two thirds of the
 parameters.
