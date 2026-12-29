@@ -130,7 +130,34 @@ it back. The same matrices are used for every token, and no token sees another o
 Each matrix is **fully connected**: every output number is a weighted sum of all the input
 numbers. ReLU works on each number alone.
 
-**Modern version, SwiGLU: three matrices, two parallel paths** (Llama 2 7B)
+**Modern version, SwiGLU: three matrices, two parallel branches**
+
+```
+2017:    shrink( ReLU(widen(x)) )
+SwiGLU:  shrink( Swish(gate(x)) × widen(x) )
+```
+
+Both branches read the same x, each with its own learned matrix, and give the same quantity of
+numbers:
+
+- **Content branch** (`widen`): computes the information itself, a list of candidate numbers about
+  this token. No non-linear function is applied to them.
+- **Gate branch** (`gate` + Swish): computes one control number for each candidate. Near 0 blocks
+  the candidate; a large number lets it through and amplifies it.
+
+They meet at the ×: content number 1 is multiplied by gate number 1, and so on. Then `shrink`
+mixes the results back to the size of x.
+
+**One position:** the content is 3.0. If the gate gives 0, the result is 0 (blocked). If it gives
+2, the result is 6.0.
+
+**Why it performs better than the 2017 version, in one sentence:** in the ReLU version each number
+decides alone, by its own sign, whether it passes, while in SwiGLU a separate learned gate looks at
+the whole token vector and decides how much of each number passes, so the FFN can express richer
+functions with about the same number of parameters. (This is the usual intuition; the evidence is
+that it scores better in tests.)
+
+**Example: Llama 2 7B** (gate branch on the left, content branch on the right)
 
 ```
                  x: 4,096 numbers
@@ -156,34 +183,8 @@ numbers. ReLU works on each number alone.
               output: 4,096 numbers
 ```
 
-The same thing as formulas:
-
-```
-2017:    shrink( ReLU(widen(x)) )
-SwiGLU:  shrink( Swish(gate(x)) × widen(x) )
-```
-
-**The two branches.** Both read the same x, each with its own learned matrix, and each gives
-11,008 numbers:
-
-- **Content branch** (right, `widen`): computes the information itself, 11,008 candidate numbers
-  about this token. No non-linear function is applied to them.
-- **Gate branch** (left, `gate` + Swish): computes 11,008 control numbers, one for each candidate.
-  Near 0 blocks the candidate; a large number lets it through and amplifies it.
-
-They meet at the ×: content number 1 is multiplied by gate number 1, and so on. Then `shrink`
-mixes the 11,008 results back into 4,096 numbers.
-
-**Example, one position:** the content is 3.0. If the gate gives 0, the result is 0 (blocked).
-If it gives 2, the result is 6.0.
-
-**Why it performs better than the 2017 version, in one sentence:** in the ReLU version each number
-decides alone, by its own sign, whether it passes, while in SwiGLU a separate learned gate looks at
-the whole token vector and decides how much of each number passes, so the FFN can express richer
-functions with about the same number of parameters.
-
-This is the usual intuition; the evidence is that it scores better in tests. The comparison is fair
-on size: with three matrices, the width is cut to about 2/3 (11,008 instead of 4 × 4,096 = 16,384).
+The comparison with the 2017 version is fair on size: with three matrices, the width is cut to
+about 2/3 (11,008 instead of 4 × 4,096 = 16,384).
 
 ### What Swish does, and why only on the gate path (optional)
 
