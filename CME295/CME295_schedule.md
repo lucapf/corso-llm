@@ -70,7 +70,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
 | S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
 | S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
-| S15a | 2026-12-29 18:41 | 21 min | in progress (how MoE works; reading in the chat in 2 parts, then 4 questions; no recap, right after S14) | |
+| S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
 
 ---
 
@@ -777,6 +777,23 @@ Then open notes and check.
 
 5. **What breaks:** If you doubled the number of experts but kept the top-K at 2, what happens to: (a) total parameter count, (b) compute per token, (c) memory footprint?
    - ✓ / ✗
+
+---
+
+**S15a (2026-12-29), how MoE works, read in the chat (0:29:05–0:36:03 of the video):**
+
+- **Learner's own point:** MoE doesn't save memory, because all the experts are loaded ✓. Corrected: it saves compute per token in training too, not only in inference.
+- **Q1** MoE replaces the FFN ✓
+- **Q2** 8 → 16 experts, still 2 per token: compute per token stays the same, memory goes up ✓
+- **Q3** the router gives 8 scores, one per expert; top 2, softmax, weighted ✓
+- **Chain ✓** many experts → more parameters → each token uses a few → much lower compute.
+
+**Gate:** advance to S15b, no flags. The tracker is ticked after S15b.
+
+**Next up (S15b ★), routing collapse and load balancing:**
+
+- **Video:** Lecture 2, 0:36:03–0:45:36, "Load balancing loss" (10 min), or **notes** `CME295_1.md`, Lecture 2 §8, from "The Routing Collapse Problem".
+- **Prime question:** early in training, the router happens to send most tokens to expert 3. Only the experts that are used learn. What happens to expert 3's share of the tokens later? Answer: one short phrase.
 
 ---
 
