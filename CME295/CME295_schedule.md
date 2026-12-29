@@ -70,6 +70,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S13 | 2026-12-27 14:58 | 32 min | not finished, continued 2026-12-29 (reading in 2 small parts + card, questions after) | |
 | S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
 | S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
+| S15a | 2026-12-29 18:41 | 21 min | in progress (how MoE works; reading in the chat in 2 parts, then 4 questions; no recap, right after S14) | |
 
 ---
 
