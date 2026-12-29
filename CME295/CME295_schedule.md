@@ -71,7 +71,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S13 | 2026-12-29 16:33 | 32 min | 106 min on the clock, break not confirmed (reading, card and improving the card 95, of which a 55 min gap 16:53–17:48; recap + questions 11) | Text-to-text: the single form is "continue this text" |
 | S14 | 2026-12-29 18:33 | 20 min | 8 min (questions 3, reading 5; questions first, summary in the chat, no recap) | None |
 | S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
-| S15b | 2026-12-29 19:09 | 20 min | in progress (routing collapse, load balancing; reading in the chat in 2 parts, then 4 questions; no recap, same day as S15a) | |
+| S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
 
 ---
 
@@ -94,7 +94,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S12 · BERT
 - [X] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [X] S14 · Scaling Laws + What is an LLM
-- [ ] S15 · Mixture of Experts ★
+- [X] S15 · Mixture of Experts ★
 - [ ] S16 · RoPE & Modern Positional Embeddings ★
 - [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
 - [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
@@ -795,6 +795,25 @@ Then open notes and check.
 
 - **Video:** Lecture 2, 0:36:03–0:45:36, "Load balancing loss" (10 min), or **notes** `CME295_1.md`, Lecture 2 §8, from "The Routing Collapse Problem".
 - **Prime question:** early in training, the router happens to send most tokens to expert 3. Only the experts that are used learn. What happens to expert 3's share of the tokens later? Answer: one short phrase.
+
+---
+
+**S15b (2026-12-29), routing collapse and load balancing, read in the chat:**
+
+- **Q1** an expert not chosen in a step gets gradient 0 ✓
+- **Q2** name of the problem: "expert collapse" ✓ (the notes say routing collapse)
+- **Q3** the load-balancing loss penalizes sending too many tokens to the same expert ✓. Added: equal use on average, not equal scores for each token.
+- **Chain ✓** chance → expert 3 is trained more → higher score → more tokens → collapse.
+- **Unclear example, fixed in the chat:** the load-balancing table skipped the step share × probability; the learner noticed. Show every step of a calculation.
+
+**Gate:** advance, no flags.
+
+**Next up (S16a ★), position embeddings, from learned to ALiBi:**
+
+- **Video:** Lecture 2, 0:45:36–1:01:58, "Position embeddings" (16 min), or **notes** `CME295_1.md`, Lecture 2 §9, up to and including "ALiBi".
+- **Extra (optional):** `positional-encoding-explained.md`, to refresh the Lecture 1 version.
+- **Prime question:** position information is needed when one token compares itself with another. Which sublayer of a block needs it? Answer: name the sublayer.
+- **Then S16b:** RoPE, 1:01:58–1:09:28, with the card (to write before S16b).
 
 ---
 
