@@ -74,7 +74,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
 | S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
 | S16b | 2026-12-30 11:13 | 25 min | 31 min, without 20 min of breaks (reading and card 26, recap + questions 5) | None |
-| S17a | 2026-12-30 12:28 | 21 min | in progress (sliding window, KV cache; reading in the chat in 2 parts, then 4 questions; no recap if right after S16b) | |
+| S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
 
 ---
 
@@ -156,7 +156,7 @@ Transformer, **and** too brief in the video. Everything else stays light.
 | S13 ★ | The feed-forward layer, and where the parameters are | L1 1:17:45, 1:36:20, 1:40:50 | It says most parameters are here, without counting them. Activation functions aren't named (modern models use SwiGLU) | Card ready: `deep-dives/gpt-decoder-block.md` |
 | S15 ★ | MoE routing and load balancing | L2 0:36:03–0:42:30 | Little: routing collapse, the extra loss and shared experts are all explained | Questions only, no card (the video is already 17 min) |
 | S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card ready: `deep-dives/rope.md`. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
-| S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card to write: cache size for one model, with MHA, GQA and MLA |
+| S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card ready: `deep-dives/kv-cache-size.md` |
 | S18 ★ | Pre-norm and RMSNorm | L2 1:18:13–1:21:09 | 3 min for both, no numbers | Add an RMSNorm example to the layer norm card |
 
 ### B. Later lectures: worth more than the light treatment
@@ -881,7 +881,7 @@ Then open notes and check.
 ---
 
 ## S17 · Sliding Window Attention + KV Cache + GQA
-> 🔎 **Split into two sittings:** S17a = sliding window and KV cache; S17b = GQA and MLA (L5 1:28:01–1:32:40) with the cache size card. Write the card before S17b. See "Topics to explore in depth".
+> 🔎 **Split into two sittings:** S17a = sliding window and KV cache; S17b = GQA and MLA (L5 1:28:01–1:32:40) with the cache size card. 🔎 **Card for S17b, ready:** `deep-dives/kv-cache-size.md` (5 min). See "Topics to explore in depth".
 
 *Section 10 in Lecture 2 notes*
 
@@ -901,6 +901,24 @@ Then open notes and check.
 
 4. **What breaks:** At inference time, you're generating a 100,000-token document. What resource becomes the bottleneck? Name the specific component.
    - ✓ / ✗
+
+---
+
+**S17a (2026-12-30), sliding window and KV cache, read in the chat:**
+
+- **Q1** length × 3 → scores from 1 million to 9 million ✓ (gave the increase, 8 million more)
+- **Bad question:** "By how many times does the number grow?" → "How many times as many scores are there?" (9 times as many, or 8 times more: both readings fit)
+- **Q2** window of 2: A's information reaches E through C ✓
+- **Q3** q isn't cached because only the current token uses it ✓. Corrected: k and v are kept because later tokens use them; all three come from the same token vector.
+- **Chain ✓** causal mask → old k, v don't change → cache → less compute, more memory.
+
+**Gate:** advance to S17b, no flags. The tracker is ticked after S17b.
+
+**Next up (S17b ★), GQA and MLA:**
+
+- **Video:** Lecture 2, 1:13:15–1:18:13, "Group Query Attention (GQA)" (5 min), then Lecture 5, 1:30:43–1:32:40, "Multi-head latent attention (MLA)" (2 min), or **notes** `CME295_1.md`, Lecture 2 §10, "Grouped Query Attention (GQA)".
+- **Deep dive:** `deep-dives/kv-cache-size.md` (5 min).
+- **Prime question:** to make the KV cache smaller, several heads could share some of their vectors. Which vectors are worth sharing? Answer: name them.
 
 ---
 
