@@ -73,6 +73,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
 | S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
 | S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
+| S16b | 2026-12-30 11:13 | 25 min | in progress (RoPE: short reading in the chat, card, recap of S16a with the flag, 4 questions) | |
 
 ---
 
