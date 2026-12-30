@@ -75,7 +75,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
 | S16b | 2026-12-30 11:13 | 25 min | 31 min, without 20 min of breaks (reading and card 26, recap + questions 5) | None |
 | S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
-| S17b | 2026-12-31 00:03 | 28 min | | |
+| S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
 
 ---
 
@@ -100,7 +100,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S14 · Scaling Laws + What is an LLM
 - [X] S15 · Mixture of Experts ★
 - [X] S16 · RoPE & Modern Positional Embeddings ★
-- [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
+- [X] S17 · Sliding Window Attention + KV Cache + GQA ★
 - [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - Optional project 1 · Build a small GPT (after S18, not counted)
 - [ ] S19 · Context Window + Prompting Techniques
@@ -158,7 +158,7 @@ Transformer, **and** too brief in the video. Everything else stays light.
 | S15 ★ | MoE routing and load balancing | L2 0:36:03–0:42:30 | Little: routing collapse, the extra loss and shared experts are all explained | Questions only, no card (the video is already 17 min) |
 | S16 ★ | RoPE | L2 1:01:58–1:09:28 | The key step, that q·k depends only on the distance between positions, is skipped (1:07:11); more than 2 dimensions in one sentence | Card ready: `deep-dives/rope.md`. 24 min of video: split into S16a (position embeddings) and S16b (RoPE + card) |
 | S17 ★ | KV cache size, then GQA and MLA | L2 1:13:15–1:18:13; L5 1:22:49–1:24:30; L5 1:28:01–1:32:40 | How big the cache gets. GQA's saving is given (91% with 2 groups for 24 heads), not the gigabytes | Card ready: `deep-dives/kv-cache-size.md` |
-| S18 ★ | Pre-norm and RMSNorm | L2 1:18:13–1:21:09 | 3 min for both, no numbers | Add an RMSNorm example to the layer norm card |
+| S18 ★ | Pre-norm and RMSNorm | L2 1:18:13–1:21:09 | 3 min for both, no numbers | Card ready: `deep-dives/layer-norm.md` (RMSNorm part added) |
 
 ### B. Later lectures: worth more than the light treatment
 
@@ -921,10 +921,28 @@ Then open notes and check.
 - **Deep dive:** `deep-dives/kv-cache-size.md` (5 min).
 - **Prime question:** to make the KV cache smaller, several heads could share some of their vectors. Which vectors are worth sharing? Answer: name them.
 
+**S17b (2026-12-31), GQA and MLA, read in the chat, with the cache size card:**
+
+- **Recap (S17a)** 6th token enters, 5 cached → new k and v for 1 token ✓
+- **Q1** 32 heads, GQA with 4 groups → 4 k vectors per token, per block ✓
+- **Q2** why GQA with 8 groups and not MQA: heads too similar, quality drops ✓
+- **Q3** MLA stores one small vector; k and v are rebuilt with learned matrices ✓
+- **Bad question:** "text gets longer → … → … → the heads share k and v, but each keeps its own q" → "(1) what happens to the KV cache? (2) which hardware resource runs short?" (it asked for the chain and for why q isn't shared)
+- **Chain ✓** longer text → cache grows → memory runs short → GQA, fewer k and v stored.
+
+**Gate:** advance to S18, no flags.
+
+**Next up (S18a ★), pre-norm and RMSNorm:**
+
+- **Video:** Lecture 2, 1:18:13–1:21:09, "Pre-Norm versus Post-Norm" and "LayerNorm versus RMSNorm" (3 min), or **notes** `CME295_1.md`, Lecture 2 §11.
+- **Deep dive:** `deep-dives/layer-norm.md` (5 min), with the new RMSNorm part.
+- **Extra (optional):** none, no gap found in S17b.
+- **Prime question:** the original Transformer computes LayerNorm(x + Sublayer(x)). Modern models move the norm. Where would you put it, so that x passes through unchanged? Answer: a formula.
+
 ---
 
 ## S18 · Normalization + Next Word Prediction + Temperature
-> 🔎 **Before this session:** add an RMSNorm example to `deep-dives/layer-norm.md`. See "Topics to explore in depth".
+> 🔎 **Split into two sittings:** S18a = pre-norm and RMSNorm (L2 1:18:13–1:21:09); S18b = next token prediction and temperature (L2 1:21:09–1:35:22). 🔎 **Card for S18a, ready:** `deep-dives/layer-norm.md`, RMSNorm part added 2026-12-31. See "Topics to explore in depth".
 
 *Sections 11–13 in Lecture 2 notes*
 
