@@ -75,6 +75,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
 | S16b | 2026-12-30 11:13 | 25 min | 31 min, without 20 min of breaks (reading and card 26, recap + questions 5) | None |
 | S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
+| S17b | 2026-12-31 00:03 | 28 min | | |
 
 ---
 
