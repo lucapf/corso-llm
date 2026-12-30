@@ -4,12 +4,12 @@
 
 ![Course clock](progress.svg)
 
-15 of 80 sessions done (19%). **Next: S16 · RoPE & Modern Positional Embeddings**
+16 of 80 sessions done (20%). **Next: S17 · Sliding Window Attention + KV Cache + GQA**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 5/10 |
+| L2 · Large Language Models ← you are here | 6/10 |
 | L3 · LLM Training | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |
@@ -18,4 +18,4 @@
 | L8 · Diffusion LLMs | 0/8 |
 | L9 · Trending Topics + End of Course | 0/4 |
 
-Core topics (deep): 3 of 6 done: S09, S13, S15, S16, S17, S18.
+Core topics (deep): 4 of 6 done: S09, S13, S15, S16, S17, S18.

@@ -73,7 +73,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S15a | 2026-12-29 18:41 | 21 min | 28 min (items not timed separately; reading in the chat, 4 questions, no recap) | None |
 | S15b | 2026-12-29 19:09 | 20 min | 15 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: load balancing wants equal use on average over many tokens, not equal scores for each token |
 | S16a | 2026-12-29 19:56 | 22 min | 37 min (items not timed separately; reading in the chat, 4 questions, no recap) | ALiBi and T5 bias change the scores, not q and k; the ALiBi bias is negative |
-| S16b | 2026-12-30 11:13 | 25 min | in progress (RoPE: short reading in the chat, card, recap of S16a with the flag, 4 questions) | |
+| S16b | 2026-12-30 11:13 | 25 min | 31 min, without 20 min of breaks (reading and card 26, recap + questions 5) | None |
 
 ---
 
@@ -97,7 +97,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S13 · GPT + Encoder-Decoder vs Decoder-Only ★
 - [X] S14 · Scaling Laws + What is an LLM
 - [X] S15 · Mixture of Experts ★
-- [ ] S16 · RoPE & Modern Positional Embeddings ★
+- [X] S16 · RoPE & Modern Positional Embeddings ★
 - [ ] S17 · Sliding Window Attention + KV Cache + GQA ★
 - [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - Optional project 1 · Build a small GPT (after S18, not counted)
@@ -820,8 +820,6 @@ Then open notes and check.
 ---
 
 ## S16 · RoPE & Modern Positional Embeddings
-> ⚠️ **Review flag (from S16a), for S16b, one question only:** to which quantity does ALiBi add its bias? The scores, because q and k are changed only by RoPE.
->
 > 🔎 **Deep dive card for S16b:** `deep-dives/rope.md` (5 min), read after the video.
 
 *Section 9 in Lecture 2 notes*
@@ -862,8 +860,27 @@ Then open notes and check.
 
 ---
 
+**S16b (2026-12-30), RoPE, read in the chat, plus the card:**
+
+- **Recap 1 (S16a flag, closed)** ALiBi adds its bias to the scores ✓
+- **Recap 2** 1 position back scores higher than 6 back ✓ (gave the formula, with the minus sign)
+- **Q1** RoPE rotates q and k ✓
+- **Q2** positions 5 and 3 → 105 and 103: same score, 0.50 ✓
+- **Q3** position 4, θ = 30°: α = 120° ✓
+- **Chain ✓** angle between the arrows changes by (m − n) × θ → the score depends on the distance.
+- **Card:** the learner asked for the rotation matrix R.
+
+**Gate:** advance, no flags.
+
+**Next up (S17a ★), sliding window attention and the KV cache:**
+
+- **Video:** Lecture 2, 1:09:28–1:13:15, "Sliding Window Attention (SWA)" (4 min), then Lecture 5, 1:22:49–1:24:30, "KV caching" (2 min), or **notes** `CME295_1.md`, Lecture 2 §10, up to "KV Cache" included.
+- **Prime question:** GPT has generated 5 tokens and now generates the 6th. The k and v of the first 5 tokens were already computed. Do they change when the 6th token is added? Answer: yes / no.
+
+---
+
 ## S17 · Sliding Window Attention + KV Cache + GQA
-> 🔎 **Before this session:** write the KV cache size card; add MLA (L5 1:30:43–1:32:40). See "Topics to explore in depth".
+> 🔎 **Split into two sittings:** S17a = sliding window and KV cache; S17b = GQA and MLA (L5 1:28:01–1:32:40) with the cache size card. Write the card before S17b. See "Topics to explore in depth".
 
 *Section 10 in Lecture 2 notes*
 
@@ -949,8 +966,6 @@ block S19: offer it once S18 is done.*
 ---
 
 ## S20 · Key Takeaways — Lecture 2 Synthesis
-> ⚠️ **Review flag (from S16a):** ALiBi adds its bias to the scores, because only RoPE changes q and k. (Drop it if it was ✓ in S16b.)
-
 > **Two sittings** (2026-12-26). **S20a = Lecture 1:** recall the S10 pipeline from memory, watch the recap L9 0:00:59–0:05:38 (5 min), then up to 4 of the S10 synthesis questions, one on where Q, K and V come from in cross-attention (missed in S10a). Lecture 1's questionnaire questions are already written. **S20b = Lecture 2**, below.
 >
 > 🔁 **S20b, at the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
