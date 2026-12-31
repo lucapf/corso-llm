@@ -78,7 +78,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
 | S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
 | S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
-| S19 | 2026-12-31 12:40 | 23 min | started | |
+| S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
 
 ---
 
@@ -106,7 +106,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S17 · Sliding Window Attention + KV Cache + GQA ★
 - [X] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - Optional project 1 · Build a small GPT (after S18, not counted)
-- [ ] S19 · Context Window + Prompting Techniques
+- [X] S19 · Context Window + Prompting Techniques
 - [ ] S20 · Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 3: LLM Training
@@ -1047,7 +1047,29 @@ block S19: offer it once S18 is done.*
 
 ---
 
+**S19 (2026-12-31), context window and prompting:**
+
+- **Recap 1 (S16) ✗** which vectors RoPE rotates: said k and v. Correct: q and k, because together they make the score.
+- **Recap 2 (S18b)** same grade every time → T close to 0 ✓
+- **Q1** window 1,000, prompt 900 → 100 tokens left ✓
+- **Q2** text 10 times longer → chance of finding the fact goes down ✓
+- **Q3** three labelled examples in the prompt → few-shot ✓
+- **Chain ✓** one problem → several responses → vote → more reliable answer.
+
+**Gate:** advance to S20a, with one ⚠️ flag in S20b (RoPE, core topic).
+
+**Next up (S20a), Lecture 1 synthesis:**
+
+- **First:** nothing to read. Recall the translation Transformer from memory.
+- **Video (after the recall):** Lecture 9, 0:00:59–0:05:38, Lecture 1 recap (5 min), or **notes** `CME295_1.md`, Lecture 1 §16.
+- **Extra (optional, for the RoPE gap):** `deep-dives/rope.md`, 5 min.
+- **Prime question:** in the decoder's cross-attention, which of q, k and v is computed from the decoder's own vectors? Answer: one letter.
+
+---
+
 ## S20 · Key Takeaways — Lecture 2 Synthesis
+> ⚠️ **Review flag (S20b, one re-test, then remove):** RoPE rotates q and k, because the score is q · k; v is not rotated (S19 recap ✗: said k and v).
+>
 > **Two sittings** (2026-12-26). **S20a = Lecture 1:** recall the S10 pipeline from memory, watch the recap L9 0:00:59–0:05:38 (5 min), then up to 4 of the S10 synthesis questions, one on where Q, K and V come from in cross-attention (missed in S10a). Lecture 1's questionnaire questions are already written. **S20b = Lecture 2**, below.
 >
 > 🔁 **S20b, at the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
