@@ -78,6 +78,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
 | S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
 | S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
+| S19 | 2026-12-31 12:40 | 23 min | started | |
 
 ---
 
