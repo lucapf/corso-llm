@@ -77,7 +77,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
 | S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
 | S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
-| S18b | 2026-12-31 11:54 | 29 min | recap done first (2 questions, both ✓), video from 12:04 | |
+| S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
 
 ---
 
@@ -103,7 +103,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S15 · Mixture of Experts ★
 - [X] S16 · RoPE & Modern Positional Embeddings ★
 - [X] S17 · Sliding Window Attention + KV Cache + GQA ★
-- [ ] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
+- [X] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - Optional project 1 · Build a small GPT (after S18, not counted)
 - [ ] S19 · Context Window + Prompting Techniques
 - [ ] S20 · Key Takeaways (Synthesis)
@@ -983,6 +983,28 @@ Then open notes and check.
 - **Deep dive:** none.
 - **Extra (optional, for the formula):** the pre-norm part of `deep-dives/layer-norm.md`, 1 min.
 - **Prime question:** the model gives "bear" 60%, "dog" 30% and "car" 10% as the next token. If it always picks the most likely token, and you send the same prompt twice, are the two answers the same or different? Answer: one word.
+
+---
+
+**S18b (2026-12-31), next token prediction and temperature, video watched:**
+
+- **Recap 1 (S18a)** pre-norm formula: x + Sublayer(Norm(x)) ✓ (missed in S18a, now right)
+- **Recap 2 (S15)** MoE replaces the FFN ✓
+- **Q1** greedy decoding, same prompt twice → bear, bear ✓
+- **Bad question:** "Is the token the same as the first, or a different one? Answer: one word." → "Which token does it choose the first time, and which the second time?" (the answer "no" fitted both readings)
+- **Q2** top-p with p = 0.7 → bear and dog ✓, with the reason
+- **Q3** T from 1 to 0.5 → probability of the top token goes up ✓
+- **Q4** T extremely large, 4 tokens → 25% each ✓
+- **Chain ✓** T near 0 → score differences grow → top token's probability grows → almost the same answer every time.
+
+**Gate:** advance to S19, no flags. All 6 core topics are done.
+
+**Next up (S19), context window and prompting:**
+
+- **Video:** Lecture 2, 1:35:22–1:43:14, "Prompting", "Context rot" and "Chain of Thought (CoT)" (8 min), or **notes** `CME295_1.md`, Lecture 2 §14 and §15.
+- **Deep dive:** none. **Extra (optional):** none, no gap found in S18b.
+- **Optional project 1** can start any time from now.
+- **Prime question:** a model has a context window of 1,000 tokens, and your prompt takes 900. How many tokens can it generate before the window is full? Answer: a number.
 
 ---
 
