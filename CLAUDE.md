@@ -45,8 +45,9 @@ S12 · BERT                                                      total ~30 min
 
 - **Video times** come from `CME295/video_chapters.md`. No matching chapter, or the
   learner prefers reading: give the notes section or article instead.
-- **Recap** = the previous session, at most 2 questions. ⚠️ flags for today use
-  these slots first; they are not extra.
+- **Recap** = always 1 or 2 questions to refresh previous topics (learner, 2026-12-31): the last
+  session, an earlier one, or one of each. Prefer core topics. ⚠️ flags for today use these slots
+  first; they are not extra.
 - **Core topics** have about 8 questions (~20 min). If the total goes over 35 min,
   split into two sittings (S09a, S09b), each with its own agenda and new material.
   Tick the tracker after the last one.
