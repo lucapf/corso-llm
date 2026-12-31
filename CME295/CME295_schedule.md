@@ -77,7 +77,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
 | S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
 | S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
-| S18b | 2026-12-31 11:54 | 29 min | started | |
+| S18b | 2026-12-31 11:54 | 29 min | recap done first (2 questions, both ✓), video from 12:04 | |
 
 ---
 
