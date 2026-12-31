@@ -76,7 +76,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S16b | 2026-12-30 11:13 | 25 min | 31 min, without 20 min of breaks (reading and card 26, recap + questions 5) | None |
 | S17a | 2026-12-30 12:28 | 21 min | 13 min (items not timed separately; reading in the chat, 4 questions, no recap) | Small: q isn't cached because no later token uses it, not because of how it is computed |
 | S17b | 2026-12-31 00:03 | 28 min | 41 min on the clock, break not confirmed (reading and card 32, recap + questions 9) | None |
-| S18a | 2026-12-31 10:40 | 21 min | paused at 11:21, before Q2 was answered (reading and card 23 on the clock, break not confirmed); resumed 11:31, paused again at 11:32, Q2 still not answered; resumed 2026-12-31 11:36 | So far: order of Norm and Attention in pre-norm |
+| S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
 
 ---
 
@@ -966,12 +966,22 @@ Then open notes and check.
 
 ---
 
-**S18a (2026-12-31), pre-norm and RMSNorm, PAUSED at 11:32, resume at Q2:**
+**S18a (2026-12-31), pre-norm and RMSNorm, read in the chat, plus the card:**
 
 - **Recap (S17)** 32 heads, GQA with 8 groups → 32 q vectors ✓
 - **Q1 ✗** pre-norm formula: said x + Norm(Sublayer(x)) (½, x in the right place), then after a hint Norm(x + Sublayer(x)), which is post-norm. Correct: x + Sublayer(Norm(x)).
-- **Q2** asked, not answered: during training, what flows back more easily along the residual path in pre-norm? (one or two words; target: the gradient)
-- **Still to do:** Q2, Q3 (RMSNorm: what it skips compared with LayerNorm), chain step (pre-norm), then the close. Reading and card are done.
+- **Q2** what flows back more easily along the residual path: the gradient ✓
+- **Q3** RMSNorm doesn't subtract the mean ✓
+- **Chain ✓** norm only on the sublayer's input → x unchanged → stable gradient → stable training.
+
+**Gate:** advance to S18b, no flags (chain ✓, one atomic step below ✓). The formula is the S18b recap question. The tracker is ticked after S18b.
+
+**Next up (S18b ★), next token prediction and temperature:**
+
+- **Video:** Lecture 2, 1:21:09–1:35:22, "Next token prediction" (14 min), or **notes** `CME295_1.md`, Lecture 2 §12 and §13.
+- **Deep dive:** none.
+- **Extra (optional, for the formula):** the pre-norm part of `deep-dives/layer-norm.md`, 1 min.
+- **Prime question:** the model gives "bear" 60%, "dog" 30% and "car" 10% as the next token. If it always picks the most likely token, and you send the same prompt twice, are the two answers the same or different? Answer: one word.
 
 ---
 
