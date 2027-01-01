@@ -80,6 +80,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
 | S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
+| S20b | 2027-01-01 12:46 | 16 min | | |
 
 ---
 
