@@ -81,6 +81,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
+| S21 | 2027-01-01 13:24 | 24 min | | |
 
 ---
 
