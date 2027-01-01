@@ -83,6 +83,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
 | S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
 | S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
+| S24 | 2027-01-01 15:47 | 21 min | | |
 
 ---
 
@@ -116,7 +117,6 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 ### Phase 1 — Lecture 3: LLM Training
 - [X] S21 · The Two-Phase Pipeline + Pre-Training Objective
 - [X] S22 · Training Data
-- [ ] S23 · Training Infrastructure + Distributed Training Strategies
 - [ ] S24 · Mid-Training + Long-Context Training (YaRN)
 - [ ] S25 · Supervised Fine-Tuning (SFT) + LoRA
 - [ ] S26 · Preference Tuning + Reward Model
@@ -130,7 +130,9 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [ ] S31–S40 · (10 sessions, ~5–8 min per concept unit)
 
 ### Phase 2 — Lecture 5: LLM Systems
-- [ ] S41–S50 · (10 sessions)
+- [ ] S41–S44 · (4 sessions)
+- [ ] S23 · Training Infrastructure + Distributed Training Strategies
+- [ ] S45–S50 · (6 sessions)
 
 ### Phase 2 — Lecture 6: AI Agents
 - [ ] S51–S60 · (10 sessions)
@@ -197,6 +199,8 @@ In order of importance for the goal. No cards for now: use the video and the que
 - **Follow the 2026 videos.** S24–S29 now follow Lecture 3 in order (0:22:18–1:27:47), including
   the two parts no session covered. The old S24–S26 (precision, memory tricks, optimizer) had no
   video of their own; flash attention stays in Lecture 5.
+- **S23 in Lecture 5** (learner, 2027-01-01): distributed training is in the Lecture 5 video, so S23 is
+  done after S44. It keeps its number.
 - **Lecture recaps:** each synthesis session ends with that lecture's part of the L9 recap,
   watched after recalling from memory (times are at each synthesis session).
 - **End of course:** a questionnaire on everything, a way to keep up with papers, a small project.
@@ -1213,39 +1217,13 @@ Transformer (2017)
 - **Q3** second pass over the same dataset: answered "4" (the number of passes that still help), read as "performance goes up" ✓
 - **Chain ✓** candidate mixtures → small models trained in parallel → best result → big model with the best mixture.
 
-**Gate:** advance to S23, no flags.
+**Gate:** advance to S24, no flags. S23 (distributed training) moved to Lecture 5, after S44.
 
-**Next up (S23), distributed training:**
+**Next up (S24), midtraining and long context:**
 
-- **Video:** Lecture 5, 0:50:48–1:06:10, "Distributed training" → "Context parallelism (CP)" (15 min).
-- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §4 Training Infrastructure, §5 Distributed Training Strategies.
-- **Extra:** none, no gap today.
-- **Prime question:** a model is too big to fit in the memory of one GPU. What could you split across several GPUs? Answer: one short phrase.
-
----
-
-## S23 · Training Infrastructure + Distributed Training
-*Sections 4–5 in Lecture 3 notes*
-
-**Before you open the notes — write from memory:**
-> Why can't a large model train on one GPU? Name the four parallelism strategies. What is the pipeline bubble?
-
-**Self-Evaluation Questions:**
-
-1. **Why distribute:** Name three reasons a single GPU cannot train a 70B parameter model.
-   - ✓ / ✗
-
-2. **Four strategies:** For each of Data Parallelism, Tensor Parallelism, Pipeline Parallelism, and ZeRO: what is split, what is the main advantage, and what is the main limitation?
-   - ✓ / ✗
-
-3. **Pipeline bubble:** Describe the pipeline bubble. What fix reduces it? Why isn't it eliminated entirely?
-   - ✓ / ✗
-
-4. **ZeRO stages:** What is sharded at each of the three ZeRO stages? What is the approximate memory saving at Stage 3?
-   - ✓ / ✗
-
-5. **3D parallelism:** Describe which parallelism strategy maps to which dimension (outer/middle/inner). Why is tensor parallelism placed in the "within-machine" dimension specifically?
-   - ✓ / ✗
+- **Video:** Lecture 3, 0:22:18–0:31:47, "Midtraining" → "Long context training" (9 min).
+- **Extra (optional):** `deep-dives/rope.md`, 5 min, because long context training changes RoPE.
+- **Prime question:** a model was trained only on texts of 4,000 tokens. What has it never seen when it reads token 100,000? Answer: one short phrase.
 
 ---
 
@@ -1545,7 +1523,7 @@ when needed: a project that trains a model needs the optimizer, gradient accumul
 
 ---
 
-## Lecture 5: LLM Systems (Sessions S41–S50)
+## Lecture 5: LLM Systems (Sessions S41–S50, and S23 after S44)
 
 **Topics (from the 2026 transcript):** flash attention, parallelism (data/ZeRO, tensor, pipeline, context, expert), latency and memory at inference, KV cache, paged attention, GQA, MLA, speculative decoding, multi-token prediction.
 
@@ -1562,12 +1540,42 @@ when needed: a project that trains a model needs the optimizer, gradient accumul
 | S42 | | |
 | S43 | | |
 | S44 | | |
+| S23 · Distributed training | Questions in its own section, below | |
 | S45 | | |
 | S46 | | |
 | S47 | | |
 | S48 | | |
 | S49 | | |
 | S50 · Synthesis | Full lecture synthesis, then the L5 recap (L9 0:20:54–0:26:29) and 5 questions for `questionnaire.md` | |
+
+---
+
+## S23 · Training Infrastructure + Distributed Training
+*Video: L5 0:50:48–1:06:10, "Distributed training" → "Context parallelism (CP)" (15 min). Notes: sections 4–5 in Lecture 3 notes*
+
+> Moved here from Lecture 3 on 2027-01-01, because the 2026 video covers it in Lecture 5. Do it after S44, when the flash attention chapter is finished.
+>
+> **Prime question:** a model is too big to fit in the memory of one GPU. What could you split across several GPUs? Answer: one short phrase.
+
+**Before you open the notes — write from memory:**
+> Why can't a large model train on one GPU? Name the four parallelism strategies. What is the pipeline bubble?
+
+**Self-Evaluation Questions:**
+
+1. **Why distribute:** Name three reasons a single GPU cannot train a 70B parameter model.
+   - ✓ / ✗
+
+2. **Four strategies:** For each of Data Parallelism, Tensor Parallelism, Pipeline Parallelism, and ZeRO: what is split, what is the main advantage, and what is the main limitation?
+   - ✓ / ✗
+
+3. **Pipeline bubble:** Describe the pipeline bubble. What fix reduces it? Why isn't it eliminated entirely?
+   - ✓ / ✗
+
+4. **ZeRO stages:** What is sharded at each of the three ZeRO stages? What is the approximate memory saving at Stage 3?
+   - ✓ / ✗
+
+5. **3D parallelism:** Describe which parallelism strategy maps to which dimension (outer/middle/inner). Why is tensor parallelism placed in the "within-machine" dimension specifically?
+   - ✓ / ✗
 
 ---
 

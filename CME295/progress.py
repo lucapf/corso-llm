@@ -32,8 +32,9 @@ def parse(text):
             for i, n in enumerate(range(first, last + 1)):
                 sessions.append(dict(n=n, title=title, done=i < done,
                                      core="★" in m[4], lecture=lectures[-1][0]))
-    if [s["n"] for s in sessions] != list(range(1, len(sessions) + 1)):
-        raise SystemExit("Tracker sessions are not numbered 1, 2, 3, ...: check the tracker lines")
+    # Tracker order is the study order; a session can sit out of number order (S23 is in Lecture 5).
+    if sorted(s["n"] for s in sessions) != list(range(1, len(sessions) + 1)):
+        raise SystemExit("Tracker sessions must use each number 1, 2, 3, ... once: check the tracker lines")
     return lectures, sessions
 
 

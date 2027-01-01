@@ -28,34 +28,34 @@
 <circle cx="530.27" cy="248.29" r="4" fill="#0b0b0b"/>
 <path d="M522.41 259.88A226 226 0 0 1 524.43 273.39L478.75 278.80A180 180 0 0 0 477.14 268.05Z" fill="#257de0"><title>S19 · Context Window + Prompting Techniques</title></path>
 <path d="M524.74 276.13A226 226 0 0 1 525.77 289.75L479.81 291.83A180 180 0 0 0 478.99 280.99Z" fill="#257de0"><title>S20 · Key Takeaways (Synthesis)</title></path>
-<text x="543.66" y="402.29" font-size="18" font-weight="700" fill="#0b0b0b">L3</text>
+<text x="547.00" y="393.38" font-size="18" font-weight="700" fill="#0b0b0b">L3</text>
 <path d="M525.96 304.34A226 226 0 0 1 525.28 317.98L479.43 314.32A180 180 0 0 0 479.97 303.46Z" fill="#257de0"><title>S21 · The Two-Phase Pipeline + Pre-Training Objective</title></path>
 <path d="M525.05 320.73A226 226 0 0 1 523.38 334.28L477.92 327.30A180 180 0 0 0 479.24 316.51Z" fill="#257de0"><title>S22 · Training Data</title></path>
-<path d="M522.95 337.01A226 226 0 0 1 520.31 350.41L475.47 340.15A180 180 0 0 0 477.57 329.48Z" fill="#f47230"><title>S23 · Training Infrastructure + Distributed Training Strategies</title></path>
+<path d="M522.95 337.01A226 226 0 0 1 520.31 350.41L475.47 340.15A180 180 0 0 0 477.57 329.48Z" fill="#f47230"><title>S24 · Mid-Training + Long-Context Training (YaRN)</title></path>
 <path d="M470.71 333.67L426.71 318.16L424.11 331.30Z" fill="#0b0b0b"/>
-<path d="M519.67 353.09A226 226 0 0 1 516.07 366.26L472.09 352.78A180 180 0 0 0 474.96 342.29Z" fill="#dcdbd6"><title>S24 · Mid-Training + Long-Context Training (YaRN)</title></path>
-<path d="M515.24 368.90A226 226 0 0 1 510.69 381.77L467.80 365.13A180 180 0 0 0 471.43 354.88Z" fill="#dcdbd6"><title>S25 · Supervised Fine-Tuning (SFT) + LoRA</title></path>
-<path d="M509.67 384.34A226 226 0 0 1 504.20 396.85L462.63 377.14A180 180 0 0 0 467.00 367.17Z" fill="#dcdbd6"><title>S26 · Preference Tuning + Reward Model</title></path>
-<path d="M503.00 399.34A226 226 0 0 1 496.63 411.42L456.61 388.74A180 180 0 0 0 461.68 379.12Z" fill="#dcdbd6"><title>S27 · RLHF + DPO</title></path>
-<path d="M495.25 413.81A226 226 0 0 1 488.02 425.39L449.75 399.87A180 180 0 0 0 455.51 390.65Z" fill="#dcdbd6"><title>S28 · Reasoning Models</title></path>
-<path d="M486.48 427.68A226 226 0 0 1 478.42 438.71L442.11 410.48A180 180 0 0 0 448.52 401.69Z" fill="#dcdbd6"><title>S29 · GRPO + On-Policy Distillation (overview)</title></path>
-<path d="M476.72 440.88A226 226 0 0 1 467.88 451.30L433.71 420.50A180 180 0 0 0 440.75 412.21Z" fill="#dcdbd6"><title>S30 · Evaluation + Key Takeaways (Synthesis)</title></path>
-<text x="405.78" y="545.70" font-size="18" font-weight="400" fill="#52514e">L4</text>
-<path d="M457.77 461.82A226 226 0 0 1 447.71 471.05L417.65 436.23A180 180 0 0 0 425.66 428.88Z" fill="#dcdbd6"><title>S31 · Reinforcement Learning with LLMs</title></path>
-<path d="M445.61 472.84A226 226 0 0 1 434.91 481.32L407.45 444.41A180 180 0 0 0 415.97 437.66Z" fill="#dcdbd6"><title>S32 · Reinforcement Learning with LLMs</title></path>
-<path d="M432.68 482.95A226 226 0 0 1 421.39 490.63L396.68 451.83A180 180 0 0 0 405.67 445.72Z" fill="#dcdbd6"><title>S33 · Reinforcement Learning with LLMs</title></path>
-<path d="M419.05 492.10A226 226 0 0 1 407.23 498.94L385.41 458.45A180 180 0 0 0 394.82 453.00Z" fill="#dcdbd6"><title>S34 · Reinforcement Learning with LLMs</title></path>
-<path d="M404.79 500.24A226 226 0 0 1 392.51 506.20L373.68 464.23A180 180 0 0 0 383.46 459.48Z" fill="#dcdbd6"><title>S35 · Reinforcement Learning with LLMs</title></path>
-<path d="M389.98 507.31A226 226 0 0 1 377.30 512.37L361.56 469.14A180 180 0 0 0 371.67 465.12Z" fill="#dcdbd6"><title>S36 · Reinforcement Learning with LLMs</title></path>
-<path d="M374.70 513.30A226 226 0 0 1 361.68 517.42L349.12 473.17A180 180 0 0 0 359.49 469.88Z" fill="#dcdbd6"><title>S37 · Reinforcement Learning with LLMs</title></path>
-<path d="M359.02 518.16A226 226 0 0 1 345.73 521.32L336.42 476.28A180 180 0 0 0 347.00 473.75Z" fill="#dcdbd6"><title>S38 · Reinforcement Learning with LLMs</title></path>
-<path d="M343.03 521.87A226 226 0 0 1 329.55 524.06L323.53 478.45A180 180 0 0 0 334.27 476.71Z" fill="#dcdbd6"><title>S39 · Reinforcement Learning with LLMs</title></path>
-<path d="M326.81 524.40A226 226 0 0 1 313.21 525.61L310.52 479.69A180 180 0 0 0 321.35 478.73Z" fill="#dcdbd6"><title>S40 · Reinforcement Learning with LLMs</title></path>
-<text x="206.91" y="550.90" font-size="18" font-weight="400" fill="#52514e">L5</text>
-<path d="M298.62 526.00A226 226 0 0 1 284.97 525.50L288.03 479.60A180 180 0 0 0 298.90 480.00Z" fill="#dcdbd6"><title>S41 · LLM Systems</title></path>
-<path d="M282.22 525.30A226 226 0 0 1 268.64 523.81L275.03 478.26A180 180 0 0 0 285.84 479.44Z" fill="#dcdbd6"><title>S42 · LLM Systems</title></path>
-<path d="M265.91 523.41A226 226 0 0 1 252.48 520.95L262.15 475.98A180 180 0 0 0 272.85 477.94Z" fill="#dcdbd6"><title>S43 · LLM Systems</title></path>
-<path d="M249.79 520.35A226 226 0 0 1 236.57 516.92L249.48 472.76A180 180 0 0 0 260.01 475.50Z" fill="#dcdbd6"><title>S44 · LLM Systems</title></path>
+<path d="M519.67 353.09A226 226 0 0 1 516.07 366.26L472.09 352.78A180 180 0 0 0 474.96 342.29Z" fill="#dcdbd6"><title>S25 · Supervised Fine-Tuning (SFT) + LoRA</title></path>
+<path d="M515.24 368.90A226 226 0 0 1 510.69 381.77L467.80 365.13A180 180 0 0 0 471.43 354.88Z" fill="#dcdbd6"><title>S26 · Preference Tuning + Reward Model</title></path>
+<path d="M509.67 384.34A226 226 0 0 1 504.20 396.85L462.63 377.14A180 180 0 0 0 467.00 367.17Z" fill="#dcdbd6"><title>S27 · RLHF + DPO</title></path>
+<path d="M503.00 399.34A226 226 0 0 1 496.63 411.42L456.61 388.74A180 180 0 0 0 461.68 379.12Z" fill="#dcdbd6"><title>S28 · Reasoning Models</title></path>
+<path d="M495.25 413.81A226 226 0 0 1 488.02 425.39L449.75 399.87A180 180 0 0 0 455.51 390.65Z" fill="#dcdbd6"><title>S29 · GRPO + On-Policy Distillation (overview)</title></path>
+<path d="M486.48 427.68A226 226 0 0 1 478.42 438.71L442.11 410.48A180 180 0 0 0 448.52 401.69Z" fill="#dcdbd6"><title>S30 · Evaluation + Key Takeaways (Synthesis)</title></path>
+<text x="422.90" y="537.39" font-size="18" font-weight="400" fill="#52514e">L4</text>
+<path d="M469.10 449.94A226 226 0 0 1 459.74 459.88L427.22 427.33A180 180 0 0 0 434.68 419.42Z" fill="#dcdbd6"><title>S31 · Reinforcement Learning with LLMs</title></path>
+<path d="M457.77 461.82A226 226 0 0 1 447.71 471.05L417.65 436.23A180 180 0 0 0 425.66 428.88Z" fill="#dcdbd6"><title>S32 · Reinforcement Learning with LLMs</title></path>
+<path d="M445.61 472.84A226 226 0 0 1 434.91 481.32L407.45 444.41A180 180 0 0 0 415.97 437.66Z" fill="#dcdbd6"><title>S33 · Reinforcement Learning with LLMs</title></path>
+<path d="M432.68 482.95A226 226 0 0 1 421.39 490.63L396.68 451.83A180 180 0 0 0 405.67 445.72Z" fill="#dcdbd6"><title>S34 · Reinforcement Learning with LLMs</title></path>
+<path d="M419.05 492.10A226 226 0 0 1 407.23 498.94L385.41 458.45A180 180 0 0 0 394.82 453.00Z" fill="#dcdbd6"><title>S35 · Reinforcement Learning with LLMs</title></path>
+<path d="M404.79 500.24A226 226 0 0 1 392.51 506.20L373.68 464.23A180 180 0 0 0 383.46 459.48Z" fill="#dcdbd6"><title>S36 · Reinforcement Learning with LLMs</title></path>
+<path d="M389.98 507.31A226 226 0 0 1 377.30 512.37L361.56 469.14A180 180 0 0 0 371.67 465.12Z" fill="#dcdbd6"><title>S37 · Reinforcement Learning with LLMs</title></path>
+<path d="M374.70 513.30A226 226 0 0 1 361.68 517.42L349.12 473.17A180 180 0 0 0 359.49 469.88Z" fill="#dcdbd6"><title>S38 · Reinforcement Learning with LLMs</title></path>
+<path d="M359.02 518.16A226 226 0 0 1 345.73 521.32L336.42 476.28A180 180 0 0 0 347.00 473.75Z" fill="#dcdbd6"><title>S39 · Reinforcement Learning with LLMs</title></path>
+<path d="M343.03 521.87A226 226 0 0 1 329.55 524.06L323.53 478.45A180 180 0 0 0 334.27 476.71Z" fill="#dcdbd6"><title>S40 · Reinforcement Learning with LLMs</title></path>
+<text x="215.86" y="554.12" font-size="18" font-weight="400" fill="#52514e">L5</text>
+<path d="M315.03 525.50A226 226 0 0 1 301.38 526.00L301.10 480.00A180 180 0 0 0 311.97 479.60Z" fill="#dcdbd6"><title>S41 · LLM Systems</title></path>
+<path d="M298.62 526.00A226 226 0 0 1 284.97 525.50L288.03 479.60A180 180 0 0 0 298.90 480.00Z" fill="#dcdbd6"><title>S42 · LLM Systems</title></path>
+<path d="M282.22 525.30A226 226 0 0 1 268.64 523.81L275.03 478.26A180 180 0 0 0 285.84 479.44Z" fill="#dcdbd6"><title>S43 · LLM Systems</title></path>
+<path d="M265.91 523.41A226 226 0 0 1 252.48 520.95L262.15 475.98A180 180 0 0 0 272.85 477.94Z" fill="#dcdbd6"><title>S44 · LLM Systems</title></path>
+<path d="M249.79 520.35A226 226 0 0 1 236.57 516.92L249.48 472.76A180 180 0 0 0 260.01 475.50Z" fill="#dcdbd6"><title>S23 · Training Infrastructure + Distributed Training Strategies</title></path>
 <path d="M233.92 516.12A226 226 0 0 1 220.99 511.74L237.07 468.64A180 180 0 0 0 247.37 472.13Z" fill="#dcdbd6"><title>S45 · LLM Systems</title></path>
 <path d="M218.41 510.76A226 226 0 0 1 205.83 505.45L225.00 463.63A180 180 0 0 0 235.02 467.86Z" fill="#dcdbd6"><title>S46 · LLM Systems</title></path>
 <path d="M203.33 504.28A226 226 0 0 1 191.17 498.07L213.32 457.75A180 180 0 0 0 223.00 462.70Z" fill="#dcdbd6"><title>S47 · LLM Systems</title></path>
@@ -98,7 +98,7 @@
 <path d="M279.08 74.97A226 226 0 0 1 292.70 74.12L294.19 120.09A180 180 0 0 0 283.33 120.77Z" fill="#dcdbd6"><title>S80 · Final Questionnaire, Lectures 5–8 + Next Steps</title></path>
 <text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">22/80</text>
 <text x="300" y="328" font-size="18" fill="#52514e">sessions done</text>
-<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S23</text>
+<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S24</text>
 <text x="300" y="386" font-size="16" fill="#52514e">Lecture 3 of 9</text>
 <rect x="70" y="616" width="16" height="16" rx="3" fill="#257de0"/><text x="94" y="630" font-size="16" text-anchor="start" fill="#52514e">Done</text>
 <rect x="175" y="616" width="16" height="16" rx="3" fill="#f47230"/><text x="199" y="630" font-size="16" text-anchor="start" fill="#52514e">Next</text>
