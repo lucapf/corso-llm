@@ -79,7 +79,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S18a | 2026-12-31 10:40 | 21 min | 47 min on the clock in three parts, pauses between them left out (reading and card 23, break not confirmed; recap + questions 24) | Order of Norm and Attention in pre-norm |
 | S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
 | S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
-| S20a | 2027-01-01 12:38 | 16 min | | |
+| S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
 
 ---
 
@@ -1099,6 +1099,22 @@ Transformer (2017)
 
 3. **Connect to Lecture 1:** Which Lecture 2 concept most directly fixes a limitation you identified in Lecture 1? Explain the connection.
    - ✓ / ✗
+
+**S20a (2027-01-01), Lecture 1 synthesis:**
+
+- **Recall** of the whole pipeline from a blank page: not possible on the first try (11:37), so that sitting was cancelled and nothing was scored. Restarted at 12:38 with questions only.
+- **Q1** self-attention, the query is compared with the key ✓
+- **Q2** cross-attention, which of Q, K, V comes from the decoder: answered K and V, then said they had misread it as the encoder. Not scored; re-checked in the chain.
+- **Q3** steps from word 1 to word 50 in one self-attention layer: 1 ✓
+- **Chain ✓** x_le → Q_le → softmax(Q_le · K_englishᵀ / √d) · V_english → enriched x_le. Q from the decoder, K and V from the English side: this also settles Q2. Precision given: K and V are computed from the encoder *output*.
+
+**Gate:** advance to S20b, no new flags. The tracker is ticked after S20b.
+
+**Next up (S20b), Lecture 2 synthesis:**
+
+- **Video:** Lecture 9, 0:05:38–0:13:18, "Large Language Models" (8 min), or **notes** `CME295_1.md`, Lecture 2 §16. The blank-page recall didn't work in S20a: offer the video or reading first.
+- **Extra (optional, for the RoPE flag):** `deep-dives/rope.md`, 5 min.
+- **Prime question:** which two of q, k and v does RoPE rotate? Answer: two letters.
 
 ---
 
