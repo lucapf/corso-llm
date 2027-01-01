@@ -4,13 +4,13 @@
 
 ![Course clock](progress.svg)
 
-19 of 80 sessions done (24%). **Next: S20 · Key Takeaways (Synthesis)**
+20 of 80 sessions done (25%). **Next: S21 · The Two-Phase Pipeline + Pre-Training Objective**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
-| L2 · Large Language Models ← you are here | 9/10 |
-| L3 · LLM Training | 0/10 |
+| L2 · Large Language Models | 10/10 |
+| L3 · LLM Training ← you are here | 0/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |
 | L6 · AI Agents | 0/10 |

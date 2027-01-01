@@ -80,7 +80,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S18b | 2026-12-31 11:54 | 31 min | 33 min (chat about the plan 3, recap 7, video 17, questions 6) | None |
 | S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
-| S20b | 2027-01-01 12:46 | 16 min | | |
+| S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
 
 ---
 
@@ -109,7 +109,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S18 · Normalization (Pre-Norm, RMS-Norm) + Next Word Prediction + Temperature ★
 - Optional project 1 · Build a small GPT (after S18, not counted)
 - [X] S19 · Context Window + Prompting Techniques
-- [ ] S20 · Key Takeaways (Synthesis)
+- [X] S20 · Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 3: LLM Training
 - [ ] S21 · The Two-Phase Pipeline + Pre-Training Objective
@@ -1070,8 +1070,6 @@ block S19: offer it once S18 is done.*
 ---
 
 ## S20 · Key Takeaways — Lecture 2 Synthesis
-> ⚠️ **Review flag (S20b, one re-test, then remove):** RoPE rotates q and k, because the score is q · k; v is not rotated (S19 recap ✗: said k and v).
->
 > **Two sittings** (2026-12-26). **S20a = Lecture 1:** recall the S10 pipeline from memory, watch the recap L9 0:00:59–0:05:38 (5 min), then up to 4 of the S10 synthesis questions, one on where Q, K and V come from in cross-attention (missed in S10a). Lecture 1's questionnaire questions are already written. **S20b = Lecture 2**, below.
 >
 > 🔁 **S20b, at the end, after recalling from memory:** watch the recap of Lecture 2, L9 0:05:38–0:13:18 (8 min), then write that lecture's 5 questions in `questionnaire.md`.
@@ -1116,6 +1114,22 @@ Transformer (2017)
 - **Video:** Lecture 9, 0:05:38–0:13:18, "Large Language Models" (8 min), or **notes** `CME295_1.md`, Lecture 2 §16. The blank-page recall didn't work in S20a: offer the video or reading first.
 - **Extra (optional, for the RoPE flag):** `deep-dives/rope.md`, 5 min.
 - **Prime question:** which two of q, k and v does RoPE rotate? Answer: two letters.
+
+**S20b (2027-01-01), Lecture 2 synthesis:**
+
+- **Q1 (RoPE flag) ✗** which two vectors RoPE rotates: said k and v again. Correct: q and k, because position must change the score q · k. Flag re-tested once, so removed; the question is in `questionnaire.md`.
+- **Q2** MoE with the same total parameters: computation per token is lower ✓
+- **Bad question (Q3):** "GQA makes something stored in GPU memory 4 times smaller, what is it called?" → rewritten as "what is the name of the stored K and V data?" → still misleading, because it mixed the KV cache and GQA, two independent concepts. Not scored (answer: SHM; correct: KV cache). The learner then defined GQA correctly: sharing keys and values across heads to save memory.
+- **Chain ✓** longer conversation → K and V cached per token, head and block → GPU memory fills up.
+
+**Gate:** advance to S21, no flags. S20a and S20b also count as the mixed re-test due after 10 sessions.
+
+**Next up (S21), pretraining:**
+
+- **Video:** Lecture 3, 0:03:36–0:17:15, "Pretraining" → "Cross-entropy loss" (14 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §1 The Two-Phase Training Pipeline, §2 Phase 1: Pre-Training.
+- **Extra (optional, for today's gap):** `deep-dives/rope.md`, 5 min.
+- **Prime question:** during pretraining, nobody labels the text by hand. Where does the correct answer for each prediction come from? Answer: one short phrase.
 
 ---
 

@@ -28,3 +28,27 @@ answering.
    doesn't exist yet, so there is nothing to copy.
 
 </details>
+
+## Lecture 2: Large Language Models
+
+1. A decoder-only LLM continues a text. Which component of the 2017 translation Transformer does it
+   leave out? Answer: one word.
+2. RoPE adds a token's position by rotating two of its three vectors q, k and v. Which two?
+   Answer: two letters.
+3. Two LLMs have the same total number of parameters. One has ordinary feed-forward layers, the other
+   sparse mixture-of-experts layers. Which one does less computation per token? Answer: name it.
+4. An LLM generates text one token at a time and stores two vectors of every earlier token, to avoid
+   recomputing them. What is this stored data called? Answer: one or two words.
+5. Chain: the conversation gets longer → … → GPU memory fills up. Fill in the middle links.
+   Answer: one line of arrows.
+
+<details>
+<summary>Answers</summary>
+
+1. The encoder.
+2. q and k: position must change the score, and the score is q · k.
+3. The mixture-of-experts one: only the chosen experts run for each token.
+4. The KV cache.
+5. More tokens → more K and V vectors to store, for every head and every layer → the KV cache grows.
+
+</details>
