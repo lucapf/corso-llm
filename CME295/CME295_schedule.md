@@ -81,7 +81,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S19 | 2026-12-31 12:40 | 23 min | 6 min (recap and reading 3, questions 3) | RoPE rotates q and k, not k and v (recap question) |
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
-| S21 | 2027-01-01 13:24 | 24 min | | |
+| S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
 
 ---
 
@@ -113,7 +113,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S20 · Key Takeaways (Synthesis)
 
 ### Phase 1 — Lecture 3: LLM Training
-- [ ] S21 · The Two-Phase Pipeline + Pre-Training Objective
+- [X] S21 · The Two-Phase Pipeline + Pre-Training Objective
 - [ ] S22 · Training Data
 - [ ] S23 · Training Infrastructure + Distributed Training Strategies
 - [ ] S24 · Mid-Training + Long-Context Training (YaRN)
@@ -1161,6 +1161,25 @@ Transformer (2017)
 
 4. **Self-supervised:** Why is causal language modeling "self-supervised"? What does it mean that the labels "come from the data itself"?
    - ✓ / ✗
+
+**S21 (2027-01-01), pretraining:**
+
+- **Recap 1 (S18a)** order in a pre-norm block: normalization, then self-attention ✓ (with the formula x + SubLayer(Norm(x)); this was the S18a weakness).
+- **Recap 2 (causal mask) ½** which words "cat" attends to in "The cat sat down": said "The". Missing: "cat" itself.
+- **Q1** teacher forcing: the next input is the real word, not the predicted one ✓
+- **Q2** lower probability for the real token → higher loss ✓
+- **Bad question (Q3):** "A spam filter needs labels; where do the labels come from in pretraining?" → "Where does the system find the real next token 'sat'?" (the spam filter contrast was misleading). First version not scored.
+- **Q3 rewritten** in the input sequence ✓
+- **Chain ✓** "The cat" → predict the next token → compute the loss → update the weights → "sat" gets a higher probability.
+
+**Gate:** advance to S22, no flags.
+
+**Next up (S22), training data:**
+
+- **Video:** Lecture 3, 0:17:15–0:22:18, "Data mixtures" (5 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §3 Training Data.
+- **Extra (optional), for today's gap:** Jay Alammar, *The Illustrated GPT-2*, the part on masked self-attention.
+- **Prime question:** you want a model to be better at writing code. What would you change in its pretraining data? Answer: one short phrase.
 
 ---
 

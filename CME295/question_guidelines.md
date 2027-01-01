@@ -15,6 +15,8 @@ named topic in a named setting) and asks for a **short answer of a stated form**
 - One concept or one causal link per question. No "and", no "also", no "what
   does each do?".
 - If the answer needs two facts, that's two questions.
+- Don't bring in a second concept as a contrast or as background (2027-01-01: GQA in a KV cache
+  question, a spam filter in a pretraining question; both were misleading).
 
 ## 2. Name the full setting
 
