@@ -82,6 +82,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
 | S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
+| S22 | 2027-01-01 15:37 | 20 min | | |
 
 ---
 
