@@ -82,7 +82,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S20a | 2027-01-01 12:38 | 16 min | 6 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | None |
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
 | S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
-| S22 | 2027-01-01 15:37 | 20 min | | |
+| S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
 
 ---
 
@@ -115,7 +115,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 
 ### Phase 1 — Lecture 3: LLM Training
 - [X] S21 · The Two-Phase Pipeline + Pre-Training Objective
-- [ ] S22 · Training Data
+- [X] S22 · Training Data
 - [ ] S23 · Training Infrastructure + Distributed Training Strategies
 - [ ] S24 · Mid-Training + Long-Context Training (YaRN)
 - [ ] S25 · Supervised Fine-Tuning (SFT) + LoRA
@@ -1203,6 +1203,24 @@ Transformer (2017)
 
 4. **Deduplication:** Why does a document that appears 100 times in training cause the model to memorize it rather than learn from it? What does that imply about the training signal?
    - ✓ / ✗
+
+**S22 (2027-01-01), training data:**
+
+- **Recap 1 (S21)** probability 1 for the real next token → loss 0 ✓
+- **Recap 2 (causal mask)** "sat" attends to 3 tokens, itself included ✓ (the S21 gap is closed).
+- **Q1** a page repeated 100 times → the model memorizes it ✓
+- **Q2** comparing two datasets → keep the architecture identical ✓
+- **Q3** second pass over the same dataset: answered "4" (the number of passes that still help), read as "performance goes up" ✓
+- **Chain ✓** candidate mixtures → small models trained in parallel → best result → big model with the best mixture.
+
+**Gate:** advance to S23, no flags.
+
+**Next up (S23), distributed training:**
+
+- **Video:** Lecture 5, 0:50:48–1:06:10, "Distributed training" → "Context parallelism (CP)" (15 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §4 Training Infrastructure, §5 Distributed Training Strategies.
+- **Extra:** none, no gap today.
+- **Prime question:** a model is too big to fit in the memory of one GPU. What could you split across several GPUs? Answer: one short phrase.
 
 ---
 

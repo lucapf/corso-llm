@@ -4,13 +4,13 @@
 
 ![Course clock](progress.svg)
 
-21 of 80 sessions done (26%). **Next: S22 · Training Data**
+22 of 80 sessions done (28%). **Next: S23 · Training Infrastructure + Distributed Training Strategies**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
 | L2 · Large Language Models | 10/10 |
-| L3 · LLM Training ← you are here | 1/10 |
+| L3 · LLM Training ← you are here | 2/10 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/10 |
 | L6 · AI Agents | 0/10 |
