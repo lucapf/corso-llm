@@ -1,0 +1,10 @@
+config:
+  # prosa lunga: niente limite di 80 colonne
+  MD013: false
+  # "Riepilogo", "Esercizi", ... si ripetono in ogni lezione
+  MD024:
+    siblings_only: true
+  # titolo del documento + un H1 per ogni PARTE
+  MD025: false
+ignores:
+  - "neural-network-python/.venv/**"
