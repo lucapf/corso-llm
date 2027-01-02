@@ -84,7 +84,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
 | S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
 | S24 | 2027-01-01 15:47 | 21 min | recap + questions 6 min, on 2027-01-02 from 12:46; the reading (in the chat, before the overnight break) was not timed | None |
-| S25 | 2027-01-02 13:16 | 23 min | | |
+| S25 | 2027-01-02 13:16 | 23 min | 20 min on the clock (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
 
 ---
 
@@ -119,7 +119,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S21 · The Two-Phase Pipeline + Pre-Training Objective
 - [X] S22 · Training Data
 - [X] S24 · Mid-Training + Long-Context Training (YaRN)
-- [ ] S25 · Supervised Fine-Tuning (SFT) + LoRA
+- [X] S25 · Supervised Fine-Tuning (SFT) + LoRA
 - [ ] S26 · Preference Tuning + Reward Model
 - [ ] S27 · RLHF + DPO
 - [ ] S28 · Reasoning Models
@@ -1287,6 +1287,24 @@ Transformer (2017)
 
 4. **LoRA, why:** What stays frozen during LoRA fine-tuning, and what does that save?
    - ✓ / ✗
+
+**S25 (2027-01-02), supervised finetuning and LoRA:**
+
+- **Recap 1 (S24)** YaRN makes the rotations slower ✓
+- **Recap 2 (S15)** what chooses the experts: said "gateway", accepted ✓ (exact word: gate, or router).
+- **Q1** SFT examples: instruction + answer ✓
+- **Q2** the SFT loss is computed on the response only ✓
+- **Q3** LoRA trains B and A, W₀ is frozen ✓
+- **Chain ✓** A and B are much smaller than the whole model → training only them needs much less memory and computation → fits on a small GPU. Precision given: W₀ must still be loaded, but it needs no gradients.
+
+**Gate:** advance to S26, no flags.
+
+**Next up (S26), preference tuning:**
+
+- **Video:** Lecture 3, 0:46:37–1:01:49, "Preference tuning" → "Bradley-Terry formulation" (15 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §11 RLHF, the part on human preferences and the reward model.
+- **Extra:** none, no gap today.
+- **Prime question:** two answers to the same question are both correct, but one is friendlier. Which is easier for a person: writing the perfect answer, or saying which of the two is better? Answer: one short phrase.
 
 ---
 
