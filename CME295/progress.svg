@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" font-family="system-ui, sans-serif" text-anchor="middle" role="img" aria-label="Course clock: 22 of 80 sessions done">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" font-family="system-ui, sans-serif" text-anchor="middle" role="img" aria-label="Course clock: 23 of 80 sessions done">
 <rect width="600" height="660" rx="16" fill="#fcfcfb"/>
 <text x="399.47" y="63.62" font-size="18" font-weight="400" fill="#52514e">L1</text>
 <path d="M307.30 74.12A226 226 0 0 1 320.92 74.97L316.67 120.77A180 180 0 0 0 305.81 120.09Z" fill="#257de0"><title>S01 · Big Picture, Roadmap &amp; Timeline</title></path>
@@ -31,9 +31,9 @@
 <text x="547.00" y="393.38" font-size="18" font-weight="700" fill="#0b0b0b">L3</text>
 <path d="M525.96 304.34A226 226 0 0 1 525.28 317.98L479.43 314.32A180 180 0 0 0 479.97 303.46Z" fill="#257de0"><title>S21 · The Two-Phase Pipeline + Pre-Training Objective</title></path>
 <path d="M525.05 320.73A226 226 0 0 1 523.38 334.28L477.92 327.30A180 180 0 0 0 479.24 316.51Z" fill="#257de0"><title>S22 · Training Data</title></path>
-<path d="M522.95 337.01A226 226 0 0 1 520.31 350.41L475.47 340.15A180 180 0 0 0 477.57 329.48Z" fill="#f47230"><title>S24 · Mid-Training + Long-Context Training (YaRN)</title></path>
-<path d="M470.71 333.67L426.71 318.16L424.11 331.30Z" fill="#0b0b0b"/>
-<path d="M519.67 353.09A226 226 0 0 1 516.07 366.26L472.09 352.78A180 180 0 0 0 474.96 342.29Z" fill="#dcdbd6"><title>S25 · Supervised Fine-Tuning (SFT) + LoRA</title></path>
+<path d="M522.95 337.01A226 226 0 0 1 520.31 350.41L475.47 340.15A180 180 0 0 0 477.57 329.48Z" fill="#257de0"><title>S24 · Mid-Training + Long-Context Training (YaRN)</title></path>
+<path d="M519.67 353.09A226 226 0 0 1 516.07 366.26L472.09 352.78A180 180 0 0 0 474.96 342.29Z" fill="#f47230"><title>S25 · Supervised Fine-Tuning (SFT) + LoRA</title></path>
+<path d="M467.82 345.97L425.05 327.31L421.51 340.23Z" fill="#0b0b0b"/>
 <path d="M515.24 368.90A226 226 0 0 1 510.69 381.77L467.80 365.13A180 180 0 0 0 471.43 354.88Z" fill="#dcdbd6"><title>S26 · Preference Tuning + Reward Model</title></path>
 <path d="M509.67 384.34A226 226 0 0 1 504.20 396.85L462.63 377.14A180 180 0 0 0 467.00 367.17Z" fill="#dcdbd6"><title>S27 · RLHF + DPO</title></path>
 <path d="M503.00 399.34A226 226 0 0 1 496.63 411.42L456.61 388.74A180 180 0 0 0 461.68 379.12Z" fill="#dcdbd6"><title>S28 · Reasoning Models</title></path>
@@ -96,9 +96,9 @@
 <path d="M246.71 80.37A226 226 0 0 1 260.08 77.55L268.20 122.83A180 180 0 0 0 257.56 125.07Z" fill="#dcdbd6"><title>S78 · Decision Models + Looped Transformers + Other Directions</title></path>
 <path d="M262.80 77.08A226 226 0 0 1 276.33 75.24L281.15 120.99A180 180 0 0 0 270.37 122.46Z" fill="#dcdbd6"><title>S79 · Final Questionnaire, Lectures 1–4</title></path>
 <path d="M279.08 74.97A226 226 0 0 1 292.70 74.12L294.19 120.09A180 180 0 0 0 283.33 120.77Z" fill="#dcdbd6"><title>S80 · Final Questionnaire, Lectures 5–8 + Next Steps</title></path>
-<text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">22/80</text>
+<text x="300" y="300" font-size="54" font-weight="700" fill="#0b0b0b">23/80</text>
 <text x="300" y="328" font-size="18" fill="#52514e">sessions done</text>
-<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S24</text>
+<text x="300" y="362" font-size="20" font-weight="700" fill="#0b0b0b">Next: S25</text>
 <text x="300" y="386" font-size="16" fill="#52514e">Lecture 3 of 9</text>
 <rect x="70" y="616" width="16" height="16" rx="3" fill="#257de0"/><text x="94" y="630" font-size="16" text-anchor="start" fill="#52514e">Done</text>
 <rect x="175" y="616" width="16" height="16" rx="3" fill="#f47230"/><text x="199" y="630" font-size="16" text-anchor="start" fill="#52514e">Next</text>

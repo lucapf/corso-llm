@@ -4,13 +4,13 @@
 
 ![Course clock](progress.svg)
 
-22 of 80 sessions done (28%). **Next: S24 · Mid-Training + Long-Context Training (YaRN)**
+23 of 80 sessions done (29%). **Next: S25 · Supervised Fine-Tuning (SFT) + LoRA**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
 | L2 · Large Language Models | 10/10 |
-| L3 · LLM Training ← you are here | 2/9 |
+| L3 · LLM Training ← you are here | 3/9 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/11 |
 | L6 · AI Agents | 0/10 |

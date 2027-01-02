@@ -83,7 +83,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S20b | 2027-01-01 12:46 | 16 min | 11 min (items not timed separately; 4 questions, no video: its transcript has no new topics) | RoPE rotates q and k, not k and v (second time) |
 | S21 | 2027-01-01 13:24 | 24 min | 19 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Small: with the causal mask, a token also attends to itself (recap question) |
 | S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
-| S24 | 2027-01-01 15:47 | 21 min | | |
+| S24 | 2027-01-01 15:47 | 21 min | recap + questions 6 min, on 2027-01-02 from 12:46; the reading (in the chat, before the overnight break) was not timed | None |
 
 ---
 
@@ -117,7 +117,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 ### Phase 1 — Lecture 3: LLM Training
 - [X] S21 · The Two-Phase Pipeline + Pre-Training Objective
 - [X] S22 · Training Data
-- [ ] S24 · Mid-Training + Long-Context Training (YaRN)
+- [X] S24 · Mid-Training + Long-Context Training (YaRN)
 - [ ] S25 · Supervised Fine-Tuning (SFT) + LoRA
 - [ ] S26 · Preference Tuning + Reward Model
 - [ ] S27 · RLHF + DPO
@@ -1246,6 +1246,24 @@ Transformer (2017)
 
 4. **Two difficulties:** Name the compute problem and the data problem of long-context training.
    - ✓ / ✗
+
+**S24 (2027-01-01 and 02), midtraining and long context:**
+
+- **Recap 1 (S22)** small models on different mixtures → choose the best mixture ✓
+- **Recap 2 (S17)** name of the stored keys and values: KV cache ✓ (didn't come back in S20b; gap closed).
+- **Q1** midtraining changes the data, not the task ✓
+- **Q2** why RoPE confuses the model on long texts: the weights never saw those rotations ✓
+- **Q3** text 10 times longer → 100 times more token pairs ✓
+- **Chain ✓** much longer text → distances increase → YaRN lowers the rotation frequencies → rotations back in the range already seen.
+
+**Gate:** advance to S25, no flags.
+
+**Next up (S25), supervised finetuning and LoRA:**
+
+- **Video:** Lecture 3, 0:31:47–0:46:37, "Supervised finetuning (SFT)" → "Low-Rank Adaptation (LoRA)" (15 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §10 Supervised Fine-Tuning, §13 LoRA.
+- **Extra:** none, no gap today.
+- **Prime question:** after pretraining, the model continues a question instead of answering it. What kind of examples would you train it on to fix this? Answer: one short phrase.
 
 ---
 
