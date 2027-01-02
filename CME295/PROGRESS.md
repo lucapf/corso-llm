@@ -4,13 +4,13 @@
 
 ![Course clock](progress.svg)
 
-24 of 80 sessions done (30%). **Next: S26 · Preference Tuning + Reward Model**
+25 of 80 sessions done (31%). **Next: S27 · RLHF + DPO**
 
 | Lecture | Sessions done |
 | --- | --- |
 | L1 · Transformers | 10/10 |
 | L2 · Large Language Models | 10/10 |
-| L3 · LLM Training ← you are here | 4/9 |
+| L3 · LLM Training ← you are here | 5/9 |
 | L4 · Reinforcement Learning with LLMs | 0/10 |
 | L5 · LLM Systems | 0/11 |
 | L6 · AI Agents | 0/10 |

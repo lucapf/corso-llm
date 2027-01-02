@@ -85,7 +85,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
 | S24 | 2027-01-01 15:47 | 21 min | recap + questions 6 min, on 2027-01-02 from 12:46; the reading (in the chat, before the overnight break) was not timed | None |
 | S25 | 2027-01-02 13:16 | 23 min | 20 min on the clock (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
-| S26 | 2027-01-02 22:56 | 23 min | | |
+| S26 | 2027-01-02 22:56 | 23 min | 27 min on the clock (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | Bradley-Terry: equal scores give sigmoid(0) = 0.5 (mixed up with the −log of the loss); the scores come from the reward model, not from the person |
 
 ---
 
@@ -121,7 +121,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 - [X] S22 · Training Data
 - [X] S24 · Mid-Training + Long-Context Training (YaRN)
 - [X] S25 · Supervised Fine-Tuning (SFT) + LoRA
-- [ ] S26 · Preference Tuning + Reward Model
+- [X] S26 · Preference Tuning + Reward Model
 - [ ] S27 · RLHF + DPO
 - [ ] S28 · Reasoning Models
 - [ ] S29 · GRPO + On-Policy Distillation (overview)
@@ -1325,6 +1325,24 @@ Transformer (2017)
 
 3. **Bradley-Terry:** The reward model gives two answers the same score. What probability does Bradley-Terry give that the first is preferred?
    - ✓ / ✗
+
+**S26 (2027-01-02), preference tuning and the reward model:**
+
+- **Recap 1 (S25)** LoRA keeps W₀ frozen ✓
+- **Recap 2 (Lecture 1)** no positional information: the output for "dog" is the same in both word orders ✓
+- **Q1** a preference pair adds the losing answer ✓
+- **Q2** the reward model outputs a reward (a score) ✓
+- **Q3 ✗** Bradley-Terry with equal scores: answered −log(0) = −1. Correct: sigmoid(0) = 0.5. The −log belongs to the training loss.
+- **Chain ✓** preference → train the reward model → it can score new answers. Precision given: the person only says which answer wins; the scores come from the reward model.
+
+**Gate:** advance to S27, no flags (light topic, one atomic step missed).
+
+**Next up (S27), RLHF and DPO:**
+
+- **Video:** Lecture 3, 1:01:49–1:12:08, "RLHF" → "Direct Preference Optimization (DPO)" (10 min).
+- **Notes (instead of the video):** `CME295_1.md`, Lecture 3 §11 RLHF (the reinforcement learning step), §12 DPO.
+- **Extra (optional), for today's gap:** Lecture 3 video, 0:54:44–1:01:49, "Bradley-Terry formulation" (7 min).
+- **Prime question:** an LLM is trained only to get the highest possible score from a reward model. What could go wrong with its answers? Answer: one short phrase.
 
 ---
 
