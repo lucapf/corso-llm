@@ -85,6 +85,7 @@ One row per sitting, from 2026-12-24. Start is written when the agenda is shown;
 | S22 | 2027-01-01 15:37 | 20 min | 8 min (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
 | S24 | 2027-01-01 15:47 | 21 min | recap + questions 6 min, on 2027-01-02 from 12:46; the reading (in the chat, before the overnight break) was not timed | None |
 | S25 | 2027-01-02 13:16 | 23 min | 20 min on the clock (items not timed separately; reading in the chat instead of the video, 2 recap + 4 questions) | None |
+| S26 | 2027-01-02 22:56 | 23 min | | |
 
 ---
 
